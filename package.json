@@ -2,7 +2,18 @@
   "name": "moodle-mcp-server",
   "version": "0.1.0",
   "private": true,
-  "description": "MCP server for Moodle LMS: curated tools plus every web service function a site allows",
+  "description": "MCP server that lets an AI assistant work with a Moodle LMS site: read-only by default, and it asks a person before risky changes",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "moodle",
+    "lms",
+    "education",
+    "elearning",
+    "ai-assistant",
+    "claude"
+  ],
   "license": "Apache-2.0",
   "type": "module",
   "bin": {

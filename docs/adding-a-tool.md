@@ -67,8 +67,9 @@ The real one adds a `note` when the list is empty, so that the assistant knows w
 **4. Add it to the `tools` of its toolset.** A new toolset also goes in `src/tools/toolsets/index.ts`.
 
 **5. Add it to `test/unit/tools/surface.json`.** That test also checks names and functions, and how
-much room the default list takes. Correct the number of tools in `README.md`, and add a new toolset to the
-table there and in `docs/ARCHITECTURE.md`; a test checks the README.
+much room the default list takes. Correct the number of tools in `README.md` and `docs/settings.md`, and
+add a new toolset to the table in `docs/settings.md` and in `docs/ARCHITECTURE.md`; a test checks the
+first two.
 
 **6. Test it on a real Moodle** in `test/contract/reports.test.ts`, as someone who may and someone who
 may not. Create your own course and delete it with `deleteCourse`.
