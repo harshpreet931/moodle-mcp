@@ -89,7 +89,10 @@ export interface FakeApplication extends Application {
 export function fakeApplication(tools?: AnyTool[]): FakeApplication {
   const done: string[] = [];
   const plan = { summary: 'Delete the quiz "Week 1".' };
-  const { promise: aborted, resolve: sawAbort } = Promise.withResolvers<void>();
+  let sawAbort = (): void => {};
+  const aborted = new Promise<void>((resolve) => {
+    sawAbort = resolve;
+  });
 
   async function invoke(tool: AnyTool, input: unknown, options: InvokeOptions): Promise<Outcome> {
     if ('function' in tool) {

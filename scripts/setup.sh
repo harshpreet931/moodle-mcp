@@ -55,7 +55,7 @@ cd "$(dirname "$0")/.."
 root=$(pwd)
 
 # --- Node.js: the one on the PATH, or else the newest that nvm has installed.
-is_new_enough() { "$1" -e 'process.exit(Number(process.versions.node.split(".")[0]) >= 24 ? 0 : 1)' 2>/dev/null; }
+is_new_enough() { "$1" -e 'process.exit(Number(process.versions.node.split(".")[0]) >= 21 ? 0 : 1)' 2>/dev/null; }
 node=$(command -v node || true)
 if [ -z "$node" ] || ! is_new_enough "$node"; then
   node=''
@@ -63,7 +63,7 @@ if [ -z "$node" ] || ! is_new_enough "$node"; then
     if [ -x "$each" ] && is_new_enough "$each"; then node=$each; fi
   done
 fi
-[ -n "$node" ] || fail 'Node.js 24 or later is needed. Get it from https://nodejs.org or with "nvm install 24".'
+[ -n "$node" ] || fail 'Node.js 21 or later is needed. Get it from https://nodejs.org or with "nvm install 24".'
 PATH=$(dirname "$node"):$PATH
 export PATH
 

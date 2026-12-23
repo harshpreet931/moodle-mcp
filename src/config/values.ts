@@ -1,5 +1,6 @@
 import { resolve } from 'node:path';
 import { Secret } from '../moodle/secret.ts';
+import { parseUrl } from '../moodle/url.ts';
 
 /** One kind of value, however it is written. */
 export interface ValueType<T> {
@@ -79,13 +80,13 @@ export const patterns = list('function names, where * stands for any characters'
 );
 
 export const hostNames = list('host names without scheme or port', (item) => {
-  const url = URL.parse(`http://${item}`);
+  const url = parseUrl(`http://${item}`);
   return url?.hostname === item.toLowerCase();
 });
 
 export const origins = list(
   'exact origins such as https://app.example.org',
-  (item) => URL.parse(item)?.origin === item,
+  (item) => parseUrl(item)?.origin === item,
 );
 
 export const roleIds: ValueType<Record<string, number>> = {
@@ -112,7 +113,7 @@ export const siteUrl: ValueType<string> = {
   schema: { type: 'string', format: 'uri' },
   fromText: (value) => value,
   parse(value) {
-    const url = typeof value === 'string' ? URL.parse(value) : null;
+    const url = typeof value === 'string' ? parseUrl(value) : null;
     if (!url || url.username || url.password || url.search || url.hash) return undefined;
     // Copied from the address bar: every call would go to a path below that page.
     if (/\.php\/*$/i.test(url.pathname)) return undefined;

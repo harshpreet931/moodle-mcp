@@ -30,7 +30,7 @@ compares the servers we found.
 ## Try it with a local Moodle
 
 One script sets up everything: a Moodle in Docker with example people and courses, and this server
-connected to it. You need Docker, git and Node.js 24 or later.
+connected to it. You need Docker, git and Node.js 21 or later.
 
 ```sh
 scripts/setup.sh            # add --claude to connect Claude Code too
@@ -47,7 +47,7 @@ The next section does the same by hand.
 
 ## Quick start
 
-You need Node.js 24 or later and a [Moodle token](#get-a-moodle-token). The package is not on npm, so
+You need Node.js 21 or later and a [Moodle token](#get-a-moodle-token). The package is not on npm, so
 build it:
 
 ```sh
@@ -55,6 +55,9 @@ cd moodle-mcp
 npm ci
 npm run build
 ```
+
+On Node.js 21, `npm ci` warns about two development tools that want a newer version. The server does not
+use them.
 
 Put the token alone in a file that only you can read, for example `~/.moodle-token`
 (`chmod 600 ~/.moodle-token`), and check the connection:
@@ -295,8 +298,9 @@ token has, why each missing tool is missing, and which functions the token lacks
 
 ## Development
 
-`scripts/setup.sh` prepares all of this. The steps one by one need Docker, and a Moodle checkout with
-Composer dependencies at `../moodle` or in `MOODLE_SRC`.
+The server runs on Node.js 21 and later, but the tests and scripts are run as TypeScript and need
+Node.js 24. `scripts/setup.sh` prepares the rest. The steps one by one need Docker, and a Moodle
+checkout with Composer dependencies at `../moodle` or in `MOODLE_SRC`.
 
 ```sh
 npm ci

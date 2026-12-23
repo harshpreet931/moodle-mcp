@@ -1,5 +1,6 @@
 import { CRASH, MoodleError } from './types.ts';
 import type { MoodleErrorKind } from './types.ts';
+import { parseUrl } from './url.ts';
 
 interface Meaning {
   kind: MoodleErrorKind;
@@ -191,7 +192,7 @@ export function unusableAnswer(status: number, text: string, readOnly: boolean):
 
 /** Moodle redirects any request that does not use its configured address. */
 export function redirected(requestUrl: string, location: string | null): MoodleError {
-  const target = location === null ? null : URL.parse(location, requestUrl);
+  const target = location === null ? null : parseUrl(location, requestUrl);
   if (!target) {
     return new MoodleError('misconfigured_site', 'The site answered with a redirect.', {
       hint: 'The operator must check the site URL.',

@@ -1,6 +1,19 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "rules": {
+    "eslint/no-restricted-properties": [
+      "warn",
+      {
+        "object": "URL",
+        "property": "parse",
+        "message": "Node.js 21 lacks it. Use parseUrl from src/moodle/url.ts."
+      },
+      {
+        "object": "Promise",
+        "property": "withResolvers",
+        "message": "Node.js 21 lacks it."
+      }
+    ],
     "typescript/no-floating-promises": [
       "warn",
       {

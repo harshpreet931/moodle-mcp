@@ -14,6 +14,7 @@ import type {
   TextMode,
   UploadedFile,
 } from './types.ts';
+import { parseUrl } from './url.ts';
 
 const MAX_ANSWER_BYTES = 20 * 1024 * 1024;
 
@@ -149,7 +150,7 @@ function readUpload(result: unknown): UploadedFile | undefined {
 function downloadUrl(url: string, siteUrl: string): string {
   const site = new URL(siteUrl);
   const base = site.pathname.replace(/\/$/, '');
-  const target = URL.parse(url);
+  const target = parseUrl(url);
   const path = target?.pathname.startsWith(`${base}/`)
     ? /^\/(?:webservice\/)?pluginfile\.php\/(.+)$/.exec(target.pathname.slice(base.length))?.[1]
     : undefined;
