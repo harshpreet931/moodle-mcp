@@ -1,0 +1,491 @@
+{
+  "core_blog_add_entry": {
+    "description": "Writes a new blog post for the current user, optionally with tags, attachments and a linked course or activity.",
+    "input": {
+      "summary": "Body of the post.",
+      "summaryformat": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown.",
+      "options[].name": "One of: publishstate, tags, courseassoc, modassoc, inlineattachmentsid, attachmentsid.",
+      "options[].value": "publishstate is draft (only the author), site (all users, used if you leave it out) or public; tags are comma separated; courseassoc is a course id and modassoc a course module id; the attachment options take draft file area ids."
+    }
+  },
+  "core_blog_delete_entry": {
+    "description": "Deletes a blog post for good."
+  },
+  "core_blog_get_access_information": {
+    "description": "Tells what the current user may do with blogs: read, search, see drafts, write posts or manage those of others."
+  },
+  "core_blog_get_entries": {
+    "description": "Lists blog posts with text, author, tags and attachments, filtered for example by user, course, tag or search words.",
+    "input": {
+      "filters[].name": "Filter to apply: userid, courseid, groupid, cmid, entryid, tag, tagid or search.",
+      "page": "Page number, starting at 0."
+    }
+  },
+  "core_blog_prepare_entry_for_edition": {
+    "description": "Copies the files of a blog post into draft areas so that the post can be edited without losing them."
+  },
+  "core_blog_update_entry": {
+    "description": "Edits an existing blog post: its title, text, visibility, tags, attachments or linked course.",
+    "input": {
+      "summary": "New body of the post.",
+      "summaryformat": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown.",
+      "options[].name": "One of: publishstate, tags, courseassoc, modassoc, inlineattachmentsid, attachmentsid.",
+      "options[].value": "publishstate is draft (only the author), site or public; tags are comma separated and replace all present ones; courseassoc is a course id and modassoc a course module id; the attachment options take draft file area ids. Tags and visibility left out stay as they are."
+    }
+  },
+  "core_blog_view_entries": {
+    "description": "Logs that the current user opened the blog page, with the filters in use.",
+    "input": {
+      "filters[].name": "Filter to apply: userid, courseid, groupid, cmid, entryid, tag, tagid or search."
+    }
+  },
+  "core_comment_add_comments": {
+    "description": "Posts comments on items that allow them, such as a database entry, a blog post or an assignment submission.",
+    "input": {
+      "comments[].contextlevel": "Where the item lives: system, user, coursecat, course, module or block.",
+      "comments[].instanceid": "Id matching the context level, e.g. the course id for course or the course module id for module.",
+      "comments[].component": "Plugin that owns the comments, e.g. mod_data or assignsubmission_comments.",
+      "comments[].itemid": "Id of the thing commented on, e.g. the database entry or the submission.",
+      "comments[].area": "Comment area within the component, e.g. database_entry or submission_comments."
+    }
+  },
+  "core_comment_delete_comments": {
+    "description": "Deletes comments left on an item, by comment id.",
+    "input": {
+      "comments[]": "Comment id."
+    }
+  },
+  "core_comment_get_comments": {
+    "description": "Lists the comments people left on an item, with author and time, one page at a time.",
+    "input": {
+      "contextlevel": "Where the item lives: system, user, coursecat, course, module or block.",
+      "instanceid": "Id matching the context level, e.g. the course id for course or the course module id for module.",
+      "component": "Plugin that owns the comments, e.g. mod_data or assignsubmission_comments.",
+      "itemid": "Id of the thing commented on, e.g. the database entry or the submission.",
+      "area": "Comment area within the component, e.g. database_entry or submission_comments.",
+      "page": "Page number, starting at 0.",
+      "sortdirection": "ASC for oldest first, DESC for newest first."
+    }
+  },
+  "core_notes_create_notes": {
+    "description": "Writes notes about students or other users, kept private, shared with a course's teachers or shared across the site.",
+    "input": {
+      "notes[].userid": "User the note is about.",
+      "notes[].publishstate": "personal (only the author), course (teachers of the course) or site (teachers across the site).",
+      "notes[].courseid": "Always needed, even for personal and site notes; you must be allowed to manage notes in that course.",
+      "notes[].format": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown.",
+      "notes[].clientnoteid": "Your own reference, returned with the result to match it to this note."
+    }
+  },
+  "core_notes_delete_notes": {
+    "description": "Deletes notes about users by their ids.",
+    "input": {
+      "notes[]": "Note id."
+    }
+  },
+  "core_notes_get_course_notes": {
+    "description": "Lists the site and course notes teachers wrote about one user or everyone in a course, and the personal notes you wrote yourself.",
+    "input": {
+      "courseid": "0 for site notes, plus those from all of the user's courses when userid is given; personal notes are then left out.",
+      "userid": "User the notes are about; 0 for all users."
+    }
+  },
+  "core_notes_get_notes": {
+    "description": "Fetches particular notes about users by their ids, with text and visibility.",
+    "input": {
+      "notes[]": "Note id."
+    }
+  },
+  "core_notes_update_notes": {
+    "description": "Changes the text or visibility of existing notes about users.",
+    "input": {
+      "notes[].publishstate": "personal (only the author), course (teachers of the course) or site (teachers across the site).",
+      "notes[].format": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown."
+    }
+  },
+  "core_notes_view_notes": {
+    "description": "Logs that the current user opened the notes page of a course or of one user.",
+    "input": {
+      "courseid": "0 for the site-wide notes page.",
+      "userid": "User whose notes were opened; 0 for the whole course."
+    }
+  },
+  "core_rating_add_rating": {
+    "description": "Rates another user's contribution, such as a forum post, glossary entry or database entry, or changes the rating given earlier.",
+    "input": {
+      "contextlevel": "module; ratings are only accepted inside an activity.",
+      "instanceid": "Course module id of the activity.",
+      "component": "Plugin the item belongs to, e.g. mod_forum.",
+      "ratingarea": "Kind of item, e.g. post in mod_forum or entry in mod_glossary and mod_data.",
+      "itemid": "Id of the rated post or entry.",
+      "scaleid": "Positive: the maximum number of points. Negative: the id of a scale with a minus sign.",
+      "rating": "Points, or the position in the scale; -999 withdraws the rating.",
+      "rateduserid": "Author of the rated item.",
+      "aggregation": "How ratings are combined: 0 none, 1 average, 2 count, 3 maximum, 4 minimum, 5 sum."
+    }
+  },
+  "core_rating_get_item_ratings": {
+    "description": "Lists who rated a forum post or other item, with the rating each person gave and when.",
+    "input": {
+      "contextlevel": "Where the item lives: system, user, coursecat, course, module or block.",
+      "instanceid": "Id matching the context level, e.g. the course id for course or the course module id for module.",
+      "component": "Plugin the item belongs to, e.g. mod_forum.",
+      "ratingarea": "Kind of item, e.g. post in mod_forum or entry in mod_glossary and mod_data.",
+      "itemid": "Id of the rated post or entry.",
+      "scaleid": "Positive: the maximum number of points. Negative: the id of a scale with a minus sign.",
+      "sort": "Order by firstname, rating or timemodified."
+    }
+  },
+  "core_tag_get_tag_areas": {
+    "description": "Lists the kinds of content that can be tagged, such as courses, blog posts and user interests, and whether tagging is on for each."
+  },
+  "core_tag_get_tag_cloud": {
+    "description": "Lists the most used tags on the site or in a context, with how often each is used, optionally matching a search word.",
+    "input": {
+      "tagcollid": "Tag collection id; 0 for all collections.",
+      "isstandard": "Only return standard tags, those set up by an administrator.",
+      "sort": "Tag property to sort by, e.g. name or count.",
+      "fromctx": "Context id of the page the tag cloud is shown on.",
+      "ctx": "Only count tags used in this context id; 0 for the whole site.",
+      "rec": "1 also covers the contexts below ctx."
+    }
+  },
+  "core_tag_get_tag_collections": {
+    "description": "Lists the tag collections, the separate sets into which the site's tags are grouped."
+  },
+  "core_tag_get_tagindex": {
+    "description": "Shows a page of the items carrying a tag within one tag area, as ready-made HTML.",
+    "input": {
+      "tagindex.tag": "Name of the tag.",
+      "tagindex.tc": "Tag collection id.",
+      "tagindex.ta": "Tag area id, to show only one kind of tagged item.",
+      "tagindex.excl": "Show only the chosen tag area, with more results per page.",
+      "tagindex.from": "Context id of the page the tag link was on.",
+      "tagindex.ctx": "Context id to search for tagged items in.",
+      "tagindex.rec": "1 also searches the contexts below ctx.",
+      "tagindex.page": "Page number, starting at 0."
+    }
+  },
+  "core_tag_get_tagindex_per_area": {
+    "description": "Shows everything carrying a tag, grouped by kind of content, as ready-made HTML.",
+    "input": {
+      "tagindex.id": "Tag id, instead of the tag name.",
+      "tagindex.tag": "Name of the tag.",
+      "tagindex.tc": "Tag collection id; needed, even with a tag id, unless the tag is in the default collection.",
+      "tagindex.ta": "Tag area id, to show only one kind of tagged item.",
+      "tagindex.excl": "Show only the chosen tag area, with more results per page.",
+      "tagindex.from": "Context id of the page the tag link was on.",
+      "tagindex.ctx": "Context id to search for tagged items in.",
+      "tagindex.rec": "1 also searches the contexts below ctx.",
+      "tagindex.page": "Page number, starting at 0."
+    }
+  },
+  "core_tag_get_tags": {
+    "description": "Fetches tags by id, with name, description and whether they are standard or flagged."
+  },
+  "core_tag_update_tags": {
+    "description": "Renames tags or changes their description, standard status or inappropriate flag.",
+    "input": {
+      "tags[].rawname": "New name as it should be displayed.",
+      "tags[].descriptionformat": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown.",
+      "tags[].flag": "1 flags the tag as inappropriate, 0 clears the flag.",
+      "tags[].official": "Older name for isstandard; use that instead.",
+      "tags[].isstandard": "1 makes it a standard tag, 0 an ordinary one."
+    }
+  },
+  "mod_data_add_entry": {
+    "description": "Adds an entry (record) to a database activity by filling in its fields.",
+    "input": {
+      "databaseid": "Instance id of the database activity, not its course module id.",
+      "groupid": "0 lets Moodle pick the current group.",
+      "data[].fieldid": "Id of the field to fill in, as given by mod_data_get_fields.",
+      "data[].subfield": "Part of a field made of several inputs, such as day, month and year of a date; empty for simple fields.",
+      "data[].value": "Field value encoded as JSON, so plain text is sent with double quotes around it, as \"some text\"."
+    }
+  },
+  "mod_data_approve_entry": {
+    "description": "Approves an entry in a database activity so that other students can see it, or withdraws the approval.",
+    "input": {
+      "approve": "false withdraws an approval given earlier."
+    }
+  },
+  "mod_data_delete_entry": {
+    "description": "Deletes an entry (record) from a database activity."
+  },
+  "mod_data_delete_saved_preset": {
+    "description": "Deletes saved presets, the reusable field and template layouts of database activities.",
+    "input": {
+      "dataid": "Instance id of the database activity, not its course module id.",
+      "presetnames[]": "Name of a saved preset."
+    }
+  },
+  "mod_data_get_data_access_information": {
+    "description": "Tells whether the current user can add, approve or manage entries in a database activity and how many are still required.",
+    "input": {
+      "databaseid": "Instance id of the database activity, not its course module id.",
+      "groupid": "0 lets Moodle pick the current group."
+    }
+  },
+  "mod_data_get_databases_by_courses": {
+    "description": "Lists the database activities in the given courses, with their settings and opening dates.",
+    "input": {
+      "courseids": "Courses to look in; leave empty for all courses the current user can access."
+    }
+  },
+  "mod_data_get_entries": {
+    "description": "Lists the entries (records) of a database activity, optionally with their field values.",
+    "input": {
+      "databaseid": "Instance id of the database activity, not its course module id.",
+      "groupid": "0 lets Moodle pick the current group.",
+      "returncontents": "Set true to include the field values of each entry.",
+      "sort": "Field id to sort by, or 0 time added, -1 author's first name, -2 author's last name, -3 approval, -4 time modified; leave out for the database's own setting.",
+      "order": "ASC or DESC.",
+      "page": "Page number, starting at 0.",
+      "perpage": "0 returns all entries."
+    }
+  },
+  "mod_data_get_entry": {
+    "description": "Fetches one entry of a database activity, optionally with its field values and files.",
+    "input": {
+      "returncontents": "Set true to include the field values."
+    }
+  },
+  "mod_data_get_fields": {
+    "description": "Lists the fields of a database activity, with type, name and whether they are required.",
+    "input": {
+      "databaseid": "Instance id of the database activity, not its course module id."
+    }
+  },
+  "mod_data_search_entries": {
+    "description": "Searches the entries of a database activity by words anywhere or by the values of particular fields.",
+    "input": {
+      "databaseid": "Instance id of the database activity, not its course module id.",
+      "groupid": "0 lets Moodle pick the current group.",
+      "returncontents": "Set true to include the field values of each entry.",
+      "search": "Words to look for; not used when advsearch is given.",
+      "advsearch[].name": "f_ and the field id, e.g. f_12; fn or ln for the author's first or last name. A date needs f_12_d, f_12_m, f_12_y, and f_12_z with value 1.",
+      "advsearch[].value": "Value to look for, encoded as JSON.",
+      "sort": "Field id to sort by, or 0 time added, -1 author's first name, -2 author's last name, -3 approval, -4 time modified; leave out for the database's own setting.",
+      "order": "ASC or DESC.",
+      "page": "Page number, starting at 0.",
+      "perpage": "0 returns all entries."
+    }
+  },
+  "mod_data_update_entry": {
+    "description": "Edits the field values of an existing entry in a database activity. Send every required field again or nothing is saved; an edit can also withdraw the entry's approval.",
+    "input": {
+      "data": "Optional fields left out keep their value.",
+      "data[].fieldid": "Id of the field to fill in, as given by mod_data_get_fields.",
+      "data[].subfield": "Part of a field made of several inputs, such as day, month and year of a date; empty for simple fields.",
+      "data[].value": "Field value encoded as JSON, so plain text is sent with double quotes around it, as \"some text\"."
+    }
+  },
+  "mod_data_view_database": {
+    "description": "Logs that the current user opened a database activity, which can count towards its completion.",
+    "input": {
+      "databaseid": "Instance id of the database activity, not its course module id."
+    }
+  },
+  "mod_glossary_add_entry": {
+    "description": "Adds a term with its definition to a glossary, optionally with synonyms, categories and attachments.",
+    "input": {
+      "glossaryid": "Instance id of the glossary, not its course module id.",
+      "concept": "The term being defined.",
+      "definitionformat": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown.",
+      "options[].name": "One of: aliases, categories, usedynalink, casesensitive, fullmatch, inlineattachmentsid, attachmentsid.",
+      "options[].value": "aliases and categories (category ids) are comma separated; usedynalink, casesensitive and fullmatch are 0 or 1; the attachment options take draft file area ids."
+    }
+  },
+  "mod_glossary_delete_entry": {
+    "description": "Deletes a term and its definition from a glossary."
+  },
+  "mod_glossary_get_authors": {
+    "description": "Lists the people who wrote entries in a glossary.",
+    "input": {
+      "id": "Instance id of the glossary, not its course module id.",
+      "options.includenotapproved": "Also count authors whose entries are all still waiting for approval."
+    }
+  },
+  "mod_glossary_get_categories": {
+    "description": "Lists the categories used to group the entries of a glossary.",
+    "input": {
+      "id": "Instance id of the glossary, not its course module id."
+    }
+  },
+  "mod_glossary_get_entries_by_author": {
+    "description": "Browses glossary entries by the name of their author, starting with a given letter.",
+    "input": {
+      "id": "Instance id of the glossary, not its course module id.",
+      "letter": "First letter of the author's name, ALL, or SPECIAL for names that start with something other than a letter.",
+      "field": "Name to match and sort by: FIRSTNAME or LASTNAME.",
+      "sort": "ASC or DESC.",
+      "options.includenotapproved": "Also return entries still waiting for approval, as far as the caller may see them."
+    }
+  },
+  "mod_glossary_get_entries_by_author_id": {
+    "description": "Lists the glossary entries written by one particular user.",
+    "input": {
+      "id": "Instance id of the glossary, not its course module id.",
+      "authorid": "User id of the author.",
+      "order": "CONCEPT, CREATION or UPDATE (time of last change).",
+      "sort": "ASC or DESC.",
+      "options.includenotapproved": "Also return entries still waiting for approval, as far as the caller may see them."
+    }
+  },
+  "mod_glossary_get_entries_by_category": {
+    "description": "Lists the terms in one category of a glossary, or those without a category.",
+    "input": {
+      "id": "Instance id of the glossary, not its course module id.",
+      "categoryid": "0 for all categories, -1 for entries without a category.",
+      "options.includenotapproved": "Also return entries still waiting for approval, as far as the caller may see them."
+    }
+  },
+  "mod_glossary_get_entries_by_date": {
+    "description": "Lists glossary entries by date, newest or most recently changed first.",
+    "input": {
+      "id": "Instance id of the glossary, not its course module id.",
+      "order": "CREATION or UPDATE (time of last change).",
+      "sort": "ASC or DESC.",
+      "options.includenotapproved": "Also return entries still waiting for approval, as far as the caller may see them."
+    }
+  },
+  "mod_glossary_get_entries_by_letter": {
+    "description": "Browses a glossary alphabetically, listing the terms that begin with a letter.",
+    "input": {
+      "id": "Instance id of the glossary, not its course module id.",
+      "letter": "First letter of the term, ALL for every entry, or SPECIAL for terms that do not begin with a letter.",
+      "options.includenotapproved": "Also return entries still waiting for approval, as far as the caller may see them."
+    }
+  },
+  "mod_glossary_get_entries_by_search": {
+    "description": "Searches a glossary for words in its terms and definitions.",
+    "input": {
+      "id": "Instance id of the glossary, not its course module id.",
+      "fullsearch": "false looks only at the terms, not in the definitions.",
+      "order": "CONCEPT, CREATION or UPDATE (time of last change).",
+      "sort": "ASC or DESC.",
+      "options.includenotapproved": "Also return entries still waiting for approval, as far as the caller may see them."
+    }
+  },
+  "mod_glossary_get_entries_by_term": {
+    "description": "Looks up an exact term or one of its synonyms in a glossary and returns the definition.",
+    "input": {
+      "id": "Instance id of the glossary, not its course module id.",
+      "term": "The whole term or alias; use the search function for partial words.",
+      "options.includenotapproved": "Also return entries still waiting for approval, as far as the caller may see them."
+    }
+  },
+  "mod_glossary_get_entries_to_approve": {
+    "description": "Lists glossary entries by students that are waiting for a teacher's approval.",
+    "input": {
+      "id": "Instance id of the glossary, not its course module id.",
+      "letter": "First letter of the term, ALL for every entry, or SPECIAL for terms that do not begin with a letter.",
+      "order": "CONCEPT, CREATION or UPDATE (time of last change).",
+      "sort": "ASC or DESC."
+    }
+  },
+  "mod_glossary_get_entry_by_id": {
+    "description": "Fetches one glossary entry with its term, definition, author and attachments.",
+    "input": {
+      "id": "Entry id, not the glossary's."
+    }
+  },
+  "mod_glossary_get_glossaries_by_courses": {
+    "description": "Lists the glossaries in the given courses, with their settings.",
+    "input": {
+      "courseids": "Courses to look in; leave empty for all courses the current user can access."
+    }
+  },
+  "mod_glossary_prepare_entry_for_edition": {
+    "description": "Gets a glossary entry ready for editing: draft areas holding its files, plus its aliases and categories."
+  },
+  "mod_glossary_update_entry": {
+    "description": "Edits a glossary entry: the term, its definition, synonyms, categories or attachments.",
+    "input": {
+      "concept": "The term being defined.",
+      "definitionformat": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown.",
+      "options[].name": "One of: aliases, categories, usedynalink, casesensitive, fullmatch, inlineattachmentsid, attachmentsid.",
+      "options[].value": "aliases and categories (category ids) are comma separated; usedynalink, casesensitive and fullmatch are 0 or 1; the attachment options take draft file area ids."
+    }
+  },
+  "mod_glossary_view_entry": {
+    "description": "Logs that the current user read a glossary entry.",
+    "input": {
+      "id": "Entry id, not the glossary's."
+    }
+  },
+  "mod_glossary_view_glossary": {
+    "description": "Logs that the current user opened a glossary, which can count towards its completion.",
+    "input": {
+      "id": "Instance id of the glossary, not its course module id.",
+      "mode": "How the glossary was browsed, only kept in the log: letter, cat, date, author, search, term, entry or approval."
+    }
+  },
+  "mod_wiki_edit_page": {
+    "description": "Saves new text for a wiki page or for one section of it.",
+    "input": {
+      "content": "New text; it replaces the whole page, or the section if one is given. Start a section with its heading line, or the heading is lost.",
+      "section": "Title of the section to replace; leave out for the whole page."
+    }
+  },
+  "mod_wiki_get_page_contents": {
+    "description": "Reads a wiki page: its title, text, tags and whether the current user may edit it."
+  },
+  "mod_wiki_get_page_for_editing": {
+    "description": "Gets the source text of a wiki page or section and locks it so that nobody else edits it meanwhile.",
+    "input": {
+      "section": "Title of the section to edit; leave out for the whole page.",
+      "lockonly": "Only take or renew the lock, without returning the text."
+    }
+  },
+  "mod_wiki_get_subwiki_files": {
+    "description": "Lists the files and images attached to a group's or a student's wiki.",
+    "input": {
+      "wikiid": "Instance id of the wiki, not its course module id.",
+      "groupid": "Group whose wiki to read; -1 means the current group.",
+      "userid": "Owner of an individual wiki; 0 means the current user."
+    }
+  },
+  "mod_wiki_get_subwiki_pages": {
+    "description": "Lists the pages of a wiki, for a group or one student where these have their own.",
+    "input": {
+      "wikiid": "Instance id of the wiki, not its course module id.",
+      "groupid": "Group whose wiki to read; -1 means the current group.",
+      "userid": "Owner of an individual wiki; 0 means the current user.",
+      "options.sortby": "Page property to sort by, e.g. title, timecreated, timemodified or pageviews.",
+      "options.sortdirection": "ASC or DESC.",
+      "options.includecontent": "0 returns only the size of each page's text instead of the text."
+    }
+  },
+  "mod_wiki_get_subwikis": {
+    "description": "Lists the separate copies of a wiki kept for each group or student, and whether the current user can edit them.",
+    "input": {
+      "wikiid": "Instance id of the wiki, not its course module id."
+    }
+  },
+  "mod_wiki_get_wikis_by_courses": {
+    "description": "Lists the wiki activities in the given courses, with their settings.",
+    "input": {
+      "courseids": "Courses to look in; leave empty for all courses the current user can access."
+    }
+  },
+  "mod_wiki_new_page": {
+    "description": "Creates a page in a wiki with a title and text.",
+    "input": {
+      "contentformat": "html, creole or nwiki; leave out for the wiki's default.",
+      "subwikiid": "Subwiki to add the page to; otherwise give wikiid, with userid and groupid where they apply.",
+      "wikiid": "Instance id of the wiki, not its course module id. Used when no subwikiid is given.",
+      "userid": "Owner of an individual wiki.",
+      "groupid": "Group whose wiki gets the page."
+    }
+  },
+  "mod_wiki_view_page": {
+    "description": "Logs that the current user read a wiki page."
+  },
+  "mod_wiki_view_wiki": {
+    "description": "Logs that the current user opened a wiki, which can count towards its completion.",
+    "input": {
+      "wikiid": "Instance id of the wiki, not its course module id."
+    }
+  }
+}

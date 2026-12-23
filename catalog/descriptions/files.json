@@ -1,0 +1,81 @@
+{
+  "core_contentbank_copy_content": {
+    "description": "Copies an item in the content bank, such as an H5P activity, under a new name.",
+    "input": {
+      "name": "Name of the copy."
+    }
+  },
+  "core_contentbank_delete_content": {
+    "description": "Deletes items, such as H5P content, from the content bank.",
+    "input": {
+      "contentids[]": "Content bank item id."
+    }
+  },
+  "core_contentbank_rename_content": {
+    "description": "Renames an item in the content bank."
+  },
+  "core_contentbank_set_content_visibility": {
+    "description": "Lists a content bank item for everyone with access, or makes it unlisted so others do not see it.",
+    "input": {
+      "visibility": "1 public, 2 unlisted."
+    }
+  },
+  "core_files_delete_draft_files": {
+    "description": "Deletes files or folders from one of the current user's draft file areas.",
+    "input": {
+      "files[].filepath": "Folder path that starts and ends with a slash; \"/\" for the top folder.",
+      "files[].filename": "File name; \".\" deletes the folder itself."
+    }
+  },
+  "core_files_get_files": {
+    "description": "Lists the files and folders in a file area, such as the files of a course or activity.",
+    "input": {
+      "contextid": "-1 to give contextlevel and instanceid instead; 0 for the whole site.",
+      "component": "Plugin or subsystem that owns the files, e.g. \"mod_folder\" or \"user\".",
+      "filearea": "Area within the component, e.g. \"content\", \"intro\" or \"private\".",
+      "itemid": "Item within the area; many areas only use 0.",
+      "filepath": "Folder path that starts and ends with a slash; \"/\" for the top folder.",
+      "filename": "Empty lists everything in the folder.",
+      "modified": "Only files changed after this Unix time.",
+      "contextlevel": "\"course\", \"module\" or \"user\", for example; used with instanceid when contextid is -1.",
+      "instanceid": "Id at that level: course id, course module id or user id."
+    }
+  },
+  "core_files_get_unused_draft_itemid": {
+    "description": "Gets a fresh, empty draft file area to upload files to before attaching them somewhere."
+  },
+  "core_files_upload": {
+    "description": "Uploads a file to the current user's draft file area, from where another function can attach or store it.",
+    "input": {
+      "contextid": "Context id of the current user; or leave out and give contextlevel and instanceid.",
+      "component": "\"user\".",
+      "filearea": "\"draft\".",
+      "itemid": "Draft area to add the file to; 0 to create a new one, returned as itemid.",
+      "filepath": "Folder path that starts and ends with a slash; \"/\" for the top folder.",
+      "filecontent": "File content encoded as base64.",
+      "contextlevel": "\"user\"; use with instanceid instead of contextid.",
+      "instanceid": "Id of the current user."
+    }
+  },
+  "core_user_add_user_private_files": {
+    "description": "Adds uploaded files from a draft area to the current user's private files, keeping those already there.",
+    "input": {
+      "draftid": "Item id of the draft area that holds the uploaded files."
+    }
+  },
+  "core_user_get_private_files_info": {
+    "description": "Gets the number and total size of a user's private files.",
+    "input": {
+      "userid": "0 for the current user."
+    }
+  },
+  "core_user_prepare_private_files_for_edition": {
+    "description": "Copies the current user's private files to a draft area where they can be changed, then saved with core_user_update_private_files."
+  },
+  "core_user_update_private_files": {
+    "description": "Replaces the current user's private files with the contents of a draft area. Files missing from the draft area are deleted.",
+    "input": {
+      "draftitemid": "Item id of the draft area, from core_user_prepare_private_files_for_edition."
+    }
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+catalog/raw.json
+docker/manifest.json
+docker/demo-manifest.json*
+docker/token*
+docs/research/moodle-api-inventory.json
+.env
+*.log
+.DS_Store

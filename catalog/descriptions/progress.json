@@ -1,0 +1,54 @@
+{
+  "core_badges_disable_badges": {
+    "description": "Disables badges so that nobody can earn them; people who already have them keep them."
+  },
+  "core_badges_enable_badges": {
+    "description": "Enables badges so that students can earn them, and awards them to those who already meet the criteria."
+  },
+  "core_badges_get_badge": {
+    "description": "Gets a badge's name, picture, issuer, criteria and linked skills by its id.",
+    "input": {
+      "id": "Id of the badge itself, not of one awarded to a person."
+    }
+  },
+  "core_badges_get_user_badge_by_hash": {
+    "description": "Gets one badge awarded to a person, with its recipient, issue date and expiry.",
+    "input": {
+      "hash": "Unique code of the awarded badge, found in its web address."
+    }
+  },
+  "core_badges_get_user_badges": {
+    "description": "Lists the badges a user has earned, in all courses or one.",
+    "input": {
+      "userid": "0 for yourself.",
+      "courseid": "Only badges of this course; 0 for all.",
+      "page": "First page is 0.",
+      "perpage": "Badges per page; 0 for all.",
+      "search": "Text to find in the badges; empty for all.",
+      "onlypublic": "True returns only badges the user shows on their profile."
+    }
+  },
+  "core_completion_get_activities_completion_status": {
+    "description": "Shows which activities in a course a student has completed and which are still to do."
+  },
+  "core_completion_get_course_completion_status": {
+    "description": "Shows whether a student has completed a course and which completion criteria are met."
+  },
+  "core_completion_mark_course_self_completed": {
+    "description": "Marks a course as completed by yourself, where the course allows students to do so."
+  },
+  "core_completion_override_activity_completion_status": {
+    "description": "Lets a teacher mark an activity as complete or incomplete for a student.",
+    "input": {
+      "cmid": "Course module id, not the activity's instance id.",
+      "newstate": "1 for complete, 0 for incomplete."
+    }
+  },
+  "core_completion_update_activity_completion_status_manually": {
+    "description": "Ticks or unticks an activity as done for yourself, where completion is marked by hand.",
+    "input": {
+      "cmid": "Course module id, not the activity's instance id.",
+      "completed": "True marks it as done, false as not done."
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "../config.schema.json",
+  "site": {
+    "url": "https://moodle.example.org",
+    "token": { "env": "SCHOOL_MOODLE_TOKEN" },
+    "timeoutMs": 30000,
+    "maxConcurrency": 4,
+    "catalog": "./site-functions.json",
+    "roles": { "student": 5, "teacher": 4, "editingteacher": 3 }
+  },
+  "policy": {
+    "access": "write",
+    "confirm": "risky",
+    "allow": ["core_*", "mod_*", "gradereport_*", "enrol_*", "local_mcpbridge_*"],
+    "deny": ["core_user_create_users", "core_user_update_users", "core_message_send_*"],
+    "unblock": []
+  },
+  "surface": {
+    "surface": "hybrid",
+    "toolsets": ["default", "groups"],
+    "tools": ["moodle_list_reports", "moodle_run_report"],
+    "excludeTools": ["moodle_create_event"],
+    "maxResultChars": 24000
+  },
+  "filesRoot": "./files",
+  "auditLog": "./audit.jsonl",
+  "transport": {
+    "kind": "http",
+    "host": "127.0.0.1",
+    "port": 3000,
+    "bearer": { "env": "SCHOOL_MCP_BEARER" },
+    "allowedHosts": ["moodle-mcp.example.org"],
+    "allowedOrigins": ["https://assistant.example.org"]
+  },
+  "profiles": {
+    "read-only": {
+      "policy": { "access": "read" },
+      "surface": { "surface": "curated" }
+    },
+    "manager": {
+      "policy": { "access": "destructive", "confirm": "writes", "deny": [] },
+      "surface": { "toolsets": ["all"] }
+    }
+  }
+}

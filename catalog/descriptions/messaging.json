@@ -1,0 +1,297 @@
+{
+  "core_message_block_user": {
+    "description": "Blocks a user so that they can no longer send messages to the person blocking them.",
+    "input": {
+      "userid": "User who does the blocking."
+    }
+  },
+  "core_message_confirm_contact_request": {
+    "description": "Accepts a contact request, making the two users contacts of each other.",
+    "input": {
+      "userid": "User who sent the request.",
+      "requesteduserid": "User who received the request."
+    }
+  },
+  "core_message_create_contact_request": {
+    "description": "Asks another user to become a contact in messaging.",
+    "input": {
+      "userid": "User who sends the request.",
+      "requesteduserid": "User who is asked."
+    }
+  },
+  "core_message_data_for_messagearea_search_messages": {
+    "description": "Searches the text of a user's chat messages and returns the matching conversations.",
+    "input": {
+      "userid": "User whose messages are searched.",
+      "limitnum": "0 for no limit."
+    }
+  },
+  "core_message_decline_contact_request": {
+    "description": "Turns down a contact request from another user.",
+    "input": {
+      "userid": "User who sent the request.",
+      "requesteduserid": "User who received the request."
+    }
+  },
+  "core_message_delete_contacts": {
+    "description": "Removes people from a user's messaging contact list.",
+    "input": {
+      "userids[]": "Contact to remove.",
+      "userid": "Owner of the contact list; 0 for the current user."
+    }
+  },
+  "core_message_delete_conversations_by_id": {
+    "description": "Deletes whole conversations from one user's inbox; the other members keep their copies.",
+    "input": {
+      "userid": "User whose view of the conversations is deleted.",
+      "conversationids[]": "Conversation id."
+    }
+  },
+  "core_message_delete_message": {
+    "description": "Deletes a message for one user only; others in the conversation still see it.",
+    "input": {
+      "userid": "User for whom the message disappears.",
+      "read": "Has no effect; leave it out."
+    }
+  },
+  "core_message_delete_message_for_all_users": {
+    "description": "Deletes a message for everyone in the conversation, if the current user has the right to delete any message.",
+    "input": {
+      "userid": "Must be sent but has no effect."
+    }
+  },
+  "core_message_get_blocked_users": {
+    "description": "Lists the people a user has blocked from messaging them.",
+    "input": {
+      "userid": "User who did the blocking."
+    }
+  },
+  "core_message_get_contact_requests": {
+    "description": "Lists the people whose contact requests to a user are still waiting for an answer.",
+    "input": {
+      "userid": "User who received the requests.",
+      "limitnum": "0 for no limit."
+    }
+  },
+  "core_message_get_conversation": {
+    "description": "Fetches one chat conversation with its members and recent messages.",
+    "input": {
+      "userid": "User on whose behalf this is done, normally the current user.",
+      "includecontactrequests": "Add pending contact requests to the member details.",
+      "includeprivacyinfo": "Add whether each member can be messaged and their privacy limits.",
+      "memberlimit": "0 for no limit.",
+      "messagelimit": "0 for no limit."
+    }
+  },
+  "core_message_get_conversation_between_users": {
+    "description": "Finds the private one-to-one conversation between two users, with its messages.",
+    "input": {
+      "userid": "User on whose behalf this is done, normally the current user.",
+      "includecontactrequests": "Add pending contact requests to the member details.",
+      "includeprivacyinfo": "Add whether each member can be messaged and their privacy limits.",
+      "memberlimit": "0 for no limit.",
+      "messagelimit": "0 for no limit."
+    }
+  },
+  "core_message_get_conversation_counts": {
+    "description": "Counts a user's conversations: starred, one-to-one, group and with oneself.",
+    "input": {
+      "userid": "0 for the current user."
+    }
+  },
+  "core_message_get_conversation_members": {
+    "description": "Lists the people taking part in a conversation.",
+    "input": {
+      "userid": "User on whose behalf this is done, normally the current user.",
+      "includecontactrequests": "Add pending contact requests to the member details.",
+      "includeprivacyinfo": "Add whether each member can be messaged and their privacy limits.",
+      "limitnum": "0 for no limit."
+    }
+  },
+  "core_message_get_conversation_messages": {
+    "description": "Reads the messages in a conversation, with sender and time.",
+    "input": {
+      "currentuserid": "User who is reading, normally the current user.",
+      "convid": "Conversation id.",
+      "limitnum": "0 for no limit.",
+      "newest": "true returns the newest messages first.",
+      "timefrom": "Unix time; only messages from then on. 0 for all."
+    }
+  },
+  "core_message_get_conversations": {
+    "description": "Lists a user's inbox: their conversations with the latest message and the unread count.",
+    "input": {
+      "userid": "User whose conversations are listed.",
+      "limitnum": "0 for no limit.",
+      "type": "1 one-to-one, 2 group, 3 with oneself; leave out for all.",
+      "favourites": "true for starred conversations only, false for the others only; leave out for both.",
+      "mergeself": "Include the conversation with oneself when asking for one-to-one conversations."
+    }
+  },
+  "core_message_get_member_info": {
+    "description": "Shows messaging details about people: online status, whether they are contacts or blocked, and whether they can be messaged.",
+    "input": {
+      "referenceuserid": "User from whose point of view the contact and blocked status is given.",
+      "includecontactrequests": "Add pending contact requests between the users.",
+      "includeprivacyinfo": "Add whether each person can be messaged and their privacy limits."
+    }
+  },
+  "core_message_get_messages": {
+    "description": "Lists messages and notifications a user received, filtered by sender and by read or unread.",
+    "input": {
+      "useridto": "0 for any receiver. To list what you sent, use 0 here and your own id in useridfrom; other people's messages need a special permission.",
+      "useridfrom": "0 for any sender, -10 for the no-reply sender, -20 for the support user.",
+      "type": "notifications, conversations or both.",
+      "read": "1 read, 0 unread, 2 both.",
+      "limitnum": "0 for no limit."
+    }
+  },
+  "core_message_get_received_contact_requests_count": {
+    "description": "Counts the contact requests a user has received and not yet answered."
+  },
+  "core_message_get_self_conversation": {
+    "description": "Opens a user's conversation with themselves, used for personal notes and saved messages.",
+    "input": {
+      "messagelimit": "0 for no limit."
+    }
+  },
+  "core_message_get_unread_conversation_counts": {
+    "description": "Counts a user's conversations with unread messages, split into starred, one-to-one, group and with oneself.",
+    "input": {
+      "userid": "0 for the current user."
+    }
+  },
+  "core_message_get_unread_conversations_count": {
+    "description": "Counts in one total how many conversations hold unread messages for a user.",
+    "input": {
+      "useridto": "User who received the messages; 0 for yourself."
+    }
+  },
+  "core_message_get_unread_notification_count": {
+    "description": "Counts the notifications a user has not read yet.",
+    "input": {
+      "useridto": "User who received the notifications. Give a real id, also for yourself; 0 does not work."
+    }
+  },
+  "core_message_get_user_contacts": {
+    "description": "Lists a user's messaging contacts, with their online status.",
+    "input": {
+      "limitnum": "0 for no limit."
+    }
+  },
+  "core_message_get_user_message_preferences": {
+    "description": "Shows how a user wants to get chat messages, who may write to them and whether Enter sends.",
+    "input": {
+      "userid": "0 for the current user."
+    }
+  },
+  "core_message_get_user_notification_preferences": {
+    "description": "Shows which notifications a user gets and by which channel, such as email, web or mobile.",
+    "input": {
+      "userid": "0 for the current user."
+    }
+  },
+  "core_message_mark_all_conversation_messages_as_read": {
+    "description": "Marks every message in a conversation as read for a user."
+  },
+  "core_message_mark_all_notifications_as_read": {
+    "description": "Marks all of a user's notifications as read, optionally only those from one sender or up to a date.",
+    "input": {
+      "useridto": "User who received the notifications. Give a real id, also for yourself; with 0 nothing is marked.",
+      "useridfrom": "0 for any sender.",
+      "timecreatedto": "Unix time; only notifications created up to then. 0 for all."
+    }
+  },
+  "core_message_mark_message_read": {
+    "description": "Marks a single chat message as read.",
+    "input": {
+      "timeread": "Unix time to record as the reading time; 0 for now."
+    }
+  },
+  "core_message_mark_notification_read": {
+    "description": "Marks a single notification as read.",
+    "input": {
+      "timeread": "Unix time to record as the reading time; 0 for now."
+    }
+  },
+  "core_message_message_search_users": {
+    "description": "Finds people to message by name, separating a user's contacts from others.",
+    "input": {
+      "userid": "User who is searching.",
+      "limitnum": "0 for no limit."
+    }
+  },
+  "core_message_mute_conversations": {
+    "description": "Mutes conversations so that a user gets no notifications about new messages in them.",
+    "input": {
+      "userid": "User on whose behalf this is done, normally the current user.",
+      "conversationids[]": "Conversation id."
+    }
+  },
+  "core_message_search_contacts": {
+    "description": "Searches for users by name to add or message, optionally only among people in shared courses.",
+    "input": {
+      "onlymycourses": "Only find people who share a course with the current user."
+    }
+  },
+  "core_message_send_instant_messages": {
+    "description": "Sends private chat messages from the current user to one or more people.",
+    "input": {
+      "messages[].textformat": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown.",
+      "messages[].clientmsgid": "Your own reference, returned with the result to match it to this message."
+    }
+  },
+  "core_message_send_messages_to_conversation": {
+    "description": "Sends messages to an existing conversation, such as a group chat, as the current user.",
+    "input": {
+      "messages[].textformat": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown."
+    }
+  },
+  "core_message_set_default_notification": {
+    "description": "Changes a site-wide default for a notification, which applies to users who have not chosen their own; for administrators.",
+    "input": {
+      "preference": "Component and notification name joined by _, ending in _disable, _enabled[METHOD] or _locked[METHOD], e.g. mod_assign_assign_notification_enabled[email]. A wrong name is ignored without an error.",
+      "state": "1 or 0. _enabled: 1 sends it by default. _locked: 1 stops users changing it. _disable works the other way round: 1 allows the notification, 0 turns it off."
+    }
+  },
+  "core_message_set_favourite_conversations": {
+    "description": "Stars conversations so that they appear among a user's favourites.",
+    "input": {
+      "userid": "0 for the current user.",
+      "conversations[]": "Conversation id."
+    }
+  },
+  "core_message_unblock_user": {
+    "description": "Lets a blocked user send messages again.",
+    "input": {
+      "userid": "User who did the blocking."
+    }
+  },
+  "core_message_unmute_conversations": {
+    "description": "Turns notifications back on for muted conversations.",
+    "input": {
+      "userid": "User on whose behalf this is done, normally the current user.",
+      "conversationids[]": "Conversation id."
+    }
+  },
+  "core_message_unset_favourite_conversations": {
+    "description": "Removes the star from a user's favourite conversations.",
+    "input": {
+      "userid": "0 for the current user.",
+      "conversations[]": "Conversation id."
+    }
+  },
+  "message_popup_get_popup_notifications": {
+    "description": "Lists the notifications shown under the bell icon for a user, with the unread count.",
+    "input": {
+      "useridto": "User who received the notifications; 0 for yourself.",
+      "limit": "0 for no limit."
+    }
+  },
+  "message_popup_get_unread_popup_notification_count": {
+    "description": "Counts the unread notifications shown on a user's bell icon.",
+    "input": {
+      "useridto": "User who received the notifications. Give your own id for yourself; 0 is refused for ordinary users."
+    }
+  }
+}

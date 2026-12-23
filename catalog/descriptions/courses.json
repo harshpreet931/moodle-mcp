@@ -1,0 +1,226 @@
+{
+  "block_recentlyaccesseditems_get_recent_items": {
+    "description": "Lists the activities and resources you opened most recently, across your courses.",
+    "input": {
+      "limit": "Most items to return; 0 for no limit of your own."
+    }
+  },
+  "block_starredcourses_get_starred_courses": {
+    "description": "Lists the courses you have starred as favourites.",
+    "input": {
+      "limit": "Most courses to return; 0 for all."
+    }
+  },
+  "core_backup_get_async_backup_links_backup": {
+    "description": "Gets the download and restore links of a course or activity backup that finished in the background.",
+    "input": {
+      "filename": "Name of the backup file, ending in .mbz.",
+      "contextid": "Context id of what was backed up, not the course id.",
+      "backupid": "Text identifier of the backup job."
+    }
+  },
+  "core_backup_get_async_backup_links_restore": {
+    "description": "Gets the link to the course or activity created by a restore that finished in the background.",
+    "input": {
+      "backupid": "Text identifier of the restore job.",
+      "contextid": "Context id of the restored item, not the course id."
+    }
+  },
+  "core_backup_get_async_backup_progress": {
+    "description": "Checks how far background backups or restores of courses and activities have got.",
+    "input": {
+      "backupids[]": "Text identifier of a backup or restore job.",
+      "contextid": "Context id the jobs belong to, not the course id."
+    }
+  },
+  "core_backup_get_copy_progress": {
+    "description": "Checks how far background copies of courses have got.",
+    "input": {
+      "copies[].backupid": "Text identifier of the copy's backup job.",
+      "copies[].restoreid": "Text identifier of the copy's restore job.",
+      "copies[].operation": "Stage to check: backup or restore."
+    }
+  },
+  "core_course_create_categories": {
+    "description": "Creates course categories, or subcategories inside existing ones.",
+    "input": {
+      "categories[].parent": "Id of the category to put it in; 0 for the top level.",
+      "categories[].idnumber": "Your own reference code, not the category id.",
+      "categories[].descriptionformat": "0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown."
+    }
+  },
+  "core_course_create_courses": {
+    "description": "Creates new, empty courses in a category.",
+    "input": {
+      "courses[].shortname": "Must be unique on the site.",
+      "courses[].idnumber": "Your own reference code, not the course id.",
+      "courses[].summaryformat": "0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown.",
+      "courses[].format": "Course layout, e.g. topics, weeks, social or singleactivity.",
+      "courses[].showgrades": "1 shows students the gradebook, 0 hides it.",
+      "courses[].newsitems": "Number of recent announcements to show.",
+      "courses[].startdate": "Unix time in seconds.",
+      "courses[].enddate": "Unix time in seconds; 0 for no end date.",
+      "courses[].numsections": "Number of sections (topics or weeks).",
+      "courses[].maxbytes": "Largest upload in bytes; 0 for the site limit.",
+      "courses[].showreports": "1 lets students see their activity reports.",
+      "courses[].visible": "1 shows the course to students, 0 hides it.",
+      "courses[].hiddensections": "0 lists hidden sections as not available, 1 hides them completely.",
+      "courses[].groupmode": "0 no groups, 1 separate groups, 2 visible groups.",
+      "courses[].groupmodeforce": "1 applies the group mode to every activity.",
+      "courses[].defaultgroupingid": "0 for none.",
+      "courses[].enablecompletion": "1 turns completion tracking on, 0 off.",
+      "courses[].lang": "Language code to force in the course, e.g. en.",
+      "courses[].courseformatoptions[].name": "Name of a setting that belongs to the chosen course format.",
+      "courses[].customfields[].shortname": "Short name of an existing custom course field."
+    }
+  },
+  "core_course_delete_categories": {
+    "description": "Deletes course categories, moving their courses and subcategories elsewhere or deleting them too.",
+    "input": {
+      "categories[].newparent": "Category that receives the contents when they are not deleted. If left out they go to the parent category, so a top-level category needs it.",
+      "categories[].recursive": "True also deletes every course and subcategory inside; false moves them."
+    }
+  },
+  "core_course_delete_courses": {
+    "description": "Deletes whole courses with all their activities, student work and grades."
+  },
+  "core_course_duplicate_course": {
+    "description": "Copies a course with its activities into a new course, optionally with its users.",
+    "input": {
+      "courseid": "Course to copy from.",
+      "shortname": "Short name of the new course; must be unique on the site.",
+      "categoryid": "Category for the new course.",
+      "visible": "1 shows the new course to students, 0 hides it.",
+      "options[].name": "What to include: activities, blocks, filters and enrolments, which are on unless set to 0; or users, role_assignments, comments, userscompletion, logs and grade_histories, which are off unless set to 1. Enrolments are copied only together with users.",
+      "options[].value": "1 to include it, 0 to leave it out."
+    }
+  },
+  "core_course_get_categories": {
+    "description": "Lists course categories with their descriptions and number of courses, all of them or those matching criteria.",
+    "input": {
+      "criteria[].key": "Field to match: id, ids, name, parent, idnumber, visible or theme.",
+      "criteria[].value": "Value to match; for ids, a comma-separated list.",
+      "addsubcategories": "Whether to include everything below the matching categories."
+    }
+  },
+  "core_course_get_courses": {
+    "description": "Gets the full settings of courses by id, or of every course on the site.",
+    "input": {
+      "options.ids": "Leave out to get all courses."
+    }
+  },
+  "core_course_get_courses_by_field": {
+    "description": "Finds courses by id, short name, ID number or category, with their summary and teachers.",
+    "input": {
+      "field": "One of id, ids, shortname, idnumber, category or sectionid (the course holding that section); empty returns all courses.",
+      "value": "Exact value to match; for ids, a comma-separated list, and for category, a category id."
+    }
+  },
+  "core_course_get_enrolled_courses_by_timeline_classification": {
+    "description": "Lists the courses you are enrolled in, such as current, past, future or starred ones, with progress.",
+    "input": {
+      "classification": "One of all, allincludinghidden, inprogress, future, past, favourites, hidden, search or customfield.",
+      "limit": "Most courses to return; 0 for all.",
+      "sort": "Field to sort by with optional direction, e.g. fullname or ul.timeaccess desc.",
+      "customfieldname": "Short name of the course field; used with the customfield classification.",
+      "customfieldvalue": "Value of that course field to match; -1 finds courses where it is not filled in.",
+      "searchvalue": "Text to find; used with the search classification.",
+      "requiredfields[]": "Name of a course field to return; leave the list empty for all fields."
+    }
+  },
+  "core_course_get_enrolled_courses_with_action_events_by_timeline_classification": {
+    "description": "Lists your enrolled courses that have work due, such as assignments or quizzes, in a period.",
+    "input": {
+      "classification": "One of all, allincludinghidden, inprogress, future, past, favourites, hidden, search or customfield.",
+      "limit": "Most courses to return; 0 for all.",
+      "sort": "Field to sort by with optional direction, e.g. fullname or ul.timeaccess desc.",
+      "customfieldname": "Short name of the course field; used with the customfield classification.",
+      "customfieldvalue": "Value of that course field to match; -1 finds courses where it is not filled in.",
+      "searchvalue": "Text to find; used with the search classification.",
+      "eventsfrom": "Start of the period, Unix time in seconds.",
+      "eventsto": "End of the period, Unix time in seconds."
+    }
+  },
+  "core_course_get_recent_courses": {
+    "description": "Lists the courses a user visited most recently.",
+    "input": {
+      "userid": "0 for yourself.",
+      "limit": "Most courses to return; 0 for no limit of your own.",
+      "sort": "Field to sort by with optional direction, e.g. fullname asc."
+    }
+  },
+  "core_course_get_user_administration_options": {
+    "description": "Checks which course management actions you may use in courses, such as editing settings, backup or reports."
+  },
+  "core_course_get_user_navigation_options": {
+    "description": "Checks which course pages you can open in courses, such as participants, grades, badges or competencies."
+  },
+  "core_course_import_course": {
+    "description": "Copies the activities and content of one course into another existing course, without student data.",
+    "input": {
+      "importfrom": "Id of the course to copy from.",
+      "importto": "Id of the course that receives the content.",
+      "deletecontent": "1 deletes everything in the receiving course first, 0 adds to it.",
+      "options[].name": "What to include: activities, blocks or filters. Each is included unless set to 0.",
+      "options[].value": "1 to include it, 0 to leave it out."
+    }
+  },
+  "core_course_search_courses": {
+    "description": "Searches the course catalogue for courses by words in their name or summary, or by tag, block or activity type.",
+    "input": {
+      "criterianame": "Kind of search: search for words, tagid, blocklist or modulelist; the last two are for admins.",
+      "criteriavalue": "Words to find, a tag id, a block id or an activity type name, to suit criterianame.",
+      "page": "First page is 0.",
+      "perpage": "Courses per page; 0 for all.",
+      "requiredcapabilities[]": "Only courses where you hold this permission, e.g. moodle/course:update.",
+      "limittoenrolled": "True searches only courses you are enrolled in.",
+      "onlywithcompletion": "True returns only courses with completion tracking on."
+    }
+  },
+  "core_course_set_favourite_courses": {
+    "description": "Stars courses as your favourites or removes the star.",
+    "input": {
+      "courses[].favourite": "True adds the star, false removes it."
+    }
+  },
+  "core_course_update_categories": {
+    "description": "Renames, moves or edits course categories.",
+    "input": {
+      "categories[].idnumber": "Your own reference code, not the category id.",
+      "categories[].parent": "Id of the category to move it into; 0 for the top level.",
+      "categories[].descriptionformat": "0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown."
+    }
+  },
+  "core_course_update_courses": {
+    "description": "Changes the settings of courses, such as name, dates, category, visibility or format.",
+    "input": {
+      "courses[].shortname": "Must be unique on the site.",
+      "courses[].categoryid": "Category to move the course into.",
+      "courses[].idnumber": "Your own reference code, not the course id.",
+      "courses[].summaryformat": "0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown.",
+      "courses[].format": "Course layout, e.g. topics, weeks, social or singleactivity.",
+      "courses[].showgrades": "1 shows students the gradebook, 0 hides it.",
+      "courses[].newsitems": "Number of recent announcements to show.",
+      "courses[].startdate": "Unix time in seconds.",
+      "courses[].enddate": "Unix time in seconds; 0 for no end date.",
+      "courses[].numsections": "Number of sections (topics or weeks).",
+      "courses[].maxbytes": "Largest upload in bytes; 0 for the site limit.",
+      "courses[].showreports": "1 lets students see their activity reports.",
+      "courses[].visible": "1 shows the course to students, 0 hides it.",
+      "courses[].hiddensections": "0 lists hidden sections as not available, 1 hides them completely.",
+      "courses[].groupmode": "0 no groups, 1 separate groups, 2 visible groups.",
+      "courses[].groupmodeforce": "1 applies the group mode to every activity.",
+      "courses[].defaultgroupingid": "0 for none.",
+      "courses[].enablecompletion": "1 turns completion tracking on, 0 off.",
+      "courses[].lang": "Language code to force in the course, e.g. en.",
+      "courses[].courseformatoptions[].name": "Name of a setting that belongs to the course's format.",
+      "courses[].customfields[].shortname": "Short name of an existing custom course field."
+    }
+  },
+  "core_course_view_course": {
+    "description": "Records in the logs that you opened a course page or one of its sections.",
+    "input": {
+      "sectionnumber": "Position of the section in the course, not its id; 0 when no particular section was opened."
+    }
+  }
+}

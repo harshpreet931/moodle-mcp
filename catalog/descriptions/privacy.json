@@ -1,0 +1,127 @@
+{
+  "tool_dataprivacy_approve_data_request": {
+    "description": "Approves a user's privacy (GDPR) request, so that their personal data is exported or deleted.",
+    "input": {
+      "requestid": "Id of the data request, not of the user."
+    }
+  },
+  "tool_dataprivacy_bulk_approve_data_requests": {
+    "description": "Approves several privacy (GDPR) requests at once, so that the personal data is exported or deleted.",
+    "input": {
+      "requestids[]": "Id of the data request, not of the user."
+    }
+  },
+  "tool_dataprivacy_bulk_deny_data_requests": {
+    "description": "Rejects several requests to export or delete personal data at once.",
+    "input": {
+      "requestids[]": "Id of the data request, not of the user."
+    }
+  },
+  "tool_dataprivacy_cancel_data_request": {
+    "description": "Cancels a request to export or delete personal data before it is carried out.",
+    "input": {
+      "requestid": "Id of the data request, not of the user."
+    }
+  },
+  "tool_dataprivacy_confirm_contexts_for_deletion": {
+    "description": "Confirms that courses, activities or other places past their retention period may have their personal data deleted.",
+    "input": {
+      "ids[]": "Id of the expired context record, not the context id itself."
+    }
+  },
+  "tool_dataprivacy_contact_dpo": {
+    "description": "Sends a message from the current user to the site's data protection (privacy) officer."
+  },
+  "tool_dataprivacy_create_data_request": {
+    "description": "Requests a copy or the deletion of personal data (GDPR), for oneself or another user.",
+    "input": {
+      "type": "1 to export the personal data, 2 to delete it.",
+      "foruserid": "User whose data it is about; 0 means the current user."
+    }
+  },
+  "tool_dataprivacy_delete_category": {
+    "description": "Deletes a data category from the site's privacy registry.",
+    "input": {
+      "id": "Data category id, not a course category id."
+    }
+  },
+  "tool_dataprivacy_delete_purpose": {
+    "description": "Deletes a purpose, with its data retention period, from the site's privacy registry.",
+    "input": {
+      "id": "Purpose id."
+    }
+  },
+  "tool_dataprivacy_deny_data_request": {
+    "description": "Rejects a user's request to export or delete personal data.",
+    "input": {
+      "requestid": "Id of the data request, not of the user."
+    }
+  },
+  "tool_dataprivacy_get_access_information": {
+    "description": "Shows whether the current user may contact the privacy officer or request data export or deletion, and has requests in progress."
+  },
+  "tool_dataprivacy_get_data_request": {
+    "description": "Gets one privacy (GDPR) request with its type, status, requester and comments.",
+    "input": {
+      "requestid": "Id of the data request, not of the user."
+    }
+  },
+  "tool_dataprivacy_get_data_requests": {
+    "description": "Lists requests to export or delete personal data (GDPR), filtered by user, status or type.",
+    "input": {
+      "userid": "0 for all users.",
+      "statuses[]": "0 pending, 2 awaiting approval, 3 approved, 4 processing, 5 complete, 6 cancelled, 7 rejected, 8 download ready, 9 expired, 10 deleted.",
+      "types[]": "1 export of personal data, 2 deletion of personal data, 3 general enquiry.",
+      "creationmethods[]": "0 created by hand, 1 created automatically.",
+      "sort": "id, status or timemodified, optionally followed by ASC or DESC.",
+      "limitfrom": "Number of requests to skip.",
+      "limitnum": "0 for no limit."
+    }
+  },
+  "tool_dataprivacy_get_users": {
+    "description": "Searches for users by name or email, to make a privacy request on their behalf."
+  },
+  "tool_dataprivacy_mark_complete": {
+    "description": "Marks a general privacy enquiry to the data protection officer as dealt with.",
+    "input": {
+      "requestid": "Id of the data request, not of the user."
+    }
+  },
+  "tool_dataprivacy_set_context_defaults": {
+    "description": "Sets the default data category and purpose, and so the retention period, for a type of place such as courses or activities.",
+    "input": {
+      "contextlevel": "40 course categories, 50 courses, 70 activities, 80 blocks.",
+      "category": "Data category id from the privacy registry, not a course category; -1 to inherit; 0 is refused.",
+      "purpose": "Purpose id from the privacy registry; -1 to inherit; 0 is refused.",
+      "activity": "Activity type such as forum or quiz, to set the default for that type only.",
+      "override": "True to also replace settings made on individual courses or activities."
+    }
+  },
+  "tool_policy_get_policy_version": {
+    "description": "Gets the text of one version of a site policy, such as the privacy policy or terms of use.",
+    "input": {
+      "versionid": "Policy version id, not the policy id.",
+      "behalfid": "Id of the user for whom the policy is viewed, for example a child; 0 for oneself."
+    }
+  },
+  "tool_policy_get_user_acceptances": {
+    "description": "Lists the site policies and whether a user has accepted or declined each of them.",
+    "input": {
+      "userid": "0 means the current user."
+    }
+  },
+  "tool_policy_set_acceptances_status": {
+    "description": "Accepts or declines site policies for the current user or for another user.",
+    "input": {
+      "policies[].versionid": "Policy version id, not the policy id.",
+      "policies[].status": "1 to accept, 0 to decline.",
+      "userid": "0 means the current user."
+    }
+  },
+  "tool_policy_submit_accept_on_behalf": {
+    "description": "Records site policy consent on behalf of other users, from the data of the consent form.",
+    "input": {
+      "jsonformdata": "URL-encoded form fields, wrapped as a JSON string."
+    }
+  }
+}

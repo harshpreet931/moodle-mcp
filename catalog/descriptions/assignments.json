@@ -1,0 +1,231 @@
+{
+  "mod_assign_copy_previous_attempt": {
+    "description": "Copies the current user's previous assignment submission into their new attempt, so they can improve and resubmit it.",
+    "input": {
+      "assignmentid": "Instance id of the assignment, not its course module id."
+    }
+  },
+  "mod_assign_delete_overrides": {
+    "description": "Deletes assignment overrides, so the affected students or groups get the normal deadlines and limits again.",
+    "input": {
+      "data.assignid": "Instance id of the assignment, not its course module id.",
+      "data.ids[]": "Id of the override, not of the user or group.",
+      "data.recalculatepenalties": "True to work out late submission penalties again."
+    }
+  },
+  "mod_assign_get_assignments": {
+    "description": "Lists the assignments in the given courses with due dates, cut-off dates, maximum grade and submission settings.",
+    "input": {
+      "courseids": "Leave empty for all courses the current user is enrolled in.",
+      "capabilities": "Only courses where the current user has all these capabilities.",
+      "includenotenrolledcourses": "True to include requested courses the user can see without being enrolled."
+    }
+  },
+  "mod_assign_get_grades": {
+    "description": "Lists the grades given to students in one or more assignments, only for each student's latest attempt.",
+    "input": {
+      "assignmentids[]": "Instance id of the assignment, not its course module id.",
+      "since": "Only grades changed since this Unix timestamp in seconds."
+    }
+  },
+  "mod_assign_get_overrides": {
+    "description": "Lists the user and group overrides of an assignment, such as individual deadlines and time limits.",
+    "input": {
+      "assignid": "Instance id of the assignment, not its course module id."
+    }
+  },
+  "mod_assign_get_participant": {
+    "description": "Gets one student's status in an assignment: submitted, needs grading, extension granted and their due date.",
+    "input": {
+      "assignid": "Instance id of the assignment, not its course module id.",
+      "embeduser": "True to include the profile of the user."
+    }
+  },
+  "mod_assign_get_submission_status": {
+    "description": "Shows a student's assignment submission with status, files, grade and feedback, and for teachers a grading summary.",
+    "input": {
+      "assignid": "Instance id of the assignment, not its course module id.",
+      "userid": "0 means the current user.",
+      "groupid": "Group for the teacher's grading summary only; 0 for all groups."
+    }
+  },
+  "mod_assign_get_submissions": {
+    "description": "Lists the work students submitted in one or more assignments, with their text and files. Only the latest attempt is included; mod_assign_get_submission_status has earlier ones.",
+    "input": {
+      "assignmentids[]": "Instance id of the assignment, not its course module id.",
+      "status": "new, draft, submitted or reopened; empty for all.",
+      "since": "Only submissions changed since this Unix timestamp in seconds; 0 for no limit.",
+      "before": "Only submissions changed before this Unix timestamp in seconds; 0 for no limit."
+    }
+  },
+  "mod_assign_get_user_flags": {
+    "description": "Lists per student whether an assignment submission is locked, extended or at which marking workflow state it is.",
+    "input": {
+      "assignmentids[]": "Instance id of the assignment, not its course module id."
+    }
+  },
+  "mod_assign_get_user_mappings": {
+    "description": "Shows which user is behind each anonymous participant number in assignments with anonymous marking.",
+    "input": {
+      "assignmentids[]": "Instance id of the assignment, not its course module id."
+    }
+  },
+  "mod_assign_list_participants": {
+    "description": "Lists the students of an assignment with who has submitted, who needs grading and who has an extension.",
+    "input": {
+      "assignid": "Instance id of the assignment, not its course module id.",
+      "groupid": "0 for all groups.",
+      "filter": "Text to search for in names; empty for everyone.",
+      "limit": "0 for no limit.",
+      "onlyids": "True to return only ids and names instead of full profiles.",
+      "includeenrolments": "True adds the courses each user is enrolled in; no effect with onlyids.",
+      "tablesort": "True to use the sorting chosen in the grading table.",
+      "marking": "True lists only the students allocated to you as a marker, when the assignment allocates markers."
+    }
+  },
+  "mod_assign_lock_submissions": {
+    "description": "Locks assignment submissions so that the given students can no longer change their work.",
+    "input": {
+      "assignmentid": "Instance id of the assignment, not its course module id."
+    }
+  },
+  "mod_assign_remove_submission": {
+    "description": "Deletes the submitted work of one student from an assignment.",
+    "input": {
+      "assignid": "Instance id of the assignment, not its course module id."
+    }
+  },
+  "mod_assign_reveal_identities": {
+    "description": "Reveals the student names in an assignment with anonymous marking. The names cannot be hidden again.",
+    "input": {
+      "assignmentid": "Instance id of the assignment, not its course module id."
+    }
+  },
+  "mod_assign_revert_submissions_to_draft": {
+    "description": "Reopens submitted assignments of the given students as drafts, so that they can change and resubmit them.",
+    "input": {
+      "assignmentid": "Instance id of the assignment, not its course module id."
+    }
+  },
+  "mod_assign_save_grade": {
+    "description": "Grades one student's assignment submission, with feedback comments, feedback files or rubric results.",
+    "input": {
+      "assignmentid": "Instance id of the assignment, not its course module id.",
+      "grade": "Points, or the position of the item when a scale is used (first is 1); -1 means no grade.",
+      "attemptnumber": "Attempt number starting at 0, or -1 for the latest attempt.",
+      "addattempt": "True to let the student make another attempt, if the assignment reopens attempts manually.",
+      "workflowstate": "Marking workflow state: notmarked, inmarking, readyforreview, inreview, readyforrelease or released; empty if the workflow is not used.",
+      "applytoall": "For group submissions: true gives the same grade and feedback to every member of the group.",
+      "plugindata.assignfeedbackcomments_editor": "Written feedback comment for the student.",
+      "plugindata.assignfeedbackcomments_editor.format": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown.",
+      "plugindata.files_filemanager": "Item id of a draft file area holding the feedback files.",
+      "advancedgradingdata": "Only for assignments graded with a rubric or marking guide.",
+      "advancedgradingdata.guide.criteria[].fillings[].score": "Points given for this criterion.",
+      "advancedgradingdata.rubric.criteria[].fillings[].levelid": "Id of the rubric level chosen for this criterion."
+    }
+  },
+  "mod_assign_save_grades": {
+    "description": "Grades the assignment of several students at once, with feedback for each.",
+    "input": {
+      "assignmentid": "Instance id of the assignment, not its course module id.",
+      "applytoall": "For group submissions: true gives the same grade and feedback to every member of the group.",
+      "grades[].grade": "Points, or the position of the item when a scale is used (first is 1); -1 means no grade.",
+      "grades[].attemptnumber": "Attempt number starting at 0, or -1 for the latest attempt.",
+      "grades[].addattempt": "True to let the student make another attempt, if the assignment reopens attempts manually.",
+      "grades[].workflowstate": "Marking workflow state: notmarked, inmarking, readyforreview, inreview, readyforrelease or released; empty if the workflow is not used.",
+      "grades[].plugindata.assignfeedbackcomments_editor": "Written feedback comment for the student.",
+      "grades[].plugindata.assignfeedbackcomments_editor.format": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown.",
+      "grades[].plugindata.files_filemanager": "Item id of a draft file area holding the feedback files.",
+      "grades[].advancedgradingdata": "Only for assignments graded with a rubric or marking guide.",
+      "grades[].advancedgradingdata.guide.criteria[].fillings[].score": "Points given for this criterion.",
+      "grades[].advancedgradingdata.rubric.criteria[].fillings[].levelid": "Id of the rubric level chosen for this criterion."
+    }
+  },
+  "mod_assign_save_overrides": {
+    "description": "Creates or changes assignment overrides that give a student or group their own deadline or extra time. When changing one, send every value to keep: a date or time limit left out is cleared.",
+    "input": {
+      "data.assignid": "Instance id of the assignment, not its course module id.",
+      "data.overrides[].id": "Existing override to change, together with its userid or groupid; leave out to create one.",
+      "data.overrides[].groupid": "Give either a group or a user, not both.",
+      "data.overrides[].userid": "Give either a user or a group, not both.",
+      "data.overrides[].allowsubmissionsfromdate": "Unix timestamp in seconds.",
+      "data.overrides[].duedate": "Unix timestamp in seconds.",
+      "data.overrides[].cutoffdate": "Last moment to submit, as a Unix timestamp in seconds.",
+      "data.overrides[].timelimit": "Seconds allowed for a timed assignment.",
+      "data.overrides[].reasonformat": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown.",
+      "data.recalculatepenalties": "True to work out late submission penalties again."
+    }
+  },
+  "mod_assign_save_submission": {
+    "description": "Saves the current user's own work for an assignment, as online text or files. If the assignment uses drafts, it must still be submitted for grading.",
+    "input": {
+      "assignmentid": "Instance id of the assignment, not its course module id.",
+      "plugindata.onlinetext_editor.format": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown.",
+      "plugindata.onlinetext_editor.itemid": "Item id of a draft file area for files embedded in the text.",
+      "plugindata.files_filemanager": "Item id of a draft file area holding the uploaded files."
+    }
+  },
+  "mod_assign_save_user_extensions": {
+    "description": "Gives students an extension, a later due date for an assignment.",
+    "input": {
+      "assignmentid": "Instance id of the assignment, not its course module id.",
+      "dates[]": "New due date as a Unix timestamp in seconds, one for each of userids in the same order; 0 removes the extension."
+    }
+  },
+  "mod_assign_set_user_flags": {
+    "description": "Sets per student whether an assignment is locked, its extension date, marking workflow state and allocated marker.",
+    "input": {
+      "assignmentid": "Instance id of the assignment, not its course module id.",
+      "userflags[].locked": "1 stops the student from changing the submission, 0 allows it.",
+      "userflags[].mailed": "1 if the student has already been notified of the grade, 0 if not.",
+      "userflags[].extensionduedate": "Unix timestamp in seconds.",
+      "userflags[].workflowstate": "Marking workflow state: notmarked, inmarking, readyforreview, inreview, readyforrelease or released; empty if the workflow is not used.",
+      "userflags[].allocatedmarker": "User id of the teacher who is to mark the work."
+    }
+  },
+  "mod_assign_start_submission": {
+    "description": "Starts the clock on a timed assignment for the current user.",
+    "input": {
+      "assignid": "Instance id of the assignment, not its course module id."
+    }
+  },
+  "mod_assign_submit_for_grading": {
+    "description": "Submits the current user's draft assignment for grading, after which it can normally not be edited.",
+    "input": {
+      "assignmentid": "Instance id of the assignment, not its course module id.",
+      "acceptsubmissionstatement": "True to agree to the statement that the work is the student's own."
+    }
+  },
+  "mod_assign_submit_grading_form": {
+    "description": "Saves a student's grade and feedback from the assignment grading form. Saving a grade directly is simpler for most uses.",
+    "input": {
+      "assignmentid": "Instance id of the assignment, not its course module id.",
+      "jsonformdata": "URL-encoded form fields, wrapped as a JSON string.",
+      "marker": "True saves your mark as one of several allocated markers, false the overall grade."
+    }
+  },
+  "mod_assign_unlock_submissions": {
+    "description": "Unlocks assignment submissions so that the given students can change their work again.",
+    "input": {
+      "assignmentid": "Instance id of the assignment, not its course module id."
+    }
+  },
+  "mod_assign_view_assign": {
+    "description": "Records that the current user opened an assignment, which can count towards completion.",
+    "input": {
+      "assignid": "Instance id of the assignment, not its course module id."
+    }
+  },
+  "mod_assign_view_grading_table": {
+    "description": "Records that the current user looked at the table of submissions and grades of an assignment.",
+    "input": {
+      "assignid": "Instance id of the assignment, not its course module id."
+    }
+  },
+  "mod_assign_view_submission_status": {
+    "description": "Records that the current user looked at their submission status in an assignment.",
+    "input": {
+      "assignid": "Instance id of the assignment, not its course module id."
+    }
+  }
+}

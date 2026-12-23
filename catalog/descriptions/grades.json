@@ -1,0 +1,223 @@
+{
+  "core_grades_create_gradecategories": {
+    "description": "Adds grade categories to a course's gradebook, setting how their grades are combined, dropped and shown.",
+    "input": {
+      "categories[].options.aggregation": "How grades are combined: 0 mean, 2 median, 4 lowest, 6 highest, 8 mode, 10 weighted mean, 11 simple weighted mean, 12 mean with extra credit, 13 natural (sum).",
+      "categories[].options.aggregateonlygraded": "Leave ungraded items out instead of counting them as the minimum.",
+      "categories[].options.aggregateoutcomes": "Count outcomes in the category total.",
+      "categories[].options.droplow": "How many of the lowest grades to ignore.",
+      "categories[].options.itemname": "Name of the category total.",
+      "categories[].options.gradetype": "0 none, 1 value (the default), 3 text; 2, a scale, is refused.",
+      "categories[].options.grademax": "100 if left out; must be higher than grademin.",
+      "categories[].options.grademin": "1 if left out, so send 0 for the usual range.",
+      "categories[].options.gradepass": "Grade needed to pass; 1 if left out.",
+      "categories[].options.display": "How the total is shown: 0 gradebook default, 1 real, 2 percentage, 3 letter.",
+      "categories[].options.decimals": "Number of decimal places shown.",
+      "categories[].options.hiddenuntil": "Unix time until which the total stays hidden.",
+      "categories[].options.locktime": "Unix time after which the total is locked.",
+      "categories[].options.weightoverride": "Use the weight given in aggregationcoef2 instead of the calculated one.",
+      "categories[].options.aggregationcoef2": "Weight of the category in its parent, in percent: 25, not 0.25; used with weightoverride.",
+      "categories[].options.parentcategoryid": "Category to put this one in; the course's top category if left out.",
+      "categories[].options.parentcategoryidnumber": "ID number of the parent category, as an alternative to parentcategoryid."
+    }
+  },
+  "core_grades_get_feedback": {
+    "description": "Reads the teacher's feedback comment on a student's grade for one gradebook item.",
+    "input": {
+      "itemid": "Grade item id, not an activity id."
+    }
+  },
+  "core_grades_get_gradable_users": {
+    "description": "Lists the students in a course who can be graded, optionally only one group.",
+    "input": {
+      "groupid": "0 for all groups.",
+      "onlyactive": "Leave out users whose enrolment is suspended or not current."
+    }
+  },
+  "core_grades_get_grade_tree": {
+    "description": "Shows the structure of a course's gradebook, its categories and the items inside them, as JSON."
+  },
+  "core_grades_get_gradeitems": {
+    "description": "Lists the grade items in a course's gradebook, with name and category."
+  },
+  "core_grades_grader_gradingpanel_point_fetch": {
+    "description": "Reads a student's current points grade in an activity that is graded with plain points.",
+    "input": {
+      "component": "Activity plugin being graded, e.g. mod_forum.",
+      "contextid": "Context id of the activity, not its course module id.",
+      "itemname": "Name of the gradable part of the activity, e.g. forum for whole-forum grading.",
+      "gradeduserid": "Student being graded."
+    }
+  },
+  "core_grades_grader_gradingpanel_point_store": {
+    "description": "Gives a student a grade in points in an activity, such as whole-forum grading.",
+    "input": {
+      "component": "Activity plugin being graded, e.g. mod_forum.",
+      "contextid": "Context id of the activity, not its course module id.",
+      "itemname": "Name of the gradable part of the activity, e.g. forum for whole-forum grading.",
+      "gradeduserid": "Student being graded.",
+      "notifyuser": "Tell the student about the grade.",
+      "formdata": "URL-encoded form data holding the points, e.g. grade=85."
+    }
+  },
+  "core_grades_grader_gradingpanel_scale_fetch": {
+    "description": "Reads a student's current grade and the choices available in an activity that is graded with a scale.",
+    "input": {
+      "component": "Activity plugin being graded, e.g. mod_forum.",
+      "contextid": "Context id of the activity, not its course module id.",
+      "itemname": "Name of the gradable part of the activity, e.g. forum for whole-forum grading.",
+      "gradeduserid": "Student being graded."
+    }
+  },
+  "core_grades_grader_gradingpanel_scale_store": {
+    "description": "Gives a student a grade from a scale, such as Good or Excellent, in an activity.",
+    "input": {
+      "component": "Activity plugin being graded, e.g. mod_forum.",
+      "contextid": "Context id of the activity, not its course module id.",
+      "itemname": "Name of the gradable part of the activity, e.g. forum for whole-forum grading.",
+      "gradeduserid": "Student being graded.",
+      "notifyuser": "Tell the student about the grade.",
+      "formdata": "URL-encoded form data holding the chosen option's value from the matching fetch function, e.g. grade=2."
+    }
+  },
+  "core_grades_update_grades": {
+    "description": "Writes grades for students into the gradebook item of an activity, without feedback, and can change that item's settings. Returns 0 when it worked, 1 failed, 2 several items matched, 4 item locked.",
+    "input": {
+      "source": "Free text saying where the grades come from, kept in the grade history.",
+      "component": "Activity plugin, e.g. mod_assign.",
+      "activityid": "Course module id of the activity.",
+      "itemnumber": "Which grade item of the activity; 0 for the main one.",
+      "grades[].studentid": "User id of the student.",
+      "grades[].str_feedback": "Has no effect; the feedback is not saved.",
+      "itemdetails.gradetype": "1 for points, 2 for a scale, 3 for text only, 0 for no grade.",
+      "itemdetails.multfactor": "Every grade is multiplied by this.",
+      "itemdetails.plusfactor": "This is added to every grade.",
+      "itemdetails.deleted": "true deletes the grade item."
+    }
+  },
+  "core_grading_get_definitions": {
+    "description": "Reads the rubrics and marking guides set up for activities, with their criteria, levels and scores.",
+    "input": {
+      "cmids[]": "Course module id.",
+      "areaname": "Gradable area of the activity, e.g. submissions for an assignment.",
+      "activeonly": "Only return the grading form currently in use."
+    }
+  },
+  "core_grading_get_gradingform_instances": {
+    "description": "Lists how a rubric or marking guide was filled in for each graded student, with scores and remarks.",
+    "input": {
+      "definitionid": "Id of the rubric or guide, as given by core_grading_get_definitions.",
+      "since": "Unix time; only forms changed since then. 0 for all."
+    }
+  },
+  "core_grading_save_definitions": {
+    "description": "Creates or changes the rubric or marking guide of an activity. Existing criteria and levels that are not sent again are deleted.",
+    "input": {
+      "areas[].cmid": "Course module id; does not decide which activity is changed.",
+      "areas[].contextid": "Context id of the activity, as core_grading_get_definitions returns it. This, not cmid, decides which activity is changed.",
+      "areas[].component": "Activity plugin, e.g. mod_assign.",
+      "areas[].areaname": "Gradable area of the activity, e.g. submissions for an assignment.",
+      "areas[].activemethod": "Grading method to use: rubric or guide.",
+      "areas[].definitions[].id": "Id of an existing definition to change; leave out to create one.",
+      "areas[].definitions[].method": "rubric or guide.",
+      "areas[].definitions[].descriptionformat": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown.",
+      "areas[].definitions[].status": "10 draft, 20 ready for use.",
+      "areas[].definitions[].copiedfromid": "Definition this one was copied from.",
+      "areas[].definitions[].timecreated": "Unix time.",
+      "areas[].definitions[].usercreated": "User id of the creator.",
+      "areas[].definitions[].timemodified": "Unix time.",
+      "areas[].definitions[].usermodified": "User id of the last editor.",
+      "areas[].definitions[].guide.guide_criteria[].id": "Id of an existing one to change; leave out to add a new one.",
+      "areas[].definitions[].guide.guide_criteria[].description": "Explanation for students.",
+      "areas[].definitions[].guide.guide_criteria[].descriptionformat": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown.",
+      "areas[].definitions[].guide.guide_criteria[].shortname": "Name of the criterion.",
+      "areas[].definitions[].guide.guide_criteria[].descriptionmarkers": "Explanation for the people grading.",
+      "areas[].definitions[].guide.guide_criteria[].descriptionmarkersformat": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown.",
+      "areas[].definitions[].guide.guide_comments[].id": "Id of an existing one to change; leave out to add a new one.",
+      "areas[].definitions[].guide.guide_comments[].description": "Frequently used comment that graders can insert.",
+      "areas[].definitions[].guide.guide_comments[].descriptionformat": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown.",
+      "areas[].definitions[].rubric.rubric_criteria[].id": "Id of an existing one to change; leave out to add a new one.",
+      "areas[].definitions[].rubric.rubric_criteria[].description": "What the criterion assesses.",
+      "areas[].definitions[].rubric.rubric_criteria[].descriptionformat": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown.",
+      "areas[].definitions[].rubric.rubric_criteria[].levels[].id": "Id of an existing level to change; leave out to add a new one.",
+      "areas[].definitions[].rubric.rubric_criteria[].levels[].score": "Points for reaching this level.",
+      "areas[].definitions[].rubric.rubric_criteria[].levels[].definition": "Text describing the level.",
+      "areas[].definitions[].rubric.rubric_criteria[].levels[].definitionformat": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown."
+    }
+  },
+  "gradereport_overview_get_course_grades": {
+    "description": "Lists a student's overall grade in each of their courses.",
+    "input": {
+      "userid": "0 for the current user."
+    }
+  },
+  "gradereport_overview_view_grade_report": {
+    "description": "Logs that the current user opened the overview of grades across courses.",
+    "input": {
+      "userid": "User whose grades were viewed; 0 for the current user."
+    }
+  },
+  "gradereport_user_get_access_information": {
+    "description": "Tells whether the current user may see their own grades or everyone's in a course."
+  },
+  "gradereport_user_get_grade_items": {
+    "description": "Lists grades and feedback for every graded item in a course, for one student or the whole class.",
+    "input": {
+      "userid": "0 for all students, which needs permission to see everyone's grades.",
+      "groupid": "0 for all groups."
+    }
+  },
+  "gradereport_user_get_grades_table": {
+    "description": "Shows a course's user grade report as a formatted table for one student or the whole class.",
+    "input": {
+      "userid": "0 for all students, which needs permission to see everyone's grades.",
+      "groupid": "0 for all groups."
+    }
+  },
+  "gradereport_user_view_grade_report": {
+    "description": "Logs that the current user opened the grade report of a course.",
+    "input": {
+      "userid": "User whose grades were viewed; 0 for the current user."
+    }
+  },
+  "gradingform_guide_grader_gradingpanel_fetch": {
+    "description": "Reads the marking guide used to grade a student in an activity, with the scores and remarks given so far.",
+    "input": {
+      "component": "Activity plugin being graded, e.g. mod_forum.",
+      "contextid": "Context id of the activity, not its course module id.",
+      "itemname": "Name of the gradable part of the activity, e.g. forum for whole-forum grading.",
+      "gradeduserid": "Student being graded."
+    }
+  },
+  "gradingform_guide_grader_gradingpanel_store": {
+    "description": "Grades a student with a marking guide, giving a score and remark for each criterion.",
+    "input": {
+      "component": "Activity plugin being graded, e.g. mod_forum.",
+      "contextid": "Context id of the activity, not its course module id.",
+      "itemname": "Name of the gradable part of the activity, e.g. forum for whole-forum grading.",
+      "gradeduserid": "Student being graded.",
+      "notifyuser": "Tell the student about the grade.",
+      "formdata": "URL-encoded form data with instanceid from the matching fetch function and, for each criterion id, advancedgrading[criteria][ID][score] and advancedgrading[criteria][ID][remark]."
+    }
+  },
+  "gradingform_rubric_grader_gradingpanel_fetch": {
+    "description": "Reads the rubric used to grade a student in an activity, with the levels and remarks chosen so far.",
+    "input": {
+      "component": "Activity plugin being graded, e.g. mod_forum.",
+      "contextid": "Context id of the activity, not its course module id.",
+      "itemname": "Name of the gradable part of the activity, e.g. forum for whole-forum grading.",
+      "gradeduserid": "Student being graded."
+    }
+  },
+  "gradingform_rubric_grader_gradingpanel_store": {
+    "description": "Grades a student with a rubric, choosing a level and remark for each criterion.",
+    "input": {
+      "component": "Activity plugin being graded, e.g. mod_forum.",
+      "contextid": "Context id of the activity, not its course module id.",
+      "itemname": "Name of the gradable part of the activity, e.g. forum for whole-forum grading.",
+      "gradeduserid": "Student being graded.",
+      "notifyuser": "Tell the student about the grade.",
+      "formdata": "URL-encoded form data with instanceid from the matching fetch function and, for each criterion id, advancedgrading[criteria][ID][levelid] and advancedgrading[criteria][ID][remark]."
+    }
+  }
+}

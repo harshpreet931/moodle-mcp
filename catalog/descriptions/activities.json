@@ -1,0 +1,740 @@
+{
+  "core_xapi_delete_state": {
+    "description": "Deletes one saved xAPI state, such as the stored progress of a user in interactive H5P content.",
+    "input": {
+      "component": "Plugin that owns the state, such as mod_h5pactivity.",
+      "activityId": "xAPI activity identifier (an IRI), not a Moodle id.",
+      "agent": "xAPI agent as a JSON string; must be the current user, others are refused."
+    }
+  },
+  "core_xapi_delete_states": {
+    "description": "Deletes all xAPI states the current user has saved for an activity, clearing their stored progress.",
+    "input": {
+      "component": "Plugin that owns the state, such as mod_h5pactivity.",
+      "activityId": "xAPI activity identifier (an IRI), not a Moodle id.",
+      "agent": "xAPI agent as a JSON string; must be the current user, others are refused.",
+      "registration": "UUID of one run of the activity, to delete only the states of that run."
+    }
+  },
+  "core_xapi_get_state": {
+    "description": "Gets one saved xAPI state of a user, such as where they stopped in interactive content.",
+    "input": {
+      "component": "Plugin that owns the state, such as mod_h5pactivity.",
+      "activityId": "xAPI activity identifier (an IRI), not a Moodle id.",
+      "agent": "xAPI agent as a JSON string; must be the current user, others are refused."
+    }
+  },
+  "core_xapi_get_states": {
+    "description": "Lists the ids of the xAPI states saved for a user in an activity.",
+    "input": {
+      "component": "Plugin that owns the state, such as mod_h5pactivity.",
+      "activityId": "xAPI activity identifier (an IRI), not a Moodle id.",
+      "agent": "xAPI agent as a JSON string; must be the current user, others are refused.",
+      "since": "Only states saved after this Unix time in seconds or ISO 8601 date."
+    }
+  },
+  "core_xapi_post_state": {
+    "description": "Saves an xAPI state for a user so that interactive content can resume from the same progress later.",
+    "input": {
+      "component": "Plugin that owns the state, such as mod_h5pactivity.",
+      "activityId": "xAPI activity identifier (an IRI), not a Moodle id.",
+      "agent": "xAPI agent as a JSON string; must be the current user, others are refused.",
+      "stateData": "The state to store, as a JSON string."
+    }
+  },
+  "core_xapi_statement_post": {
+    "description": "Sends xAPI statements about what a learner did, such as answers and results in H5P content, to a Moodle plugin.",
+    "input": {
+      "component": "Plugin that receives the statements, such as mod_h5pactivity.",
+      "requestjson": "One xAPI statement or an array of them, as a JSON string."
+    }
+  },
+  "mod_bigbluebuttonbn_can_join": {
+    "description": "Checks whether the current user can join a BigBlueButton meeting right now.",
+    "input": {
+      "cmid": "Course module id, not the instance id.",
+      "groupid": "Each group has a meeting of its own; 0 is the shared one for everybody."
+    }
+  },
+  "mod_bigbluebuttonbn_completion_validate": {
+    "description": "Rechecks activity completion for the participants of a BigBlueButton meeting.",
+    "input": {
+      "bigbluebuttonbnid": "Instance id of the BigBlueButton activity, not its course module id."
+    }
+  },
+  "mod_bigbluebuttonbn_end_meeting": {
+    "description": "Ends a running BigBlueButton meeting for everyone in it.",
+    "input": {
+      "bigbluebuttonbnid": "Instance id of the BigBlueButton activity, not its course module id.",
+      "groupid": "Each group has a meeting of its own; 0 is the shared one for everybody."
+    }
+  },
+  "mod_bigbluebuttonbn_get_bigbluebuttonbns_by_courses": {
+    "description": "Lists the BigBlueButton video meeting activities in the given courses.",
+    "input": {
+      "courseids": "Leave empty for all courses the current user is enrolled in."
+    }
+  },
+  "mod_bigbluebuttonbn_get_join_url": {
+    "description": "Gets the personal link with which the current user joins a BigBlueButton video meeting.",
+    "input": {
+      "cmid": "Course module id, not the instance id.",
+      "groupid": "Each group has a meeting of its own; 0 is the shared one for everybody."
+    }
+  },
+  "mod_bigbluebuttonbn_get_recordings": {
+    "description": "Lists the recordings of past meetings in a BigBlueButton activity.",
+    "input": {
+      "bigbluebuttonbnid": "Instance id of the BigBlueButton activity, not its course module id.",
+      "tools": "Comma-separated actions to offer for each recording."
+    }
+  },
+  "mod_bigbluebuttonbn_get_recordings_to_import": {
+    "description": "Lists recordings from other BigBlueButton activities or courses that can be imported into this one.",
+    "input": {
+      "destinationinstanceid": "Instance id of the BigBlueButton activity to import into.",
+      "sourcebigbluebuttonbnid": "Instance id of the BigBlueButton activity to take recordings from; 0 for all those of the source course.",
+      "tools": "Comma-separated actions to offer for each recording."
+    }
+  },
+  "mod_bigbluebuttonbn_meeting_info": {
+    "description": "Shows the state of a BigBlueButton meeting: whether it is running, opening times, number of participants and guest access.",
+    "input": {
+      "bigbluebuttonbnid": "Instance id of the BigBlueButton activity, not its course module id.",
+      "groupid": "Each group has a meeting of its own; 0 is the shared one for everybody.",
+      "updatecache": "True to ask the meeting server again instead of using cached information."
+    }
+  },
+  "mod_bigbluebuttonbn_update_recording": {
+    "description": "Changes a BigBlueButton recording: publishes, hides, protects, imports or deletes it.",
+    "input": {
+      "bigbluebuttonbnid": "Instance id of the BigBlueButton activity, not its course module id: the one that has the recording, or for import the one that receives it.",
+      "recordingid": "Moodle's own number for the recording, not the id used by the meeting server.",
+      "action": "One of publish, unpublish, protect, unprotect, edit, import or delete.",
+      "additionaloptions": "Send \"{}\"; no action uses it, so edit cannot change a name or description."
+    }
+  },
+  "mod_bigbluebuttonbn_view_bigbluebuttonbn": {
+    "description": "Records that the current user opened a BigBlueButton activity, which can count towards completion.",
+    "input": {
+      "bigbluebuttonbnid": "Instance id of the BigBlueButton activity, not its course module id."
+    }
+  },
+  "mod_choice_delete_choice_responses": {
+    "description": "Deletes votes from a choice activity: your own, or as a teacher those of others by response id. Students can do so only while the choice is open and lets them change their answer.",
+    "input": {
+      "choiceid": "Instance id of the choice, not its course module id.",
+      "responses": "Empty deletes only your own votes, for teachers too.",
+      "responses[]": "Id of a stored answer (answerid in the results), not of an option."
+    }
+  },
+  "mod_choice_get_choice_options": {
+    "description": "Lists the options the current user can pick in a choice poll, with places taken and their own selection.",
+    "input": {
+      "choiceid": "Instance id of the choice, not its course module id."
+    }
+  },
+  "mod_choice_get_choice_results": {
+    "description": "Shows the results of a choice poll: votes and percentage for each option, and who chose it when visible.",
+    "input": {
+      "choiceid": "Instance id of the choice, not its course module id."
+    }
+  },
+  "mod_choice_get_choices_by_courses": {
+    "description": "Lists the choice (poll) activities in the given courses with their settings and opening times.",
+    "input": {
+      "courseids": "Leave empty for all courses the current user is enrolled in."
+    }
+  },
+  "mod_choice_submit_choice_response": {
+    "description": "Votes in a choice poll as the current user.",
+    "input": {
+      "choiceid": "Instance id of the choice, not its course module id.",
+      "responses[]": "Id of a chosen option. Give several only if the choice allows more than one."
+    }
+  },
+  "mod_choice_view_choice": {
+    "description": "Records that the current user opened a choice activity, which can count towards completion.",
+    "input": {
+      "choiceid": "Instance id of the choice, not its course module id."
+    }
+  },
+  "mod_feedback_get_analysis": {
+    "description": "Summarises the answers to a feedback survey question by question, with the number of completed responses.",
+    "input": {
+      "feedbackid": "Instance id of the feedback activity, not its course module id.",
+      "groupid": "0 takes your current group, or everyone if the activity has no groups.",
+      "courseid": "Only matters for a feedback on the site home page: the course the answers are about."
+    }
+  },
+  "mod_feedback_get_current_completed_tmp": {
+    "description": "Gets the record of the feedback survey the current user has started but not yet submitted.",
+    "input": {
+      "feedbackid": "Instance id of the feedback activity, not its course module id.",
+      "courseid": "Only matters for a feedback on the site home page: the course the answers are about."
+    }
+  },
+  "mod_feedback_get_feedback_access_information": {
+    "description": "Shows what the current user may do in a feedback survey and whether it is open, anonymous or already submitted.",
+    "input": {
+      "feedbackid": "Instance id of the feedback activity, not its course module id.",
+      "courseid": "Only matters for a feedback on the site home page: the course the answers are about."
+    }
+  },
+  "mod_feedback_get_feedbacks_by_courses": {
+    "description": "Lists the feedback survey activities in the given courses with their settings and opening times.",
+    "input": {
+      "courseids": "Leave empty for all courses the current user is enrolled in."
+    }
+  },
+  "mod_feedback_get_finished_responses": {
+    "description": "Gets the answers the current user gave in their last submitted feedback survey.",
+    "input": {
+      "feedbackid": "Instance id of the feedback activity, not its course module id.",
+      "courseid": "Only matters for a feedback on the site home page: the course the answers are about."
+    }
+  },
+  "mod_feedback_get_items": {
+    "description": "Lists all questions and other items of a feedback survey.",
+    "input": {
+      "feedbackid": "Instance id of the feedback activity, not its course module id.",
+      "courseid": "Only matters for a feedback on the site home page: the course the answers are about."
+    }
+  },
+  "mod_feedback_get_last_completed": {
+    "description": "Gets the record of the current user's most recent submission of a feedback survey, without the answers.",
+    "input": {
+      "feedbackid": "Instance id of the feedback activity, not its course module id.",
+      "courseid": "Only matters for a feedback on the site home page: the course the answers are about."
+    }
+  },
+  "mod_feedback_get_non_respondents": {
+    "description": "Lists the students who have not answered a feedback survey yet, and whether they have started it. Fails for anonymous surveys and those on the site home page.",
+    "input": {
+      "feedbackid": "Instance id of the feedback activity, not its course module id.",
+      "groupid": "0 takes your current group, or everyone if the activity has no groups.",
+      "sort": "firstname, lastname or lastaccess.",
+      "page": "Page number, starting at 0.",
+      "perpage": "Students per page. Set it when paging: with 0 you get 20, and page counts students to skip.",
+      "courseid": "Only matters for a feedback on the site home page: the course the answers are about."
+    }
+  },
+  "mod_feedback_get_page_items": {
+    "description": "Gets the questions on one page of a feedback survey, and whether there are pages before and after it.",
+    "input": {
+      "feedbackid": "Instance id of the feedback activity, not its course module id.",
+      "page": "Page number, starting at 0.",
+      "courseid": "Only matters for a feedback on the site home page: the course the answers are about."
+    }
+  },
+  "mod_feedback_get_responses_analysis": {
+    "description": "Lists each submitted response to a feedback survey with its answers, keeping named and anonymous ones apart.",
+    "input": {
+      "feedbackid": "Instance id of the feedback activity, not its course module id.",
+      "groupid": "0 takes your current group, or everyone if the activity has no groups.",
+      "page": "Page number, starting at 0.",
+      "perpage": "0 for all responses; page then has no effect.",
+      "courseid": "Only matters for a feedback on the site home page: the course the answers are about."
+    }
+  },
+  "mod_feedback_get_unfinished_responses": {
+    "description": "Gets the answers the current user has saved in a feedback survey that is not submitted yet.",
+    "input": {
+      "feedbackid": "Instance id of the feedback activity, not its course module id.",
+      "courseid": "Only matters for a feedback on the site home page: the course the answers are about."
+    }
+  },
+  "mod_feedback_launch_feedback": {
+    "description": "Starts filling in a feedback survey, or continues it, and tells which page to go to.",
+    "input": {
+      "feedbackid": "Instance id of the feedback activity, not its course module id.",
+      "courseid": "Only matters for a feedback on the site home page: the course the answers are about."
+    }
+  },
+  "mod_feedback_process_page": {
+    "description": "Saves the current user's answers on one page of a feedback survey. Moving on from the last page submits the survey.",
+    "input": {
+      "feedbackid": "Instance id of the feedback activity, not its course module id.",
+      "page": "Page number, starting at 0.",
+      "responses[].name": "Form field name made of the item's type and id, such as textfield_12. For several ticked answers add an index, as in multichoice_12[0].",
+      "goprevious": "True to go back a page instead of forward.",
+      "courseid": "Only matters for a feedback on the site home page: the course the answers are about."
+    }
+  },
+  "mod_feedback_questions_reorder": {
+    "description": "Changes the order of the questions in a feedback survey.",
+    "input": {
+      "cmid": "Course module id, not the instance id.",
+      "itemorder": "Item ids in the new order, separated by commas."
+    }
+  },
+  "mod_feedback_view_feedback": {
+    "description": "Records that the current user opened a feedback survey.",
+    "input": {
+      "feedbackid": "Instance id of the feedback activity, not its course module id.",
+      "moduleviewed": "True to also mark the activity as viewed for completion.",
+      "courseid": "Only matters for a feedback on the site home page: the course the answers are about."
+    }
+  },
+  "mod_h5pactivity_get_attempts": {
+    "description": "Lists the attempts of given users at an H5P activity with score, duration and success.",
+    "input": {
+      "h5pactivityid": "Instance id of the H5P activity, not its course module id.",
+      "userids": "Leave empty for the current user."
+    }
+  },
+  "mod_h5pactivity_get_h5pactivities_by_courses": {
+    "description": "Lists the H5P interactive content activities in the given courses, with their settings and package files.",
+    "input": {
+      "courseids": "Leave empty for all courses the current user is enrolled in."
+    }
+  },
+  "mod_h5pactivity_get_h5pactivity_access_information": {
+    "description": "Shows what the current user may do in an H5P activity, such as submit attempts or review those of others.",
+    "input": {
+      "h5pactivityid": "Instance id of the H5P activity, not its course module id."
+    }
+  },
+  "mod_h5pactivity_get_results": {
+    "description": "Gets the detailed results of H5P attempts, with the answer and score for each question.",
+    "input": {
+      "h5pactivityid": "Instance id of the H5P activity, not its course module id.",
+      "attemptids": "Empty for all your own attempts.",
+      "attemptids[]": "Id of the attempt record, not the attempt number."
+    }
+  },
+  "mod_h5pactivity_get_user_attempts": {
+    "description": "Lists the H5P attempts and scores of all participants, for a teacher's report.",
+    "input": {
+      "h5pactivityid": "Instance id of the H5P activity, not its course module id.",
+      "sortorder": "id (of the user), firstname or lastname, optionally followed by ASC or DESC.",
+      "page": "Counts from 0; the default -1 turns paging off, so set it along with perpage.",
+      "perpage": "Users per page; 0 for all.",
+      "firstinitial": "Text that must occur in the first name, in matching upper and lower case. Applied after paging, so pages can come back short.",
+      "lastinitial": "Text that must occur in the last name, in matching upper and lower case. Applied after paging, so pages can come back short."
+    }
+  },
+  "mod_h5pactivity_log_report_viewed": {
+    "description": "Records that the current user looked at the attempts report of an H5P activity.",
+    "input": {
+      "h5pactivityid": "Instance id of the H5P activity, not its course module id.",
+      "userid": "User whose attempts were looked at.",
+      "attemptid": "Id of the attempt that was looked at."
+    }
+  },
+  "mod_h5pactivity_view_h5pactivity": {
+    "description": "Records that the current user opened an H5P activity, which can count towards completion.",
+    "input": {
+      "h5pactivityid": "Instance id of the H5P activity, not its course module id."
+    }
+  },
+  "mod_lesson_finish_attempt": {
+    "description": "Finishes the current user's attempt at a lesson and returns the end-of-lesson results.",
+    "input": {
+      "lessonid": "Instance id of the lesson, not its course module id.",
+      "password": "Needed only if the lesson is password protected.",
+      "outoftime": "True if the attempt ends because the time limit ran out.",
+      "review": "True to go through a finished attempt again in review mode."
+    }
+  },
+  "mod_lesson_get_attempts_overview": {
+    "description": "Summarises all student attempts at a lesson: average, highest and lowest score and time, and each student's best grade.",
+    "input": {
+      "lessonid": "Instance id of the lesson, not its course module id.",
+      "groupid": "0 takes your current group, or everyone if the activity has no groups."
+    }
+  },
+  "mod_lesson_get_content_pages_viewed": {
+    "description": "Lists the content pages a user has seen in one attempt at a lesson.",
+    "input": {
+      "lessonid": "Instance id of the lesson, not its course module id.",
+      "lessonattempt": "Attempt number, starting at 0 for the first try.",
+      "userid": "Leave out for the current user."
+    }
+  },
+  "mod_lesson_get_lesson": {
+    "description": "Gets the settings and description of one lesson, such as time limit, deadline and retakes.",
+    "input": {
+      "lessonid": "Instance id of the lesson, not its course module id.",
+      "password": "Needed only if the lesson is password protected."
+    }
+  },
+  "mod_lesson_get_lesson_access_information": {
+    "description": "Shows what the current user may do in a lesson, how many attempts they made and what prevents access.",
+    "input": {
+      "lessonid": "Instance id of the lesson, not its course module id."
+    }
+  },
+  "mod_lesson_get_lessons_by_courses": {
+    "description": "Lists the lesson activities in the given courses with their settings and deadlines.",
+    "input": {
+      "courseids": "Leave empty for all courses the current user is enrolled in."
+    }
+  },
+  "mod_lesson_get_page_data": {
+    "description": "Gets the content of one lesson page, with its possible answers, progress and score so far.",
+    "input": {
+      "lessonid": "Instance id of the lesson, not its course module id.",
+      "password": "Needed only if the lesson is password protected.",
+      "review": "True to go through a finished attempt again in review mode.",
+      "returncontents": "True to include the rendered page content."
+    }
+  },
+  "mod_lesson_get_pages": {
+    "description": "Lists the pages of a lesson with their type, answers and jumps to other pages.",
+    "input": {
+      "lessonid": "Instance id of the lesson, not its course module id.",
+      "password": "Needed only if the lesson is password protected."
+    }
+  },
+  "mod_lesson_get_pages_possible_jumps": {
+    "description": "Lists which page each answer in a lesson leads to.",
+    "input": {
+      "lessonid": "Instance id of the lesson, not its course module id."
+    }
+  },
+  "mod_lesson_get_questions_attempts": {
+    "description": "Lists the answers a user gave to the questions in one attempt at a lesson.",
+    "input": {
+      "lessonid": "Instance id of the lesson, not its course module id.",
+      "attempt": "Attempt number, starting at 0 for the first try.",
+      "correct": "True to return only correct answers.",
+      "pageid": "Only answers to the question on this page.",
+      "userid": "Leave out for the current user."
+    }
+  },
+  "mod_lesson_get_user_attempt": {
+    "description": "Gets the full report of one attempt a student made at a lesson: pages, answers, time taken and grade.",
+    "input": {
+      "lessonid": "Instance id of the lesson, not its course module id.",
+      "userid": "0 means the current user.",
+      "lessonattempt": "Attempt number, starting at 0 for the first try."
+    }
+  },
+  "mod_lesson_get_user_attempt_grade": {
+    "description": "Gets the grade of one attempt at a lesson, with points earned and essay questions that need manual marking.",
+    "input": {
+      "lessonid": "Instance id of the lesson, not its course module id.",
+      "lessonattempt": "Attempt number, starting at 0 for the first try.",
+      "userid": "Leave out for the current user."
+    }
+  },
+  "mod_lesson_get_user_grade": {
+    "description": "Gets the final grade of a user in a lesson.",
+    "input": {
+      "lessonid": "Instance id of the lesson, not its course module id.",
+      "userid": "Leave out for the current user."
+    }
+  },
+  "mod_lesson_get_user_timers": {
+    "description": "Lists when a user started and last worked on each attempt at a lesson.",
+    "input": {
+      "lessonid": "Instance id of the lesson, not its course module id.",
+      "userid": "Leave out for the current user."
+    }
+  },
+  "mod_lesson_launch_attempt": {
+    "description": "Starts a new attempt at a lesson for the current user, or continues one.",
+    "input": {
+      "lessonid": "Instance id of the lesson, not its course module id.",
+      "password": "Needed only if the lesson is password protected.",
+      "pageid": "Page to continue from; 0 when starting afresh.",
+      "review": "True to go through a finished attempt again in review mode."
+    }
+  },
+  "mod_lesson_process_page": {
+    "description": "Submits the current user's answer on a lesson page and returns the feedback and the next page.",
+    "input": {
+      "lessonid": "Instance id of the lesson, not its course module id.",
+      "data": "Answer as the form fields of the page, one name and value each.",
+      "data[].name": "Depends on the page. True/false or one choice: answerid. Several choices: answer[ID] with value 1 for each. Short answer or number: answer. Matching: response[ID], with the matching text as value. Essay: answer_editor[text] and answer_editor[format]. Content page: jumpto, the target of the button.",
+      "password": "Needed only if the lesson is password protected.",
+      "review": "True to go through a finished attempt again in review mode."
+    }
+  },
+  "mod_lesson_view_lesson": {
+    "description": "Records that the current user opened a lesson, which can count towards completion.",
+    "input": {
+      "lessonid": "Instance id of the lesson, not its course module id.",
+      "password": "Needed only if the lesson is password protected."
+    }
+  },
+  "mod_lti_create_tool_proxy": {
+    "description": "Registers a new LTI 2 tool proxy, the connection to an external tool provider.",
+    "input": {
+      "regurl": "Registration URL given by the tool provider.",
+      "capabilityoffered": "LTI capabilities offered to the tool.",
+      "serviceoffered": "LTI services offered to the tool."
+    }
+  },
+  "mod_lti_create_tool_type": {
+    "description": "Adds a preconfigured external tool (LTI) to the site from its cartridge URL.",
+    "input": {
+      "cartridgeurl": "Address of the tool's LTI cartridge (XML description).",
+      "key": "Consumer key from the tool provider.",
+      "secret": "Shared secret from the tool provider."
+    }
+  },
+  "mod_lti_delete_course_tool_type": {
+    "description": "Deletes an external tool (LTI) that was set up inside one course."
+  },
+  "mod_lti_delete_tool_proxy": {
+    "description": "Deletes an LTI 2 tool proxy, removing the registration of an external tool provider.",
+    "input": {
+      "id": "Tool proxy id."
+    }
+  },
+  "mod_lti_delete_tool_type": {
+    "description": "Deletes a preconfigured external tool (LTI) from the site, along with its LTI 2 proxy if no other tool uses that.",
+    "input": {
+      "id": "Tool type id."
+    }
+  },
+  "mod_lti_get_ltis_by_courses": {
+    "description": "Lists the external tool (LTI) activities in the given courses.",
+    "input": {
+      "courseids": "Leave empty for all courses the current user is enrolled in."
+    }
+  },
+  "mod_lti_get_tool_launch_data": {
+    "description": "Gets the address and signed parameters needed to open an external tool (LTI) activity as the current user.",
+    "input": {
+      "toolid": "Instance id of the external tool activity, not a tool type id."
+    }
+  },
+  "mod_lti_get_tool_proxies": {
+    "description": "Lists the LTI 2 tool proxies registered on the site.",
+    "input": {
+      "orphanedonly": "True to return only proxies that have no tool types."
+    }
+  },
+  "mod_lti_get_tool_proxy_registration_request": {
+    "description": "Gets the data to send to an external tool provider to register an LTI 2 tool proxy.",
+    "input": {
+      "id": "Tool proxy id."
+    }
+  },
+  "mod_lti_get_tool_types": {
+    "description": "Lists the external tools (LTI) preconfigured on the site, with their state and how often they are used.",
+    "input": {
+      "toolproxyid": "0 means no filter by tool proxy."
+    }
+  },
+  "mod_lti_get_tool_types_and_proxies": {
+    "description": "Lists external tools (LTI) and tool proxies on the site together, page by page.",
+    "input": {
+      "toolproxyid": "0 means no filter by tool proxy.",
+      "orphanedonly": "True to return only proxies that have no tool types.",
+      "offset": "Number of entries to skip."
+    }
+  },
+  "mod_lti_get_tool_types_and_proxies_count": {
+    "description": "Counts the external tools (LTI) and tool proxies on the site.",
+    "input": {
+      "toolproxyid": "0 means no filter by tool proxy.",
+      "orphanedonly": "True to return only proxies that have no tool types."
+    }
+  },
+  "mod_lti_is_cartridge": {
+    "description": "Checks whether a web address points to an LTI cartridge from which an external tool can be added."
+  },
+  "mod_lti_toggle_showinactivitychooser": {
+    "description": "Shows or hides an external tool (LTI) in the activity chooser of a course."
+  },
+  "mod_lti_update_tool_type": {
+    "description": "Changes the name, description or state of a preconfigured external tool (LTI), for example to activate it.",
+    "input": {
+      "id": "Tool type id.",
+      "state": "1 configured (active), 2 pending, 3 rejected."
+    }
+  },
+  "mod_lti_view_lti": {
+    "description": "Records that the current user opened an external tool (LTI) activity, which can count towards completion.",
+    "input": {
+      "ltiid": "Instance id of the external tool activity, not its course module id."
+    }
+  },
+  "mod_scorm_get_scorm_access_information": {
+    "description": "Shows what the current user may do in a SCORM package, such as save progress, view reports or delete attempts.",
+    "input": {
+      "scormid": "Instance id of the SCORM activity, not its course module id."
+    }
+  },
+  "mod_scorm_get_scorm_attempt_count": {
+    "description": "Counts how many attempts a student has made at a SCORM package.",
+    "input": {
+      "scormid": "Instance id of the SCORM activity, not its course module id.",
+      "ignoremissingcompletion": "True to leave out attempts that never reported a completion status."
+    }
+  },
+  "mod_scorm_get_scorm_sco_tracks": {
+    "description": "Gets the tracking data, such as status, score and time, of a student for one part (SCO) of a SCORM package.",
+    "input": {
+      "scoid": "Id of the SCO inside the package, not of the SCORM activity.",
+      "attempt": "Attempt number, starting at 1; 0 means the latest."
+    }
+  },
+  "mod_scorm_get_scorm_scoes": {
+    "description": "Lists the parts (SCOs) that make up a SCORM package, with titles and launch files.",
+    "input": {
+      "scormid": "Instance id of the SCORM activity, not its course module id.",
+      "organization": "Only parts of this organization in the package; empty for all."
+    }
+  },
+  "mod_scorm_get_scorm_user_data": {
+    "description": "Gets the current user's saved tracking data for all parts of a SCORM package in one attempt.",
+    "input": {
+      "scormid": "Instance id of the SCORM activity, not its course module id.",
+      "attempt": "Attempt number, starting at 1."
+    }
+  },
+  "mod_scorm_get_scorms_by_courses": {
+    "description": "Lists the SCORM package activities in the given courses with their settings and opening times.",
+    "input": {
+      "courseids": "Leave empty for all courses the current user is enrolled in."
+    }
+  },
+  "mod_scorm_insert_scorm_tracks": {
+    "description": "Saves the current user's SCORM tracking data, such as status and score, for one part of a package. Values already saved in that attempt are overwritten.",
+    "input": {
+      "scoid": "Id of the SCO inside the package, not of the SCORM activity.",
+      "attempt": "Attempt number, starting at 1.",
+      "tracks[].element": "SCORM data model element, such as cmi.core.lesson_status."
+    }
+  },
+  "mod_scorm_launch_sco": {
+    "description": "Records that the current user launched a part (SCO) of a SCORM package, which marks the activity as viewed for completion; it does not return the content.",
+    "input": {
+      "scormid": "Instance id of the SCORM activity, not its course module id.",
+      "scoid": "Id of the SCO inside the package; 0 for the first one that can be launched."
+    }
+  },
+  "mod_scorm_view_scorm": {
+    "description": "Records in the logs that the current user opened a SCORM activity. Completion needs mod_scorm_launch_sco instead.",
+    "input": {
+      "scormid": "Instance id of the SCORM activity, not its course module id."
+    }
+  },
+  "mod_workshop_add_submission": {
+    "description": "Hands in the current user's work to a workshop for peer assessment.",
+    "input": {
+      "workshopid": "Instance id of the workshop, not its course module id.",
+      "contentformat": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown.",
+      "inlineattachmentsid": "Item id of a draft file area holding files embedded in the text.",
+      "attachmentsid": "Item id of a draft file area holding the attached files."
+    }
+  },
+  "mod_workshop_delete_submission": {
+    "description": "Deletes a submission from a workshop."
+  },
+  "mod_workshop_evaluate_assessment": {
+    "description": "Lets a teacher give a reviewer feedback on their peer assessment, set its weight and override its grade. Send all values each time: what is left out is cleared, and the weight becomes 1.",
+    "input": {
+      "feedbacktext": "Feedback for the reviewer.",
+      "feedbackformat": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown.",
+      "weight": "How much this assessment counts towards the grade of the submission, 0 (not at all) to 16.",
+      "gradinggradeover": "Grade that replaces the calculated grade for assessment; empty for no override."
+    }
+  },
+  "mod_workshop_evaluate_submission": {
+    "description": "Lets a teacher give feedback on a workshop submission, override its grade and publish it to other participants. Send all values each time: what is left out is cleared or unpublished.",
+    "input": {
+      "feedbacktext": "Feedback for the author.",
+      "feedbackformat": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown.",
+      "published": "True to let other participants see the submission once the workshop is closed.",
+      "gradeover": "Grade that replaces the calculated grade for the submission; empty for no override."
+    }
+  },
+  "mod_workshop_get_assessment": {
+    "description": "Gets one peer assessment in a workshop with its grade and feedback."
+  },
+  "mod_workshop_get_assessment_form_definition": {
+    "description": "Gets the assessment form a reviewer fills in for a workshop submission, with criteria and current answers.",
+    "input": {
+      "mode": "assessment to fill the form in, preview to only look at it."
+    }
+  },
+  "mod_workshop_get_grades": {
+    "description": "Gets a user's two workshop grades: for their submission and for assessing others.",
+    "input": {
+      "workshopid": "Instance id of the workshop, not its course module id.",
+      "userid": "0 means the current user."
+    }
+  },
+  "mod_workshop_get_grades_report": {
+    "description": "Shows the workshop grades of all participants, with who reviewed whom.",
+    "input": {
+      "workshopid": "Instance id of the workshop, not its course module id.",
+      "groupid": "0 takes your current group, or everyone if the activity has no groups.",
+      "sortby": "One of lastname, firstname, submissiontitle, submissionmodified, submissiongrade or gradinggrade.",
+      "sortdirection": "ASC or DESC.",
+      "page": "Page number, starting at 0."
+    }
+  },
+  "mod_workshop_get_reviewer_assessments": {
+    "description": "Lists the peer reviews one student has written or still has to write in a workshop.",
+    "input": {
+      "workshopid": "Instance id of the workshop, not its course module id.",
+      "userid": "0 means the current user."
+    }
+  },
+  "mod_workshop_get_submission": {
+    "description": "Gets one workshop submission with its text, files, grade and feedback."
+  },
+  "mod_workshop_get_submission_assessments": {
+    "description": "Lists all peer assessments that a workshop submission has received."
+  },
+  "mod_workshop_get_submissions": {
+    "description": "Lists the submissions in a workshop that the current user is allowed to see.",
+    "input": {
+      "workshopid": "Instance id of the workshop, not its course module id.",
+      "userid": "Only submissions by this author; 0 for all authors.",
+      "groupid": "0 takes your current group, or everyone if the activity has no groups.",
+      "page": "Number of submissions to skip, not a page number: with 10 per page, the second page is 10.",
+      "perpage": "0 for all submissions."
+    }
+  },
+  "mod_workshop_get_user_plan": {
+    "description": "Shows a user's tasks in each phase of a workshop and which phase is active.",
+    "input": {
+      "workshopid": "Instance id of the workshop, not its course module id.",
+      "userid": "0 means the current user."
+    }
+  },
+  "mod_workshop_get_workshop_access_information": {
+    "description": "Shows what the current user may do in a workshop now, such as submit work or assess peers.",
+    "input": {
+      "workshopid": "Instance id of the workshop, not its course module id."
+    }
+  },
+  "mod_workshop_get_workshops_by_courses": {
+    "description": "Lists the workshop (peer assessment) activities in the given courses with their phase, instructions and deadlines.",
+    "input": {
+      "courseids": "Leave empty for all courses the current user is enrolled in."
+    }
+  },
+  "mod_workshop_update_assessment": {
+    "description": "Saves a reviewer's grades and comments in a workshop peer assessment.",
+    "input": {
+      "data": "Form fields and values, named as in the assessment form definition.",
+      "data[].name": "A field of the assessment form, or feedbackauthor (comment for the author), feedbackauthorformat (text format), feedbackauthorinlineattachmentsid or feedbackauthorattachmentsid (draft file areas)."
+    }
+  },
+  "mod_workshop_update_submission": {
+    "description": "Edits the title, text or files of a workshop submission.",
+    "input": {
+      "contentformat": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown.",
+      "inlineattachmentsid": "Item id of a draft file area holding files embedded in the text.",
+      "attachmentsid": "Item id of a draft file area holding the attached files."
+    }
+  },
+  "mod_workshop_view_submission": {
+    "description": "Records that the current user looked at a workshop submission."
+  },
+  "mod_workshop_view_workshop": {
+    "description": "Records that the current user opened a workshop, which can count towards completion.",
+    "input": {
+      "workshopid": "Instance id of the workshop, not its course module id."
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "$schema": "../config.schema.json",
+  "site": {
+    "url": "https://moodle.example.org",
+    "token": { "env": "SCHOOL_MOODLE_TOKEN" }
+  }
+}

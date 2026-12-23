@@ -1,0 +1,251 @@
+{
+  "core_question_move_questions": {
+    "description": "Moves questions to another category of the question bank.",
+    "input": {
+      "newcontextid": "Context id of the target category.",
+      "questionids": "Question ids separated by commas.",
+      "returnurl": "Address of the page to go back to; it is returned adapted to the new category."
+    }
+  },
+  "core_question_search_shared_banks": {
+    "description": "Searches all courses for shared question banks that the current user can take questions from. Returns at most 20, as course module ids; an extra entry with value 0 means there are more.",
+    "input": {
+      "contextid": "Context the search is made from, such as that of the quiz.",
+      "search": "Text to look for in the names.",
+      "requiredcapabilities[]": "One of add, managecategory, flag, config, edit, view, use, move or tag; the user needs at least one of those listed."
+    }
+  },
+  "core_question_update_flag": {
+    "description": "Flags or unflags a question in a quiz attempt, as a student does to come back to it later.",
+    "input": {
+      "qubaid": "Question usage id (uniqueid of the quiz attempt).",
+      "qaid": "Question attempt id, not the quiz attempt id.",
+      "slot": "Slot number of the question in the attempt.",
+      "checksum": "Security code from the question's flag control in the page HTML.",
+      "newstate": "True to flag, false to unflag."
+    }
+  },
+  "mod_quiz_add_random_questions": {
+    "description": "Adds random questions to a quiz, drawn at each attempt from a question bank category.",
+    "input": {
+      "cmid": "Course module id of the quiz.",
+      "addonpage": "Quiz page to add them to, counting from 1; 0 for the end.",
+      "randomcount": "How many random questions to add.",
+      "filtercondition": "JSON filter saying which questions can be drawn; not used with newcategory. The question category id is required: {\"filter\":{\"category\":{\"jointype\":1,\"values\":[12],\"filteroptions\":{\"includesubcategories\":false}}}}. Next to category, qtagids takes tag ids in the same form; jointype is 0 none, 1 any, 2 all.",
+      "newcategory": "Name of a category to create and draw from, instead of using a filter.",
+      "parentcategory": "Needed with newcategory: the parent category's id and the id of its context, joined by a comma, e.g. \"12,345\"."
+    }
+  },
+  "mod_quiz_create_grade_item_per_section": {
+    "description": "Creates a grade item for each section of a quiz and assigns its questions, so that every section with questions gets its own mark. Fails if the quiz already has grade items.",
+    "input": {
+      "quizid": "Quiz instance id, not the course module id."
+    }
+  },
+  "mod_quiz_create_grade_items": {
+    "description": "Creates grade items within a quiz, so that groups of questions each get a separate total.",
+    "input": {
+      "quizgradeitems[].name": "Empty lets Moodle choose a name."
+    }
+  },
+  "mod_quiz_delete_grade_items": {
+    "description": "Deletes grade items from within a quiz; the questions stay.",
+    "input": {
+      "quizgradeitems[].id": "Id of the quiz's own grade item, not one in the gradebook."
+    }
+  },
+  "mod_quiz_delete_overrides": {
+    "description": "Deletes quiz overrides, so the students or groups get the normal dates, time limit and attempts again.",
+    "input": {
+      "data.ids[]": "Override id, from mod_quiz_get_overrides."
+    }
+  },
+  "mod_quiz_get_attempt_access_information": {
+    "description": "Checks whether the current user can start or go on with a quiz attempt, and when its time runs out.",
+    "input": {
+      "attemptid": "0 for the user's latest attempt."
+    }
+  },
+  "mod_quiz_get_attempt_data": {
+    "description": "Gets the questions on one page of a quiz attempt in progress, as HTML with the answers saved so far.",
+    "input": {
+      "page": "Page number, counting from 0.",
+      "preflightdata[].name": "Field an access rule asks for, e.g. \"quizpassword\" on a quiz with a password."
+    }
+  },
+  "mod_quiz_get_attempt_review": {
+    "description": "Gets a finished quiz attempt for review: questions, answers, marks and feedback, as far as the quiz lets the user see them.",
+    "input": {
+      "page": "Page number, counting from 0; -1 for all pages."
+    }
+  },
+  "mod_quiz_get_attempt_summary": {
+    "description": "Gets the overview shown before submitting a quiz: which questions are answered or flagged in the attempt.",
+    "input": {
+      "preflightdata[].name": "Field an access rule asks for, e.g. \"quizpassword\" on a quiz with a password."
+    }
+  },
+  "mod_quiz_get_combined_review_options": {
+    "description": "Gets which details, such as marks, feedback and right answers, a user may see across their attempts at a quiz.",
+    "input": {
+      "userid": "0 for the current user."
+    }
+  },
+  "mod_quiz_get_overrides": {
+    "description": "Lists the overrides of a quiz: extra time, other dates, attempts or password for single students or groups."
+  },
+  "mod_quiz_get_quiz_access_information": {
+    "description": "Gets what the current user may do in a quiz, its access rules and any reasons they are kept out."
+  },
+  "mod_quiz_get_quiz_feedback_for_grade": {
+    "description": "Gets the overall feedback a student sees for a given quiz grade.",
+    "input": {
+      "grade": "Grade on the quiz's own grade scale (its maximum grade), not a percentage."
+    }
+  },
+  "mod_quiz_get_quiz_required_qtypes": {
+    "description": "Lists the question types used in a quiz, such as multichoice or essay."
+  },
+  "mod_quiz_get_quizzes_by_courses": {
+    "description": "Lists the quizzes in given courses with opening and closing dates, time limit, attempts allowed and other settings.",
+    "input": {
+      "courseids[]": "Course id; without any, all the current user's courses are used."
+    }
+  },
+  "mod_quiz_get_user_attempts": {
+    "description": "Lists a user's attempts at a quiz with state, times and marks. Use mod_quiz_get_user_quiz_attempts instead.",
+    "input": {
+      "userid": "0 for the current user.",
+      "status": "\"finished\", \"unfinished\" or \"all\".",
+      "includepreviews": "True adds the preview attempts of teachers."
+    }
+  },
+  "mod_quiz_get_user_best_grade": {
+    "description": "Gets a user's final grade for a quiz with its feedback and the grade needed to pass.",
+    "input": {
+      "userid": "0 for the current user."
+    }
+  },
+  "mod_quiz_get_user_quiz_attempts": {
+    "description": "Lists a user's attempts at a quiz with state, start and finish times and marks.",
+    "input": {
+      "userid": "0 for the current user.",
+      "status": "\"finished\", \"unfinished\" or \"all\".",
+      "includepreviews": "True adds the preview attempts of teachers."
+    }
+  },
+  "mod_quiz_get_users_in_report": {
+    "description": "Lists the students who appear in a quiz report.",
+    "input": {
+      "cmid": "Course module id of the quiz.",
+      "mode": "Name of the report, e.g. \"overview\" (grades) or \"responses\".",
+      "params": "Report filters as a JSON object; \"{}\" for the defaults. Keys: attempts (enrolled_with, enrolled_without, enrolled_any or all_with), onlygraded, states (joined by hyphens), pagesize."
+    }
+  },
+  "mod_quiz_process_attempt": {
+    "description": "Saves the answers of a quiz attempt or, if asked, finishes the attempt and submits it for grading.",
+    "input": {
+      "data[].name": "Form field name taken from the question HTML, including the hidden sequence check fields.",
+      "finishattempt": "True submits the attempt; the student can then change nothing more.",
+      "timeup": "True when this is sent because the time ran out.",
+      "preflightdata[].name": "Field an access rule asks for, e.g. \"quizpassword\" on a quiz with a password."
+    }
+  },
+  "mod_quiz_reopen_attempt": {
+    "description": "Reopens a quiz attempt that was never submitted, so the student can go on with it."
+  },
+  "mod_quiz_save_attempt": {
+    "description": "Saves the answers given so far in a quiz attempt without submitting it.",
+    "input": {
+      "data[].name": "Form field name taken from the question HTML, including the hidden sequence check fields.",
+      "preflightdata[].name": "Field an access rule asks for, e.g. \"quizpassword\" on a quiz with a password."
+    }
+  },
+  "mod_quiz_save_overrides": {
+    "description": "Creates or updates quiz overrides that give a student or group extra time, other dates or more attempts. When updating, send every value to keep: a date, time limit, attempts or password left out is cleared.",
+    "input": {
+      "data.overrides[].id": "Existing override to update, together with its same userid or groupid; leave out to create one.",
+      "data.overrides[].groupid": "Group it applies to; give this or userid, not both.",
+      "data.overrides[].userid": "Student it applies to; give this or groupid, not both.",
+      "data.overrides[].timeopen": "Unix time in seconds.",
+      "data.overrides[].timeclose": "Unix time in seconds.",
+      "data.overrides[].duedate": "Unix time in seconds.",
+      "data.overrides[].timelimit": "Seconds; 0 for no time limit.",
+      "data.overrides[].attempts": "Number of attempts allowed; 0 for unlimited.",
+      "data.overrides[].password": "Password these students need to start the quiz.",
+      "data.overrides[].reason": "Note on why the override was given.",
+      "data.overrides[].reasonformat": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown."
+    }
+  },
+  "mod_quiz_set_question_version": {
+    "description": "Chooses which version of a question a quiz uses.",
+    "input": {
+      "slotid": "Id of the quiz slot, not its position in the quiz.",
+      "newversion": "Version number; 0 to always use the latest."
+    }
+  },
+  "mod_quiz_start_attempt": {
+    "description": "Begins a new quiz attempt for the current user; if the quiz is timed, the clock starts running.",
+    "input": {
+      "preflightdata[].name": "Field an access rule asks for, e.g. \"quizpassword\" on a quiz with a password.",
+      "forcenew": "For teachers previewing the quiz: true replaces their open preview. Does nothing for students, whose open attempt must be finished first."
+    }
+  },
+  "mod_quiz_update_filter_condition": {
+    "description": "Changes from which questions a random question in a quiz is drawn.",
+    "input": {
+      "cmid": "Course module id of the quiz.",
+      "slotid": "Id of the quiz slot that holds the random question, not its position.",
+      "filtercondition": "JSON filter that replaces the old one. The question category id is required: {\"filter\":{\"category\":{\"jointype\":1,\"values\":[12],\"filteroptions\":{\"includesubcategories\":false}}}}. Next to category, qtagids takes tag ids in the same form; jointype is 0 none, 1 any, 2 all."
+    }
+  },
+  "mod_quiz_update_grade_items": {
+    "description": "Renames the grade items within a quiz.",
+    "input": {
+      "quizgradeitems[].id": "Id of the quiz's own grade item, not one in the gradebook."
+    }
+  },
+  "mod_quiz_update_slots": {
+    "description": "Changes settings of questions in a quiz: maximum mark, question number shown, grade item, or whether the one before must be answered first.",
+    "input": {
+      "slots[].id": "Id of the quiz slot, not its position in the quiz.",
+      "slots[].displaynumber": "Question number to show; empty for automatic numbering.",
+      "slots[].requireprevious": "True keeps the question closed until the previous one is done.",
+      "slots[].maxmark": "Marks the question is worth in this quiz.",
+      "slots[].quizgradeitemid": "The quiz's own grade item that the question counts towards; 0 for none, left out for no change."
+    }
+  },
+  "mod_quiz_view_attempt": {
+    "description": "Logs that the current user opened a page of their quiz attempt.",
+    "input": {
+      "page": "Page number, counting from 0.",
+      "preflightdata[].name": "Field an access rule asks for, e.g. \"quizpassword\" on a quiz with a password."
+    }
+  },
+  "mod_quiz_view_attempt_review": {
+    "description": "Logs that the current user opened the review of a quiz attempt."
+  },
+  "mod_quiz_view_attempt_summary": {
+    "description": "Logs that the current user opened the summary page before submitting a quiz attempt.",
+    "input": {
+      "preflightdata[].name": "Field an access rule asks for, e.g. \"quizpassword\" on a quiz with a password."
+    }
+  },
+  "mod_quiz_view_quiz": {
+    "description": "Logs that the current user opened a quiz's main page, which can count towards activity completion."
+  },
+  "qbank_editquestion_set_status": {
+    "description": "Marks a question in the question bank as ready or as a draft.",
+    "input": {
+      "status": "\"ready\" or \"draft\"."
+    }
+  },
+  "qbank_managecategories_move_category": {
+    "description": "Moves a question bank category under another parent or to another position.",
+    "input": {
+      "pagecontextid": "Context id of the question bank being edited.",
+      "targetparentid": "Category id of the new parent.",
+      "precedingsiblingid": "Category to place it right after; 0 to put it first."
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "core_calendar_create_calendar_events": {
+    "description": "Adds events to the calendar, personal ones or for a course, a group or the whole site.",
+    "input": {
+      "events[].format": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown.",
+      "events[].courseid": "Needed for course and group events.",
+      "events[].groupid": "Needed for group events.",
+      "events[].repeats": "Number of weekly events in total, the first included: 5 makes five. 0 for a single event.",
+      "events[].eventtype": "user (personal), course, group or site.",
+      "events[].timestart": "Unix timestamp in seconds.",
+      "events[].timeduration": "Length in seconds.",
+      "events[].visible": "1 to show the event, 0 to hide it."
+    }
+  },
+  "core_calendar_delete_calendar_events": {
+    "description": "Deletes events from the calendar, single ones or a whole repeating series.",
+    "input": {
+      "events[].repeat": "True to delete all events of the repeating series, false for only this one."
+    }
+  },
+  "core_calendar_delete_subscription": {
+    "description": "Removes a subscription to an external (iCal) calendar together with its imported events.",
+    "input": {
+      "subscriptionid": "The subscriptionid shown on imported events."
+    }
+  },
+  "core_calendar_get_action_events_by_course": {
+    "description": "Lists what the current user has to do in one course, such as assignments and quizzes due, by deadline.",
+    "input": {
+      "timesortfrom": "Earliest due or action time, as a Unix timestamp in seconds.",
+      "timesortto": "Latest due or action time, as a Unix timestamp in seconds.",
+      "aftereventid": "For paging: id of the last event already received.",
+      "limitnum": "1 to 50.",
+      "searchvalue": "Only events that match this text."
+    }
+  },
+  "core_calendar_get_action_events_by_courses": {
+    "description": "Lists what the current user has to do in several courses, such as work due soon, grouped by course.",
+    "input": {
+      "timesortfrom": "Earliest due or action time, as a Unix timestamp in seconds.",
+      "timesortto": "Latest due or action time, as a Unix timestamp in seconds.",
+      "limitnum": "Most events to return per course, 1 to 50.",
+      "searchvalue": "Only events that match this text."
+    }
+  },
+  "core_calendar_get_action_events_by_timesort": {
+    "description": "Lists upcoming deadlines and tasks of a user across all courses, soonest first, as in the dashboard timeline.",
+    "input": {
+      "timesortfrom": "Earliest due or action time, as a Unix timestamp in seconds.",
+      "timesortto": "Latest due or action time, as a Unix timestamp in seconds.",
+      "aftereventid": "For paging: id of the last event already received.",
+      "limitnum": "From 1 to 50.",
+      "limittononsuspendedevents": "True to leave out courses where the user's enrolment is suspended.",
+      "userid": "Leave out for the current user.",
+      "searchvalue": "Only events that match this text."
+    }
+  },
+  "core_calendar_get_allowed_event_types": {
+    "description": "Lists which types of calendar event the current user may create, such as personal, course or site events.",
+    "input": {
+      "courseid": "Course to check in; 0 for none in particular."
+    }
+  },
+  "core_calendar_get_calendar_access_information": {
+    "description": "Shows whether the current user may manage calendar entries: all, only their own or those of groups.",
+    "input": {
+      "courseid": "Course to check in; 0 for the site."
+    }
+  },
+  "core_calendar_get_calendar_day_view": {
+    "description": "Shows the calendar of one day with all its events.",
+    "input": {
+      "courseid": "1, the site course, covers all courses of the user.",
+      "categoryid": "Only events of this course category."
+    }
+  },
+  "core_calendar_get_calendar_event_by_id": {
+    "description": "Gets the details of one calendar event, such as time, place, course and link."
+  },
+  "core_calendar_get_calendar_events": {
+    "description": "Lists calendar events of chosen courses, groups or categories, with personal and site events, within a period.",
+    "input": {
+      "events.eventids": "Events to add to the result, whatever the period and other filters.",
+      "events.courseids": "Empty gives no course events, so list the courses wanted.",
+      "events.groupids": "Empty gives no group events.",
+      "events.categoryids": "Empty gives the categories of the user's courses and those they manage.",
+      "options.userevents": "True to include the current user's personal events.",
+      "options.siteevents": "True to include events for the whole site.",
+      "options.timestart": "Unix timestamp in seconds.",
+      "options.timeend": "Unix timestamp in seconds; 0 for no end.",
+      "options.ignorehidden": "True to leave out hidden events."
+    }
+  },
+  "core_calendar_get_calendar_monthly_view": {
+    "description": "Shows the calendar of one month, arranged in weeks and days with their events.",
+    "input": {
+      "month": "1 to 12.",
+      "courseid": "1, the site course, covers all courses of the user.",
+      "categoryid": "Only events of this course category.",
+      "includenavigation": "True to include links to the previous and next month.",
+      "mini": "Only read when view is sent as null; use view instead.",
+      "view": "month, mini or minithree; all return the month's events."
+    }
+  },
+  "core_calendar_get_calendar_upcoming_view": {
+    "description": "Shows the next events in the calendar, for all courses or a chosen one.",
+    "input": {
+      "courseid": "1, the site course, covers all courses of the user.",
+      "categoryid": "Only events of this course category."
+    }
+  },
+  "core_calendar_submit_create_update_form": {
+    "description": "Creates or edits a calendar event from the data of the event form. To just add events, creating them directly is simpler.",
+    "input": {
+      "formdata": "URL-encoded fields of the calendar event form."
+    }
+  },
+  "core_calendar_update_event_start_day": {
+    "description": "Moves a calendar event to another day, keeping its time of day.",
+    "input": {
+      "daytimestamp": "Unix timestamp in seconds of the start of the new day."
+    }
+  }
+}

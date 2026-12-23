@@ -1,0 +1,235 @@
+{
+  "aiplacement_courseassist_explain_text": {
+    "description": "Asks the AI to explain course text in simpler words.",
+    "input": {
+      "contextid": "Context id of the course or activity the text comes from.",
+      "prompttext": "The text to explain."
+    }
+  },
+  "aiplacement_courseassist_summarise_text": {
+    "description": "Asks the AI to summarise course text.",
+    "input": {
+      "contextid": "Context id of the course or activity the text comes from.",
+      "prompttext": "The text to summarise."
+    }
+  },
+  "aiplacement_editor_generate_image": {
+    "description": "Generates an image with AI from a written prompt, for use in the text editor.",
+    "input": {
+      "contextid": "Context id of the place where the image will be used.",
+      "aspectratio": "\"square\", \"landscape\" or \"portrait\".",
+      "quality": "\"standard\" or \"hd\".",
+      "style": "\"natural\" or \"vivid\"."
+    }
+  },
+  "aiplacement_editor_generate_text": {
+    "description": "Generates text with AI from a written prompt, for use in the text editor.",
+    "input": {
+      "contextid": "Context id of the place where the text will be used."
+    }
+  },
+  "core_admin_set_block_protection": {
+    "description": "Protects a type of block from being deleted from pages, or lifts that protection.",
+    "input": {
+      "plugin": "Full plugin name of the block, e.g. \"block_settings\".",
+      "state": "1 to protect, 0 to lift the protection."
+    }
+  },
+  "core_admin_set_plugin_order": {
+    "description": "Moves a plugin up or down among the plugins of its type, for example text editors.",
+    "input": {
+      "plugin": "Full plugin name with its type, e.g. \"editor_tiny\".",
+      "direction": "-1 to move up, 1 to move down."
+    }
+  },
+  "core_admin_set_plugin_state": {
+    "description": "Enables or disables a plugin, such as an activity module or block, for the whole site.",
+    "input": {
+      "plugin": "Full plugin name with its type, e.g. \"mod_quiz\".",
+      "state": "1 to enable, 0 to disable; a few plugin types have other states too."
+    }
+  },
+  "core_ai_delete_provider_instance": {
+    "description": "Deletes a configured AI provider from the site.",
+    "input": {
+      "providerid": "Id of the configured provider instance."
+    }
+  },
+  "core_ai_get_policy_status": {
+    "description": "Checks whether a user has accepted the AI usage policy."
+  },
+  "core_ai_set_action": {
+    "description": "Enables or disables an AI action, such as generating text or images, for a provider or placement.",
+    "input": {
+      "plugin": "Plugin and action joined by a hyphen, e.g. \"aiprovider_openai-generate_text\" or \"aiplacement_editor-generate_image\". Other actions are summarise_text and explain_text.",
+      "state": "1 to enable, 0 to disable.",
+      "providerid": "Id of the configured provider, needed for aiprovider plugins; 0 for aiplacement plugins."
+    }
+  },
+  "core_ai_set_policy_status": {
+    "description": "Records that the current user accepts the AI usage policy.",
+    "input": {
+      "contextid": "Context id of the page where it was accepted."
+    }
+  },
+  "core_ai_set_provider_order": {
+    "description": "Moves an AI provider up or down in the order in which providers are tried.",
+    "input": {
+      "plugin": "Id of the configured provider instance, not a plugin name.",
+      "direction": "-1 to move up, 1 to move down."
+    }
+  },
+  "core_ai_set_provider_status": {
+    "description": "Enables or disables a configured AI provider.",
+    "input": {
+      "plugin": "Id of the configured provider instance, not a plugin name.",
+      "state": "1 to enable, 0 to disable."
+    }
+  },
+  "core_block_get_dashboard_blocks": {
+    "description": "Lists the blocks on a user's dashboard, with their contents if wanted.",
+    "input": {
+      "userid": "0 for the current user.",
+      "returncontents": "True adds the text and files shown in each block.",
+      "mypage": "\"__default\" for the dashboard, \"__courses\" for the My courses page."
+    }
+  },
+  "core_check_get_result_admintree": {
+    "description": "Runs a status check from the site administration pages, such as a security or performance check, and returns its result.",
+    "input": {
+      "admintreeid": "HTML id of the setting: id_s_, the plugin, _ and the setting name; the plugin part is empty for core settings.",
+      "settingname": "Name of the check setting, the last part of admintreeid.",
+      "includedetails": "True adds the longer explanation."
+    }
+  },
+  "core_customfield_convert_category": {
+    "description": "Turns a category of custom fields that belongs to one area, such as courses, into a shared one that other areas can use. It cannot be turned back, and fails if another field already uses a short name in it.",
+    "input": {
+      "component": "Plugin or subsystem that owns the fields, e.g. \"core_course\".",
+      "area": "Area within the component, e.g. \"course\".",
+      "itemid": "Item in the area that owns the category now; 0 for areas with a single set of fields, such as courses."
+    }
+  },
+  "core_customfield_create_category": {
+    "description": "Creates a category to group custom fields, such as extra course fields, and returns its id.",
+    "input": {
+      "component": "Plugin or subsystem that owns the fields, e.g. \"core_course\".",
+      "area": "Area within the component, e.g. \"course\".",
+      "itemid": "Item within the area; 0 where the area has only one set of fields, as for courses."
+    }
+  },
+  "core_customfield_delete_category": {
+    "description": "Deletes a category of custom fields with all its fields and the data entered in them.",
+    "input": {
+      "id": "Custom field category id."
+    }
+  },
+  "core_customfield_delete_field": {
+    "description": "Deletes a custom field and all the data entered in it.",
+    "input": {
+      "id": "Custom field id."
+    }
+  },
+  "core_customfield_move_category": {
+    "description": "Changes the position of a category of custom fields.",
+    "input": {
+      "id": "Custom field category id.",
+      "beforeid": "Category to place it in front of; 0 for the end."
+    }
+  },
+  "core_customfield_move_field": {
+    "description": "Moves a custom field to another position or category.",
+    "input": {
+      "id": "Custom field id.",
+      "categoryid": "Category it should be in.",
+      "beforeid": "Field to place it in front of; 0 for the end."
+    }
+  },
+  "core_customfield_toggle_shared": {
+    "description": "Turns the use of a shared category of custom fields on or off for one area, such as courses.",
+    "input": {
+      "component": "Plugin or subsystem that owns the fields, e.g. \"core_course\".",
+      "area": "Area within the component, e.g. \"course\".",
+      "itemid": "Item in the area; 0 for areas with a single set of fields, such as courses.",
+      "state": "True to use the shared category there, false to stop."
+    }
+  },
+  "core_filters_get_all_states": {
+    "description": "Lists the text filters, such as multimedia or MathJax, with where on the site each is switched on or off."
+  },
+  "core_filters_get_available_in_context": {
+    "description": "Lists the text filters available in given courses, categories or activities and whether they are on there.",
+    "input": {
+      "contexts[].contextlevel": "\"system\", \"coursecat\", \"course\" or \"module\", for example.",
+      "contexts[].instanceid": "Id of the item at that level: category id, course id or course module id."
+    }
+  },
+  "core_search_get_results": {
+    "description": "Searches the whole site (global search) for courses, activities, posts, files and users, page by page.",
+    "input": {
+      "filters.title": "Only results whose title matches this text.",
+      "filters.areaids[]": "Search area id, e.g. \"mod_forum-post\"; core_search_get_search_areas_list has them all.",
+      "filters.cat": "Search area category id; empty for all.",
+      "filters.mycoursesonly": "Limits results to courses the current user is enrolled in.",
+      "filters.order": "\"relevance\" or \"location\"; what works depends on the search engine.",
+      "filters.timestart": "Only items changed after this Unix time; 0 for no limit.",
+      "filters.timeend": "Only items changed before this Unix time; 0 for no limit.",
+      "page": "Page number, counting from 0."
+    }
+  },
+  "core_search_get_search_areas_list": {
+    "description": "Lists the kinds of content global search can look in, such as forum posts or course sections.",
+    "input": {
+      "cat": "Search area category id; empty for all."
+    }
+  },
+  "core_search_get_top_results": {
+    "description": "Gets only the best matches of a global search across the site.",
+    "input": {
+      "filters.title": "Only results whose title matches this text.",
+      "filters.areaids[]": "Search area id, e.g. \"mod_forum-post\"; core_search_get_search_areas_list has them all.",
+      "filters.cat": "Search area category id; empty for all.",
+      "filters.mycoursesonly": "Limits results to courses the current user is enrolled in.",
+      "filters.order": "\"relevance\" or \"location\"; what works depends on the search engine.",
+      "filters.timestart": "Only items changed after this Unix time; 0 for no limit.",
+      "filters.timeend": "Only items changed before this Unix time; 0 for no limit."
+    }
+  },
+  "core_search_view_results": {
+    "description": "Logs that the current user viewed the results of a global search.",
+    "input": {
+      "filters.areaids[]": "Search area id, e.g. \"mod_forum-post\"; core_search_get_search_areas_list has them all.",
+      "filters.timestart": "Only items changed after this Unix time; 0 for no limit.",
+      "filters.timeend": "Only items changed before this Unix time; 0 for no limit.",
+      "page": "Page number, counting from 0."
+    }
+  },
+  "core_sms_set_gateway_status": {
+    "description": "Enables or disables a gateway for sending SMS text messages.",
+    "input": {
+      "plugin": "Id of the configured gateway, not a plugin name.",
+      "state": "1 to enable, 0 to disable."
+    }
+  },
+  "core_webservice_get_site_info": {
+    "description": "Gets the site name, Moodle version, the current user (who am I) and the functions this token can use.",
+    "input": {
+      "serviceshortnames": "Has no effect; leave out."
+    }
+  },
+  "tool_admin_presets_delete_preset": {
+    "description": "Deletes a saved preset of site administration settings.",
+    "input": {
+      "id": "Admin preset id."
+    }
+  },
+  "tool_mobile_get_config": {
+    "description": "Gets the site settings that the Moodle mobile app needs once a user is logged in.",
+    "input": {
+      "section": "Empty for all, or one of frontpagesettings, sitepolicies, gradessettings, mobileapp, calendar, coursecolors, supportcontact, graceperiodsettings, navigation, themesettings, themesettingsadvanced, locationsettings, manageglobalsearch, privacysettings, blog, h5psettings."
+    }
+  },
+  "tool_mobile_get_public_config": {
+    "description": "Gets the public site settings needed before login: login options, logo, languages, support contact and maintenance status."
+  }
+}

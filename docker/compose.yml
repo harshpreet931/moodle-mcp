@@ -1,0 +1,37 @@
+# Local Moodle for development and contract tests. Not for production use.
+name: moodle-mcp-dev
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: moodle
+      POSTGRES_USER: moodle
+      POSTGRES_PASSWORD: moodle
+    # Throwaway data: trade durability for a much faster install.
+    command: postgres -c fsync=off -c synchronous_commit=off -c full_page_writes=off
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U moodle]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  web:
+    image: moodlehq/moodle-php-apache:8.3
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # Moodle 5.0 and older have no public directory: set MOODLE_WEBROOT=/var/www/html
+      APACHE_DOCUMENT_ROOT: ${MOODLE_WEBROOT:-/var/www/html/public}
+      MOODLE_URL: http://localhost:${MOODLE_PORT:-8420}
+    ports:
+      - 127.0.0.1:${MOODLE_PORT:-8420}:80
+    volumes:
+      - ${MOODLE_SRC:-../../moodle}:/var/www/html
+      - ./config.php:/var/www/html/config.php:ro
+      - ../moodle-plugin/mcpbridge:${MOODLE_WEBROOT:-/var/www/html/public}/local/mcpbridge:ro
+      - data:/var/www/moodledata
+volumes:
+  db:
+  data:

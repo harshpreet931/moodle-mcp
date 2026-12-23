@@ -1,0 +1,209 @@
+{
+  "core_block_get_course_blocks": {
+    "description": "Lists the blocks shown on a course page, with their position and optionally their contents.",
+    "input": {
+      "returncontents": "Set true to include what each block displays."
+    }
+  },
+  "core_course_check_updates": {
+    "description": "Checks whether particular activities in a course have changed since a given time.",
+    "input": {
+      "tocheck[].contextlevel": "Use module; it is the level for activities.",
+      "tocheck[].id": "Course module id.",
+      "tocheck[].since": "Unix time.",
+      "filter[]": "Kind of change to report, e.g. configuration, fileareas, completion, gradeitems, comments or ratings; leave the list empty for all."
+    }
+  },
+  "core_course_delete_modules": {
+    "description": "Deletes activities and resources from their courses, together with their student data.",
+    "input": {
+      "cmids[]": "Course module id."
+    }
+  },
+  "core_course_edit_module": {
+    "description": "Hides, shows, duplicates, deletes or indents an activity on the course page.",
+    "input": {
+      "action": "E.g. show, hide, stealth, duplicate, delete, moveleft, moveright, groupsnone, groupsseparate or groupsvisible.",
+      "id": "Course module id.",
+      "sectionreturn": "Section number used to build links back to the course page."
+    }
+  },
+  "core_course_edit_section": {
+    "description": "Hides, shows or highlights a section (topic or week) on the course page.",
+    "input": {
+      "action": "show, hide, setmarker (highlight) or removemarker. Highlighting works only in the topics format, and nothing works on the top section, number 0.",
+      "id": "Section id, not the section number.",
+      "sectionreturn": "Section number used to build links back to the course page."
+    }
+  },
+  "core_course_get_contents": {
+    "description": "Lists what is in a course: its sections with their activities, resources, files and links.",
+    "input": {
+      "options[].name": "One of: excludemodules, excludecontents, includestealthmodules, sectionid, sectionnumber, cmid, modname, modid.",
+      "options[].value": "1 or 0 for the exclude and include options, otherwise the id, number or activity type to narrow down to."
+    }
+  },
+  "core_course_get_course_content_items": {
+    "description": "Lists the activity and resource types that the current user can add to a course, as in the activity chooser.",
+    "input": {
+      "sectionnum": "Section number in which the activity would be added."
+    }
+  },
+  "core_course_get_course_module": {
+    "description": "Looks up an activity by its course module id: its course, section, name, type and settings.",
+    "input": {
+      "cmid": "Course module id, the id in the activity's page address."
+    }
+  },
+  "core_course_get_course_module_by_instance": {
+    "description": "Finds the course module id and settings of an activity from its type and instance id.",
+    "input": {
+      "module": "Activity type, e.g. quiz, forum or page.",
+      "instance": "Instance id within that activity type, e.g. the quiz id."
+    }
+  },
+  "core_course_get_module": {
+    "description": "Renders one activity as the HTML shown on the course page.",
+    "input": {
+      "id": "Course module id.",
+      "sectionreturn": "Section number used to build links back to the course page."
+    }
+  },
+  "core_course_get_updates_since": {
+    "description": "Lists all activities in a course that have changed since a given time, showing what is new.",
+    "input": {
+      "since": "Unix time.",
+      "filter[]": "Kind of change to report, e.g. configuration, fileareas, completion, gradeitems, comments or ratings; leave the list empty for all."
+    }
+  },
+  "core_course_view_module_instance_list": {
+    "description": "Logs that the current user opened the page listing all activities of one type in a course.",
+    "input": {
+      "modname": "Activity type, e.g. quiz or forum; resource stands for all kinds of resources together."
+    }
+  },
+  "core_courseformat_create_module": {
+    "description": "Adds a new activity to a course section, placed by section number, without filling in a settings form.",
+    "input": {
+      "modname": "Activity type; only types that can be created without a settings form work, such as subsection.",
+      "targetsectionnum": "Section number, where 0 is the top section.",
+      "targetcmid": "Course module id to insert the new activity before; leave out to add it at the end."
+    }
+  },
+  "core_courseformat_get_overview_information": {
+    "description": "Shows an overview of all activities of one type in a course, such as due dates and submissions waiting for grading.",
+    "input": {
+      "modname": "Activity type, e.g. quiz or forum; resource stands for all kinds of resources together."
+    }
+  },
+  "core_courseformat_get_state": {
+    "description": "Returns the structure of a course page, its sections and activities with ids and visibility, as JSON."
+  },
+  "core_courseformat_log_view_overview_information": {
+    "description": "Logs that the current user opened the activities overview page of a course."
+  },
+  "core_courseformat_new_module": {
+    "description": "Adds a new activity to a course section, placed by section id, without filling in a settings form.",
+    "input": {
+      "modname": "Activity type; only types that can be created without a settings form work, such as subsection.",
+      "targetsectionid": "Section id, not the section number.",
+      "targetcmid": "Course module id to insert the new activity before; leave out to add it at the end."
+    }
+  },
+  "core_courseformat_update_course": {
+    "description": "Changes the layout of a course page: adds, moves, hides, shows or deletes sections and activities, or duplicates activities.",
+    "input": {
+      "action": "For activities: cm_show, cm_hide, cm_stealth, cm_move, cm_moveleft, cm_moveright, cm_duplicate, cm_delete, cm_nogroups, cm_visiblegroups, cm_separategroups. For sections: section_add, section_duplicate, section_show, section_hide, section_move_after, section_delete (with all its activities), and in the topics format section_highlight, section_unhighlight.",
+      "ids[]": "Course module ids for cm_ actions, section ids for section_ actions.",
+      "targetsectionid": "Section id. cm_move and cm_duplicate put activities at its end; section_move_after (which needs it) and section_add put the section right after it. Without it section_add adds at the end.",
+      "targetcmid": "Course module id to place activities before with cm_move and cm_duplicate; wins over targetsectionid. cm_move needs one of the two."
+    }
+  },
+  "core_update_inplace_editable": {
+    "description": "Renames or changes a single value that can be edited directly on a page, such as an activity or section name.",
+    "input": {
+      "component": "Plugin that owns the value, e.g. core_course for activity names.",
+      "itemtype": "Kind of value, e.g. activityname.",
+      "itemid": "Id of the thing being changed, e.g. the course module id for activityname."
+    }
+  },
+  "mod_book_get_books_by_courses": {
+    "description": "Lists the book resources in the given courses, with their settings.",
+    "input": {
+      "courseids": "Courses to look in; leave empty for all courses the current user can access."
+    }
+  },
+  "mod_book_view_book": {
+    "description": "Logs that the current user read a book or one of its chapters, which can count towards its completion.",
+    "input": {
+      "bookid": "Instance id of the book, not its course module id.",
+      "chapterid": "0 records opening the book at its first visible chapter."
+    }
+  },
+  "mod_folder_get_folders_by_courses": {
+    "description": "Lists the folders of files in the given courses, with their settings.",
+    "input": {
+      "courseids": "Courses to look in; leave empty for all courses the current user can access."
+    }
+  },
+  "mod_folder_view_folder": {
+    "description": "Logs that the current user opened a folder of files, which can count towards its completion.",
+    "input": {
+      "folderid": "Instance id of the folder, not its course module id."
+    }
+  },
+  "mod_imscp_get_imscps_by_courses": {
+    "description": "Lists the IMS content packages in the given courses.",
+    "input": {
+      "courseids": "Courses to look in; leave empty for all courses the current user can access."
+    }
+  },
+  "mod_imscp_view_imscp": {
+    "description": "Logs that the current user opened an IMS content package, which can count towards its completion.",
+    "input": {
+      "imscpid": "Instance id of the content package, not its course module id."
+    }
+  },
+  "mod_label_get_labels_by_courses": {
+    "description": "Lists the labels (text and media areas) placed on the pages of the given courses.",
+    "input": {
+      "courseids": "Courses to look in; leave empty for all courses the current user can access."
+    }
+  },
+  "mod_page_get_pages_by_courses": {
+    "description": "Lists the page resources in the given courses, with their text.",
+    "input": {
+      "courseids": "Courses to look in; leave empty for all courses the current user can access."
+    }
+  },
+  "mod_page_view_page": {
+    "description": "Logs that the current user read a page resource, which can count towards its completion.",
+    "input": {
+      "pageid": "Instance id of the page, not its course module id."
+    }
+  },
+  "mod_resource_get_resources_by_courses": {
+    "description": "Lists the file resources, such as documents and slides, in the given courses.",
+    "input": {
+      "courseids": "Courses to look in; leave empty for all courses the current user can access."
+    }
+  },
+  "mod_resource_view_resource": {
+    "description": "Logs that the current user opened a file resource, which can count towards its completion.",
+    "input": {
+      "resourceid": "Instance id of the file resource, not its course module id."
+    }
+  },
+  "mod_url_get_urls_by_courses": {
+    "description": "Lists the web links (URL resources) in the given courses, with their addresses.",
+    "input": {
+      "courseids": "Courses to look in; leave empty for all courses the current user can access."
+    }
+  },
+  "mod_url_view_url": {
+    "description": "Logs that the current user opened a web link resource, which can count towards its completion.",
+    "input": {
+      "urlid": "Instance id of the URL resource, not its course module id."
+    }
+  }
+}

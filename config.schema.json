@@ -1,0 +1,328 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Moodle MCP server configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "filesRoot": {
+      "description": "The only directory for uploads and downloads. It must exist. Unset: no access to local files.",
+      "type": "string",
+      "minLength": 1
+    },
+    "auditLog": {
+      "description": "Where to append the audit log. Unset: standard error.",
+      "type": "string",
+      "minLength": 1
+    },
+    "site": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "description": "Address of the Moodle site. Required.",
+          "type": "string",
+          "format": "uri"
+        },
+        "token": {
+          "description": "Web service token of the Moodle user to act as. Required.",
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "env": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": ["env"],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "file": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": ["file"],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "timeoutMs": {
+          "description": "How long to wait for one answer from Moodle.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600000,
+          "default": 30000
+        },
+        "maxConcurrency": {
+          "description": "How many requests to Moodle may run at once.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32,
+          "default": 4
+        },
+        "catalog": {
+          "description": "This site's own functions, as printed by docker/export-functions.php.",
+          "type": "string",
+          "minLength": 1
+        },
+        "roles": {
+          "description": "Role ids by short name. Moodle offers no way to list them.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "default": {}
+        }
+      },
+      "additionalProperties": false
+    },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "access": {
+          "description": "The most that any call may do. Overrides every other rule.",
+          "enum": ["read", "write", "destructive"],
+          "default": "read"
+        },
+        "confirm": {
+          "description": "Which calls a person must approve: those that destroy data, message people or change access; everything that is not a read; or none.",
+          "enum": ["risky", "writes", "never"],
+          "default": "risky"
+        },
+        "allow": {
+          "description": "Permit only these Moodle functions. Empty permits all.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "deny": {
+          "description": "Refuse these Moodle functions. Always wins.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "unblock": {
+          "description": "Permit these functions although they return credentials or bypass policy.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        }
+      },
+      "additionalProperties": false
+    },
+    "surface": {
+      "type": "object",
+      "properties": {
+        "surface": {
+          "description": "Which tools to list: curated ones and a gateway to all functions, curated ones only, or one tool for each function.",
+          "enum": ["hybrid", "curated", "full"],
+          "default": "hybrid"
+        },
+        "toolsets": {
+          "description": "Groups of curated tools to list, \"default\" or \"all\".",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": ["default"]
+        },
+        "tools": {
+          "description": "Further tools to list.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "excludeTools": {
+          "description": "Tools to leave out. Always wins.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "maxResultChars": {
+          "description": "Characters of JSON that one result may use.",
+          "type": "integer",
+          "minimum": 2000,
+          "maximum": 1000000,
+          "default": 24000
+        }
+      },
+      "additionalProperties": false
+    },
+    "transport": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "description": "How clients connect. The other transport settings apply to http only.",
+          "enum": ["stdio", "http"],
+          "default": "stdio"
+        },
+        "host": {
+          "description": "Address to listen on. One beyond this machine needs a bearer and rules out files-root.",
+          "type": "string",
+          "minLength": 1,
+          "default": "127.0.0.1"
+        },
+        "port": {
+          "description": "Port to listen on.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535,
+          "default": 3000
+        },
+        "bearer": {
+          "description": "Secret that clients must send. Required when others than this machine can connect.",
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "env": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": ["env"],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "file": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": ["file"],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "allowedHosts": {
+          "description": "Host names clients may use, besides this machine and the listening address.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "allowedOrigins": {
+          "description": "Web pages that may connect. Empty: none.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        }
+      },
+      "additionalProperties": false
+    },
+    "profiles": {
+      "type": "object",
+      "description": "Named policy and surface settings, one of which can be chosen at start.",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "policy": {
+            "type": "object",
+            "properties": {
+              "access": {
+                "description": "The most that any call may do. Overrides every other rule.",
+                "enum": ["read", "write", "destructive"],
+                "default": "read"
+              },
+              "confirm": {
+                "description": "Which calls a person must approve: those that destroy data, message people or change access; everything that is not a read; or none.",
+                "enum": ["risky", "writes", "never"],
+                "default": "risky"
+              },
+              "allow": {
+                "description": "Permit only these Moodle functions. Empty permits all.",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "default": []
+              },
+              "deny": {
+                "description": "Refuse these Moodle functions. Always wins.",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "default": []
+              },
+              "unblock": {
+                "description": "Permit these functions although they return credentials or bypass policy.",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "default": []
+              }
+            },
+            "additionalProperties": false
+          },
+          "surface": {
+            "type": "object",
+            "properties": {
+              "surface": {
+                "description": "Which tools to list: curated ones and a gateway to all functions, curated ones only, or one tool for each function.",
+                "enum": ["hybrid", "curated", "full"],
+                "default": "hybrid"
+              },
+              "toolsets": {
+                "description": "Groups of curated tools to list, \"default\" or \"all\".",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "default": ["default"]
+              },
+              "tools": {
+                "description": "Further tools to list.",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "default": []
+              },
+              "excludeTools": {
+                "description": "Tools to leave out. Always wins.",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "default": []
+              },
+              "maxResultChars": {
+                "description": "Characters of JSON that one result may use.",
+                "type": "integer",
+                "minimum": 2000,
+                "maximum": 1000000,
+                "default": 24000
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

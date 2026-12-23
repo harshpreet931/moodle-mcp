@@ -1,0 +1,707 @@
+{
+  "auth_email_get_signup_settings": {
+    "description": "Gets what the sign-up form for new accounts needs: password rules, site policy, profile fields and captcha."
+  },
+  "core_auth_is_age_digital_consent_verification_enabled": {
+    "description": "Checks whether the site asks for age and country before someone can sign up."
+  },
+  "core_auth_is_minor": {
+    "description": "Checks whether a person of a given age is below the digital consent age of their country.",
+    "input": {
+      "age": "Age in years.",
+      "country": "Two-letter country code, e.g. IN."
+    }
+  },
+  "core_backup_submit_copy_form": {
+    "description": "Submits the web form that copies a course, starting the copy in the background.",
+    "input": {
+      "jsonformdata": "The form's fields, serialised and then JSON-encoded by the web page."
+    }
+  },
+  "core_block_fetch_addable_blocks": {
+    "description": "Lists the side blocks that can still be added to a page while editing it.",
+    "input": {
+      "pagecontextid": "Context id of the page, not a course or activity id.",
+      "pagetype": "Moodle page type, e.g. course-view-topics or my-index.",
+      "pagelayout": "Theme layout name of the page, e.g. course or mydashboard."
+    }
+  },
+  "core_calendar_get_calendar_export_token": {
+    "description": "Gets the secret token that lets other apps subscribe to your calendar feed."
+  },
+  "core_calendar_get_timestamps": {
+    "description": "Converts calendar dates and times into Unix timestamps.",
+    "input": {
+      "data[].key": "Your own label for the date, returned with its timestamp so you can match them."
+    }
+  },
+  "core_change_editmode": {
+    "description": "Switches page editing on or off for you, as the edit mode toggle does.",
+    "input": {
+      "setmode": "True turns editing on, false turns it off.",
+      "context": "Context id of the page, not a course id."
+    }
+  },
+  "core_course_add_content_item_to_user_favourites": {
+    "description": "Stars an activity or resource type so it appears among your favourites in the activity chooser.",
+    "input": {
+      "componentname": "Plugin that provides the item, e.g. mod_quiz.",
+      "contentitemid": "Id of the item in the activity chooser, not of an activity in a course."
+    }
+  },
+  "core_course_get_activity_chooser_footer": {
+    "description": "Gets the footer shown under the activity chooser when adding an activity to a course section.",
+    "input": {
+      "sectionid": "The section's own database id, not its number on the page."
+    }
+  },
+  "core_course_get_enrolled_users_by_cmid": {
+    "description": "Lists the names and pictures of course participants, starting from one of the course's activities.",
+    "input": {
+      "cmid": "Course module id, not the activity's instance id.",
+      "groupid": "Only members of this group; 0 for everyone.",
+      "onlyactive": "True leaves out people whose enrolment is suspended or not current."
+    }
+  },
+  "core_course_remove_content_item_from_user_favourites": {
+    "description": "Removes the star from an activity or resource type in your activity chooser.",
+    "input": {
+      "componentname": "Plugin that provides the item, e.g. mod_quiz.",
+      "contentitemid": "Id of the item in the activity chooser, not of an activity in a course."
+    }
+  },
+  "core_course_toggle_activity_recommendation": {
+    "description": "Adds or removes an activity type from those the site recommends to teachers in the activity chooser.",
+    "input": {
+      "area": "recommend_ followed by the plugin name, e.g. recommend_mod_quiz.",
+      "id": "Id of the item in the activity chooser, not of an activity in a course."
+    }
+  },
+  "core_courseformat_file_handlers": {
+    "description": "Lists what a course can create from each kind of file dragged and dropped onto its page."
+  },
+  "core_courseformat_get_section_content_items": {
+    "description": "Lists the activity and resource types you can add to a section of a course.",
+    "input": {
+      "sectionid": "The section's own database id, not its number on the page."
+    }
+  },
+  "core_create_userfeedback_action_record": {
+    "description": "Records how you answered the banner asking for feedback about the Moodle software.",
+    "input": {
+      "action": "give if the person chose to give feedback, remind to be asked again later.",
+      "contextid": "Context id of the page the banner was on."
+    }
+  },
+  "core_customfield_reload_template": {
+    "description": "Gets the custom fields and their categories for the admin page that manages them.",
+    "input": {
+      "component": "Component that owns the fields, e.g. core_course.",
+      "area": "Area within the component, e.g. course."
+    }
+  },
+  "core_dynamic_tabs_get_content": {
+    "description": "Loads the content of one tab on a page that fills its tabs on demand.",
+    "input": {
+      "tab": "PHP class name of the tab.",
+      "jsondata": "Data for the tab, as a JSON string."
+    }
+  },
+  "core_enrol_submit_user_enrolment_form": {
+    "description": "Submits the web form for editing a participant's enrolment, such as its status and dates.",
+    "input": {
+      "formdata": "The web form's fields as a query string."
+    }
+  },
+  "core_fetch_notifications": {
+    "description": "Gets success, warning and error messages waiting to be shown on your page, not the alerts from the notification bell.",
+    "input": {
+      "contextid": "Context id of the page."
+    }
+  },
+  "core_form_dynamic_form": {
+    "description": "Loads or submits a web form shown in a pop-up or inside a page.",
+    "input": {
+      "form": "PHP class name of the form.",
+      "formdata": "The web form's fields as a query string."
+    }
+  },
+  "core_form_get_filetypes_browser_data": {
+    "description": "Lists file types and extensions, by group, for choosing which files a setting should accept.",
+    "input": {
+      "onlytypes": "Limits the choice to these file types or groups; empty for no limit.",
+      "allowall": "Whether the option to accept all file types is offered.",
+      "current": "File types that are already selected."
+    }
+  },
+  "core_get_component_strings": {
+    "description": "Gets all interface texts of one Moodle component or plugin in a language.",
+    "input": {
+      "component": "Component name, e.g. mod_forum.",
+      "lang": "Language code, e.g. en or de."
+    }
+  },
+  "core_get_fragment": {
+    "description": "Loads a piece of a web page as HTML and JavaScript from a Moodle component.",
+    "input": {
+      "component": "Component that produces the fragment, e.g. mod_assign.",
+      "callback": "Name of the fragment within that component.",
+      "args[].value": "Value for the fragment's argument, always as text."
+    }
+  },
+  "core_get_string": {
+    "description": "Gets one interface text in a language, with its placeholders filled in.",
+    "input": {
+      "stringid": "Key of the text in the language pack, not the text itself.",
+      "component": "Component that owns the text, e.g. mod_forum; moodle means the core texts.",
+      "lang": "Language code, e.g. en or de.",
+      "stringparams[].name": "Placeholder name; leave out when the text has a single unnamed placeholder."
+    }
+  },
+  "core_get_strings": {
+    "description": "Gets several interface texts at once, each from its own component and language.",
+    "input": {
+      "strings[].stringid": "Key of the text in the language pack, not the text itself.",
+      "strings[].component": "Component that owns the text, e.g. mod_forum; moodle means the core texts.",
+      "strings[].lang": "Language code, e.g. en or de.",
+      "strings[].stringparams[].name": "Placeholder name; leave out when the text has a single unnamed placeholder."
+    }
+  },
+  "core_get_user_dates": {
+    "description": "Formats timestamps as readable dates in your own time zone and language.",
+    "input": {
+      "contextid": "Context id; or give contextlevel and instanceid instead.",
+      "contextlevel": "Used with instanceid: system, user, coursecat, course, module or block.",
+      "instanceid": "Id of the item at that context level, e.g. a course id.",
+      "timestamps[].timestamp": "Unix time in seconds.",
+      "timestamps[].format": "Date pattern with strftime codes, e.g. %d %B %Y.",
+      "timestamps[].type": "Calendar type, e.g. gregorian.",
+      "timestamps[].fixday": "1 drops the leading zero of the day, 0 keeps it.",
+      "timestamps[].fixhour": "1 drops the leading zero of the hour, 0 keeps it."
+    }
+  },
+  "core_grades_get_enrolled_users_for_selector": {
+    "description": "Lists the students a teacher can pick from in the user search of the gradebook.",
+    "input": {
+      "groupid": "Only members of this group; 0 for no group chosen."
+    }
+  },
+  "core_group_get_groups_for_selector": {
+    "description": "Lists the groups offered in the group menu of a course or activity.",
+    "input": {
+      "cmid": "Course module id of an activity; 0 for the course as a whole."
+    }
+  },
+  "core_h5p_get_trusted_h5p_file": {
+    "description": "Gets a downloadable copy of an H5P interactive content file that the site can safely display.",
+    "input": {
+      "url": "Address of the H5P file on this site.",
+      "frame": "1 shows the bar with buttons below the content, 0 hides it.",
+      "export": "1 shows the download button, 0 hides it.",
+      "embed": "1 shows the embed button, 0 hides it.",
+      "copyright": "1 shows the copyright button, 0 hides it."
+    }
+  },
+  "core_message_get_message_processor": {
+    "description": "Checks whether a way of delivering notifications, such as email, is set up on the site and for a user.",
+    "input": {
+      "userid": "0 for yourself.",
+      "name": "Delivery method, e.g. email, popup or airnotifier."
+    }
+  },
+  "core_message_get_unsent_message": {
+    "description": "Gets the chat message you typed but have not sent yet."
+  },
+  "core_message_message_processor_config_form": {
+    "description": "Saves a user's settings for one way of receiving notifications, such as the email address to use.",
+    "input": {
+      "userid": "0 for yourself.",
+      "name": "Delivery method, e.g. email or airnotifier.",
+      "formvalues[].name": "Name of the setting in that method's form."
+    }
+  },
+  "core_message_set_unsent_message": {
+    "description": "Remembers a chat message you are still typing, without sending it.",
+    "input": {
+      "otheruserid": "Id of the user the message is meant for."
+    }
+  },
+  "core_output_load_fontawesome_icon_system_map": {
+    "description": "Lists which Font Awesome icon a theme uses for each Moodle icon."
+  },
+  "core_output_load_template": {
+    "description": "Gets the source of a Mustache page template as a theme uses it.",
+    "input": {
+      "component": "Component that owns the template, e.g. core or mod_forum.",
+      "template": "Template name without the component.",
+      "includecomments": "True keeps the comments in the template source."
+    }
+  },
+  "core_output_load_template_with_dependencies": {
+    "description": "Gets a Mustache page template along with the other templates and interface texts it uses.",
+    "input": {
+      "component": "Component that owns the template, e.g. core or mod_forum.",
+      "template": "Template name without the component.",
+      "includecomments": "True keeps the comments in the template source.",
+      "lang": "Language code for the texts, e.g. en or de."
+    }
+  },
+  "core_output_poll_stored_progress": {
+    "description": "Checks how far long-running background jobs have got, for updating their progress bars.",
+    "input": {
+      "ids[]": "Id of a stored progress record, not of the task itself."
+    }
+  },
+  "core_payment_get_available_gateways": {
+    "description": "Lists the ways to pay for an item, such as PayPal, with the cost and surcharge of each.",
+    "input": {
+      "component": "Component that sells the item, e.g. enrol_fee.",
+      "paymentarea": "Kind of payment within the component, e.g. fee.",
+      "itemid": "Id of the item within that payment area."
+    }
+  },
+  "core_question_get_random_question_summaries": {
+    "description": "Lists the question bank questions a random quiz question could draw from, by category and tags.",
+    "input": {
+      "categoryid": "Question category id, not a course category.",
+      "tagids[]": "Id of a tag the questions must have.",
+      "contextid": "Context id, not a course or quiz id.",
+      "limit": "Most questions to return; 0 for no limit."
+    }
+  },
+  "core_search_get_relevant_users": {
+    "description": "Finds people by name to narrow a site search to what they wrote.",
+    "input": {
+      "query": "Part of the person's name.",
+      "courseid": "Course whose people are searched; 0 to search without a course."
+    }
+  },
+  "core_session_time_remaining": {
+    "description": "Tells how many seconds are left before your login session times out."
+  },
+  "core_session_touch": {
+    "description": "Keeps your login session alive so that you are not logged out for inactivity."
+  },
+  "core_table_get_dynamic_table_content": {
+    "description": "Loads a filtered and sorted page of a web table, such as the course participants list, as HTML.",
+    "input": {
+      "component": "Component that owns the table, e.g. core_user.",
+      "handler": "Name of the table class within the component, e.g. participants.",
+      "uniqueid": "Id of this table on the page, e.g. user-index-participants-5.",
+      "sortdata[].sortorder": "4 ascending, 3 descending.",
+      "filters[].jointype": "How the values combine: 0 none, 1 any, 2 all.",
+      "jointype": "How the filters combine: 0 none, 1 any, 2 all.",
+      "firstinitial": "Only first names that start with this letter; empty for all.",
+      "lastinitial": "Only last names that start with this letter; empty for all.",
+      "pagenumber": "Counts from 1, not 0.",
+      "hiddencolumns[]": "Name of a column to show collapsed.",
+      "resetpreferences": "True discards your saved sorting and other settings for the table."
+    }
+  },
+  "core_user_add_user_device": {
+    "description": "Registers your phone or tablet to receive push notifications from the mobile app.",
+    "input": {
+      "appid": "Identifier of the app, e.g. com.moodle.moodlemobile.",
+      "platform": "Operating system of the device, e.g. iOS or Android.",
+      "version": "Version of the operating system.",
+      "pushid": "Token the push service gave to the device.",
+      "publickey": "Key used to encrypt notifications for this device."
+    }
+  },
+  "core_user_remove_user_device": {
+    "description": "Unregisters your phone or tablet so it stops getting push notifications.",
+    "input": {
+      "uuid": "Unique identifier the device was registered with.",
+      "appid": "Only the registration for this app; empty for every app on the device."
+    }
+  },
+  "core_user_search_identity": {
+    "description": "Searches all users on the site by name or an identity field such as email, for a user picker."
+  },
+  "core_user_update_user_device_public_key": {
+    "description": "Replaces the key used to encrypt push notifications for your registered phone or tablet.",
+    "input": {
+      "uuid": "Unique identifier the device was registered with.",
+      "appid": "Identifier of the app, e.g. com.moodle.moodlemobile."
+    }
+  },
+  "customfield_number_recalculate_value": {
+    "description": "Works out again the value of an automatically calculated number field, for example on a course.",
+    "input": {
+      "fieldid": "Id of the custom field.",
+      "instanceid": "Id of the item that has the value, a course id by default.",
+      "component": "Component that owns the field.",
+      "area": "Area within the component."
+    }
+  },
+  "editor_tiny_get_configuration": {
+    "description": "Gets the settings, languages and plugins of the TinyMCE text editor for a place on the site.",
+    "input": {
+      "contextlevel": "Kind of place where the editor is used, e.g. course or module; use with instanceid.",
+      "instanceid": "Id of the item at that level, e.g. a course id, or a course module id for module."
+    }
+  },
+  "gradereport_grader_get_users_in_report": {
+    "description": "Lists the students who appear in the grader report of a course."
+  },
+  "gradereport_singleview_get_grade_items_for_search_widget": {
+    "description": "Lists the grade items of a course to choose from in the single view grade report."
+  },
+  "media_videojs_get_language": {
+    "description": "Gets the translated button and message texts of the video player.",
+    "input": {
+      "lang": "Language code, e.g. en or de."
+    }
+  },
+  "message_airnotifier_are_notification_preferences_configured": {
+    "description": "Checks which users have mobile push notifications set up."
+  },
+  "message_airnotifier_enable_device": {
+    "description": "Turns push notifications on or off for one of your registered phones or tablets.",
+    "input": {
+      "deviceid": "Id from the list of push notification devices, not the device's own identifier."
+    }
+  },
+  "message_airnotifier_get_user_devices": {
+    "description": "Lists the phones and tablets a user has registered for push notifications.",
+    "input": {
+      "appid": "Identifier of the app, e.g. com.moodle.moodlemobile.",
+      "userid": "0 for yourself."
+    }
+  },
+  "message_airnotifier_is_system_configured": {
+    "description": "Checks whether the site is set up to send push notifications to mobile phones."
+  },
+  "mod_data_get_mapping_information": {
+    "description": "Checks which fields would be created or removed if a preset were applied to a database activity.",
+    "input": {
+      "cmid": "Course module id of the database activity, not its instance id.",
+      "importedpreset": "For a saved preset, its owner's user id, a slash and its short name, e.g. 5/mypreset, with 0 as owner for presets that come with Moodle. For an uploaded one, its temporary folder."
+    }
+  },
+  "mod_quiz_get_edit_grading_page_data": {
+    "description": "Gets the data for the quiz page where a teacher splits the grade into several grade items.",
+    "input": {
+      "quizid": "Quiz instance id, not the course module id."
+    }
+  },
+  "mod_quiz_get_reopen_attempt_confirmation": {
+    "description": "Gets the message asking a teacher to confirm reopening a student's quiz attempt that was never submitted."
+  },
+  "paygw_paypal_create_transaction_complete": {
+    "description": "Finishes a PayPal payment by checking the order, recording it and giving the buyer what was paid for.",
+    "input": {
+      "component": "Component that sells the item, e.g. enrol_fee.",
+      "paymentarea": "Kind of payment within the component, e.g. fee.",
+      "itemid": "Id of the item within that payment area.",
+      "orderid": "Order id given by PayPal."
+    }
+  },
+  "paygw_paypal_get_config_for_js": {
+    "description": "Gets the client id, brand name, cost and currency needed to show the PayPal button.",
+    "input": {
+      "component": "Component that sells the item, e.g. enrol_fee.",
+      "paymentarea": "Kind of payment within the component, e.g. fee.",
+      "itemid": "Id of the item within that payment area."
+    }
+  },
+  "qbank_columnsortorder_set_column_size": {
+    "description": "Saves how wide the columns of the question bank table are.",
+    "input": {
+      "sizes": "JSON list with an object per column, holding column (its identifier) and width. Leave out to forget the saved widths.",
+      "global": "True saves the site-wide default, false only your own view."
+    }
+  },
+  "qbank_columnsortorder_set_columnbank_order": {
+    "description": "Saves the order in which the columns of the question bank table appear.",
+    "input": {
+      "columns": "All columns in the order wanted; leave out to return to the default order.",
+      "columns[]": "Identifier of a column.",
+      "global": "True saves the site-wide default, false only your own view."
+    }
+  },
+  "qbank_columnsortorder_set_hidden_columns": {
+    "description": "Saves which columns of the question bank table are hidden.",
+    "input": {
+      "columns": "Every column to hide, replacing the earlier list; leave out to hide none.",
+      "columns[]": "Identifier of a column to hide.",
+      "global": "True saves the site-wide default, false only your own view."
+    }
+  },
+  "qbank_tagquestion_submit_tags_form": {
+    "description": "Submits the web form that sets the tags of a question in the question bank.",
+    "input": {
+      "contextid": "Context id, not a course id.",
+      "formdata": "The web form's fields as a query string."
+    }
+  },
+  "qbank_viewquestiontext_set_question_text_format": {
+    "description": "Saves whether your question bank list shows the text of each question.",
+    "input": {
+      "format": "0 hides the text, 1 shows it as plain text, 2 shows it in full with images and media."
+    }
+  },
+  "quizaccess_seb_validate_quiz_keys": {
+    "description": "Checks whether Safe Exam Browser's keys allow access to a quiz.",
+    "input": {
+      "cmid": "Course module id of the quiz, not its instance id.",
+      "url": "Address of the page the keys were computed for.",
+      "configkey": "Hash of the Safe Exam Browser configuration key. Give this, browserexamkey or both.",
+      "browserexamkey": "Hash of the browser exam key. Give this, configkey or both."
+    }
+  },
+  "tiny_autosave_reset_session": {
+    "description": "Discards the automatically saved draft of a text editor field.",
+    "input": {
+      "contextid": "Context id of the page with the editor.",
+      "pagehash": "Hash that identifies the page.",
+      "pageinstance": "Identifier of this one opening of the page.",
+      "elementid": "HTML id of the editor field."
+    }
+  },
+  "tiny_autosave_resume_session": {
+    "description": "Brings back the automatically saved draft when a text editor field is opened again.",
+    "input": {
+      "contextid": "Context id of the page with the editor.",
+      "pagehash": "Hash that identifies the page.",
+      "pageinstance": "Identifier of this one opening of the page.",
+      "elementid": "HTML id of the editor field.",
+      "draftid": "Draft file area id used by the editor for embedded files."
+    }
+  },
+  "tiny_autosave_update_session": {
+    "description": "Saves the unfinished text of a text editor field as a draft.",
+    "input": {
+      "contextid": "Context id of the page with the editor.",
+      "pagehash": "Hash that identifies the page.",
+      "pageinstance": "Identifier of this one opening of the page.",
+      "elementid": "HTML id of the editor field.",
+      "drafttext": "The text to save, as HTML."
+    }
+  },
+  "tiny_equation_filter": {
+    "description": "Renders a maths equation for the preview in the text editor.",
+    "input": {
+      "contextid": "Context id whose text filters are used.",
+      "content": "Text that contains the equation, e.g. in TeX.",
+      "striptags": "True removes HTML tags from the result."
+    }
+  },
+  "tiny_media_preview": {
+    "description": "Renders embedded video, audio or a media link for the preview in the text editor.",
+    "input": {
+      "contextid": "Context id whose text filters are used.",
+      "content": "HTML that contains the media or link."
+    }
+  },
+  "tiny_premium_get_api_key": {
+    "description": "Gets the site's licence key for the paid TinyMCE editor features.",
+    "input": {
+      "contextid": "Context id of the page with the editor."
+    }
+  },
+  "tool_analytics_potential_contexts": {
+    "description": "Lists the courses and categories an analytics prediction model could be limited to.",
+    "input": {
+      "query": "Text to look for in the names.",
+      "modelid": "Analytics model id."
+    }
+  },
+  "tool_behat_get_entity_generator": {
+    "description": "Lists the fields required to create test data of one kind for Behat acceptance tests.",
+    "input": {
+      "entitytype": "Kind of test data, e.g. users or courses."
+    }
+  },
+  "tool_dataprivacy_create_category_form": {
+    "description": "Submits the privacy officer's web form for a new category of personal data.",
+    "input": {
+      "jsonformdata": "The form's fields, serialised and then JSON-encoded by the web page."
+    }
+  },
+  "tool_dataprivacy_create_purpose_form": {
+    "description": "Submits the privacy officer's web form for a new purpose and retention period of personal data.",
+    "input": {
+      "jsonformdata": "The form's fields, serialised and then JSON-encoded by the web page."
+    }
+  },
+  "tool_dataprivacy_get_activity_options": {
+    "description": "Lists the activity types for which default privacy settings can be chosen in the data registry.",
+    "input": {
+      "nodefaults": "True lists only activity types that have no defaults yet."
+    }
+  },
+  "tool_dataprivacy_get_category_options": {
+    "description": "Lists the personal data categories to choose from in the privacy data registry.",
+    "input": {
+      "includeinherit": "Whether to offer the choice to inherit from the level above.",
+      "includenotset": "Whether to offer the choice to leave it unset."
+    }
+  },
+  "tool_dataprivacy_get_purpose_options": {
+    "description": "Lists the purposes for keeping personal data to choose from in the privacy data registry.",
+    "input": {
+      "includeinherit": "Whether to offer the choice to inherit from the level above.",
+      "includenotset": "Whether to offer the choice to leave it unset."
+    }
+  },
+  "tool_dataprivacy_set_context_form": {
+    "description": "Submits the web form that sets the data category and purpose of one course, activity or other item.",
+    "input": {
+      "jsonformdata": "The form's fields, serialised and then JSON-encoded by the web page."
+    }
+  },
+  "tool_dataprivacy_set_contextlevel_form": {
+    "description": "Submits the web form that sets the data category and purpose for a whole level, such as the site or all users.",
+    "input": {
+      "jsonformdata": "The form's fields, serialised and then JSON-encoded by the web page."
+    }
+  },
+  "tool_dataprivacy_submit_selected_courses_form": {
+    "description": "Approves a waiting request for personal data and limits the export to the courses a privacy officer picked. Without any chosen course, everything is approved.",
+    "input": {
+      "requestid": "Id of the data request.",
+      "jsonformdata": "The form's fields, serialised and then JSON-encoded by the web page."
+    }
+  },
+  "tool_dataprivacy_tree_extra_branches": {
+    "description": "Loads further courses, activities or blocks when a branch of the privacy data registry tree is opened.",
+    "input": {
+      "contextid": "Context id of the branch to open.",
+      "element": "Kind of items to load under it, e.g. course, module or block."
+    }
+  },
+  "tool_lp_data_for_competencies_manage_page": {
+    "description": "Gets a competency framework and what its competency management page needs.",
+    "input": {
+      "search": "Text to look for among the competencies; empty for all."
+    }
+  },
+  "tool_lp_data_for_competency_frameworks_manage_page": {
+    "description": "Lists the competency frameworks of the site or a course category for their management page.",
+    "input": {
+      "pagecontext.contextid": "Context id; or give contextlevel and instanceid instead.",
+      "pagecontext.contextlevel": "Used with instanceid, e.g. system or coursecat.",
+      "pagecontext.instanceid": "Id of the item at that context level, e.g. a course category id."
+    }
+  },
+  "tool_lp_data_for_related_competencies_section": {
+    "description": "Lists the competencies marked as related to a competency."
+  },
+  "tool_lp_data_for_template_competencies_page": {
+    "description": "Gets a learning plan template with its competencies and the courses linked to them.",
+    "input": {
+      "pagecontext.contextid": "Context id; or give contextlevel and instanceid instead.",
+      "pagecontext.contextlevel": "Used with instanceid, e.g. system or coursecat.",
+      "pagecontext.instanceid": "Id of the item at that context level, e.g. a course category id."
+    }
+  },
+  "tool_lp_data_for_templates_manage_page": {
+    "description": "Lists the learning plan templates of the site or a course category for their management page.",
+    "input": {
+      "pagecontext.contextid": "Context id; or give contextlevel and instanceid instead.",
+      "pagecontext.contextlevel": "Used with instanceid, e.g. system or coursecat.",
+      "pagecontext.instanceid": "Id of the item at that context level, e.g. a course category id."
+    }
+  },
+  "tool_lp_search_users": {
+    "description": "Finds users by name whose learning plans or competencies you may work with.",
+    "input": {
+      "capability": "Permission you must hold over the users found, e.g. moodle/competency:planmanage.",
+      "limitfrom": "Number of matches to skip."
+    }
+  },
+  "tool_mobile_call_external_functions": {
+    "description": "Runs several web service functions one after another in a single request for the mobile app. The first failure stops the rest.",
+    "input": {
+      "requests[].function": "Name of the web service function to run.",
+      "requests[].arguments": "The function's arguments, as a JSON string.",
+      "requests[].settingraw": "True returns texts unformatted.",
+      "requests[].settingfilter": "True applies the site's text filters to the results.",
+      "requests[].settingfileurl": "True rewrites file links so that they work with a token.",
+      "requests[].settinglang": "Language code for the results; empty for the default."
+    }
+  },
+  "tool_mobile_get_autologin_key": {
+    "description": "Creates a one-time key that logs you in to the website from the mobile app.",
+    "input": {
+      "privatetoken": "The private token issued to the app at login, not the normal web service token."
+    }
+  },
+  "tool_mobile_get_content": {
+    "description": "Gets the screens and scripts a plugin provides for the mobile app.",
+    "input": {
+      "component": "Plugin name, e.g. mod_certificate.",
+      "method": "Name of the plugin's function that produces the content."
+    }
+  },
+  "tool_mobile_get_plugins_supporting_mobile": {
+    "description": "Lists the installed plugins that add features to the mobile app."
+  },
+  "tool_mobile_get_tokens_for_qr_login": {
+    "description": "Exchanges the key from a scanned QR code for login tokens in the mobile app.",
+    "input": {
+      "qrloginkey": "Key contained in the QR code.",
+      "userid": "Id of the user the QR code was made for."
+    }
+  },
+  "tool_mobile_validate_subscription_key": {
+    "description": "Checks a key used by the mobile app service to confirm that this site asked for its subscription details."
+  },
+  "tool_templatelibrary_list_templates": {
+    "description": "Lists the Mustache page templates available to developers and theme designers.",
+    "input": {
+      "component": "Only templates of this component; empty for all.",
+      "search": "Part of a template's name, in matching upper and lower case; the content is not searched. Empty for all.",
+      "themename": "Theme whose templates are included; empty for the default."
+    }
+  },
+  "tool_templatelibrary_load_canonical_template": {
+    "description": "Gets the original source of a Mustache page template, ignoring changes made by a theme.",
+    "input": {
+      "component": "Component that owns the template, e.g. core or mod_forum.",
+      "template": "Template name without the component."
+    }
+  },
+  "tool_usertours_complete_tour": {
+    "description": "Marks a guided user tour as finished so it does not start again for you.",
+    "input": {
+      "context": "Context id of the page.",
+      "pageurl": "Address of the page the tour runs on.",
+      "stepindex": "Position of the step within the tour."
+    }
+  },
+  "tool_usertours_fetch_and_start_tour": {
+    "description": "Gets the steps of a guided user tour and records that you started it.",
+    "input": {
+      "context": "Context id of the page.",
+      "pageurl": "Address of the page the tour runs on."
+    }
+  },
+  "tool_usertours_reset_tour": {
+    "description": "Makes a guided user tour play again for you on a page.",
+    "input": {
+      "context": "Context id of the page.",
+      "pageurl": "Address of the page the tour runs on."
+    }
+  },
+  "tool_usertours_step_shown": {
+    "description": "Records that you have seen a step of a guided user tour.",
+    "input": {
+      "context": "Context id of the page.",
+      "pageurl": "Address of the page the tour runs on.",
+      "stepindex": "Position of the step within the tour."
+    }
+  },
+  "tool_xmldb_invoke_move_action": {
+    "description": "Moves a table, field, key or index to another position in a plugin's database definition file, for developers.",
+    "input": {
+      "action": "One of move_updown_table, move_updown_field, move_updown_key or move_updown_index.",
+      "dir": "Folder of the definition file within the Moodle code.",
+      "field": "Field to move; empty when moving something else.",
+      "key": "Key to move; empty when moving something else.",
+      "index": "Index to move; empty when moving something else.",
+      "position": "How many places to shift by: positive moves down, negative up."
+    }
+  }
+}

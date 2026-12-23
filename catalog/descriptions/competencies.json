@@ -1,0 +1,565 @@
+{
+  "core_competency_add_competency_to_course": {
+    "description": "Links a competency to a course, so that students can be rated on that skill there."
+  },
+  "core_competency_add_competency_to_plan": {
+    "description": "Adds a competency to one student's individual learning plan. Refused for completed plans and plans made from a template."
+  },
+  "core_competency_add_competency_to_template": {
+    "description": "Adds a competency to a learning plan template, and so to the plans based on it."
+  },
+  "core_competency_add_related_competency": {
+    "description": "Marks two competencies as related to each other, as a cross-reference."
+  },
+  "core_competency_approve_plan": {
+    "description": "Approves a draft learning plan, which makes it active for the student.",
+    "input": {
+      "id": "Learning plan id."
+    }
+  },
+  "core_competency_competency_framework_viewed": {
+    "description": "Logs that the current user opened a competency framework.",
+    "input": {
+      "id": "Competency framework id."
+    }
+  },
+  "core_competency_competency_viewed": {
+    "description": "Logs that the current user opened the page of a competency.",
+    "input": {
+      "id": "Competency id."
+    }
+  },
+  "core_competency_complete_plan": {
+    "description": "Marks a learning plan as complete and freezes the student's ratings in it."
+  },
+  "core_competency_count_competencies": {
+    "description": "Counts the competencies that match given field values, such as all those in one framework.",
+    "input": {
+      "filters[].column": "Competency field to compare, e.g. \"competencyframeworkid\", \"parentid\" or \"idnumber\".",
+      "filters[].value": "Value the field must equal."
+    }
+  },
+  "core_competency_count_competencies_in_course": {
+    "description": "Counts how many competencies are linked to a course.",
+    "input": {
+      "id": "Course id."
+    }
+  },
+  "core_competency_count_competencies_in_template": {
+    "description": "Counts how many competencies a learning plan template contains.",
+    "input": {
+      "id": "Learning plan template id."
+    }
+  },
+  "core_competency_count_competency_frameworks": {
+    "description": "Counts the competency frameworks kept on the site or in a course category.",
+    "input": {
+      "context.contextid": "Context id; or leave out and give contextlevel and instanceid.",
+      "context.contextlevel": "Where to look, together with instanceid: \"system\" or \"coursecat\". Use instead of contextid.",
+      "context.instanceid": "Course category id when contextlevel is \"coursecat\"; 0 for \"system\".",
+      "includes": "\"self\" for this context only, \"children\" to add the contexts below it, \"parents\" to add those above."
+    }
+  },
+  "core_competency_count_course_module_competencies": {
+    "description": "Counts the competencies linked to one activity in a course.",
+    "input": {
+      "cmid": "Course module id of the activity."
+    }
+  },
+  "core_competency_count_courses_using_competency": {
+    "description": "Counts the courses that a competency is linked to.",
+    "input": {
+      "id": "Competency id."
+    }
+  },
+  "core_competency_count_templates": {
+    "description": "Counts the learning plan templates kept on the site or in a course category.",
+    "input": {
+      "context.contextid": "Context id; or leave out and give contextlevel and instanceid.",
+      "context.contextlevel": "Where to look, together with instanceid: \"system\" or \"coursecat\". Use instead of contextid.",
+      "context.instanceid": "Course category id when contextlevel is \"coursecat\"; 0 for \"system\".",
+      "includes": "\"self\" for this context only, \"children\" to add the contexts below it, \"parents\" to add those above."
+    }
+  },
+  "core_competency_count_templates_using_competency": {
+    "description": "Counts the learning plan templates that include a competency.",
+    "input": {
+      "id": "Competency id."
+    }
+  },
+  "core_competency_create_competency": {
+    "description": "Creates a new competency (skill or learning outcome) inside a competency framework.",
+    "input": {
+      "competency.shortname": "Name shown to users.",
+      "competency.idnumber": "Your own code for it, unique within the framework.",
+      "competency.descriptionformat": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown.",
+      "competency.parentid": "Competency to place it under; 0 for the top level.",
+      "competency.ruleoutcome": "What happens when the rule is met: 0 nothing, 1 evidence is added, 2 the competency is completed, 3 it is recommended for review. For course links 2 and 3 are swapped.",
+      "competency.ruletype": "Class of the rule applied to child competencies: core_competency\\competency_rule_all or core_competency\\competency_rule_points.",
+      "competency.ruleconfig": "JSON settings of the points rule; not needed for the other rule.",
+      "competency.scaleid": "Rating scale; leave out to use the framework's.",
+      "competency.scaleconfiguration": "JSON list saying which scale values count as proficient, e.g. [{\"scaleid\":\"2\"},{\"id\":1,\"scaledefault\":1,\"proficient\":0},{\"id\":2,\"scaledefault\":0,\"proficient\":1}]; id is the value's position in the scale.",
+      "competency.competencyframeworkid": "Framework it belongs to; must be given despite the default."
+    }
+  },
+  "core_competency_create_competency_framework": {
+    "description": "Creates an empty competency framework, with its rating scale, to hold a tree of competencies.",
+    "input": {
+      "competencyframework.shortname": "Name shown to users.",
+      "competencyframework.idnumber": "Your own code for the framework, unique on the site.",
+      "competencyframework.descriptionformat": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown.",
+      "competencyframework.scaleconfiguration": "JSON list saying which scale values count as proficient, e.g. [{\"scaleid\":\"2\"},{\"id\":1,\"scaledefault\":1,\"proficient\":0},{\"id\":2,\"scaledefault\":0,\"proficient\":1}]; id is the value's position in the scale.",
+      "competencyframework.contextlevel": "Where it is kept, together with instanceid: \"system\" or \"coursecat\". Use instead of contextid.",
+      "competencyframework.instanceid": "Course category id when contextlevel is \"coursecat\"; 0 for \"system\".",
+      "competencyframework.taxonomies": "Comma-separated term for each level of the tree, top first, e.g. \"domain,competency,skill\"."
+    }
+  },
+  "core_competency_create_plan": {
+    "description": "Creates an individual learning plan for a student, with a name, description and due date.",
+    "input": {
+      "plan.descriptionformat": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown.",
+      "plan.userid": "User the plan is for.",
+      "plan.templateid": "Leave out; the call is refused with a template.",
+      "plan.status": "0 draft, 1 active.",
+      "plan.duedate": "Unix time in seconds; 0 for no due date.",
+      "plan.reviewerid": "User who reviews the plan."
+    }
+  },
+  "core_competency_create_template": {
+    "description": "Creates a learning plan template from which plans for many students can be made.",
+    "input": {
+      "template.shortname": "Name shown to users.",
+      "template.descriptionformat": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown.",
+      "template.duedate": "Unix time in seconds; 0 for no due date.",
+      "template.contextlevel": "Where it is kept, together with instanceid: \"system\" or \"coursecat\". Use instead of contextid.",
+      "template.instanceid": "Course category id when contextlevel is \"coursecat\"; 0 for \"system\"."
+    }
+  },
+  "core_competency_create_user_evidence_competency": {
+    "description": "Links a user's evidence of prior learning to a competency it helps to prove."
+  },
+  "core_competency_delete_competency": {
+    "description": "Deletes a competency and the ones below it from a framework. Returns false and deletes nothing if any of them is in use.",
+    "input": {
+      "id": "Competency id."
+    }
+  },
+  "core_competency_delete_competency_framework": {
+    "description": "Deletes a competency framework with all its competencies. Returns false and deletes nothing if any of them is in use.",
+    "input": {
+      "id": "Competency framework id."
+    }
+  },
+  "core_competency_delete_evidence": {
+    "description": "Deletes one entry from the history of ratings and evidence of a user's competency.",
+    "input": {
+      "id": "Id of the history entry; for an uploaded evidence of prior learning use core_competency_delete_user_evidence."
+    }
+  },
+  "core_competency_delete_plan": {
+    "description": "Deletes a student's learning plan.",
+    "input": {
+      "id": "Learning plan id."
+    }
+  },
+  "core_competency_delete_template": {
+    "description": "Deletes a learning plan template and either deletes or keeps the plans made from it.",
+    "input": {
+      "id": "Learning plan template id.",
+      "deleteplans": "True deletes the plans of all students based on it; false keeps them as individual plans."
+    }
+  },
+  "core_competency_delete_user_evidence": {
+    "description": "Deletes a piece of evidence of prior learning that a user has added.",
+    "input": {
+      "id": "Id of the evidence of prior learning."
+    }
+  },
+  "core_competency_delete_user_evidence_competency": {
+    "description": "Removes the link between a user's evidence of prior learning and a competency."
+  },
+  "core_competency_duplicate_competency_framework": {
+    "description": "Copies a competency framework together with all its competencies.",
+    "input": {
+      "id": "Id of the framework to copy."
+    }
+  },
+  "core_competency_duplicate_template": {
+    "description": "Copies a learning plan template together with its list of competencies.",
+    "input": {
+      "id": "Id of the template to copy."
+    }
+  },
+  "core_competency_get_scale_values": {
+    "description": "Lists the values of a rating scale, with the numbers used when rating a competency."
+  },
+  "core_competency_grade_competency": {
+    "description": "Rates a user on a competency in general, outside any course or learning plan.",
+    "input": {
+      "grade": "Position of the chosen value in the competency's scale, counting from 1.",
+      "note": "Comment stored with the rating."
+    }
+  },
+  "core_competency_grade_competency_in_course": {
+    "description": "Rates a student on a competency within a course.",
+    "input": {
+      "grade": "Position of the chosen value in the competency's scale, counting from 1.",
+      "note": "Comment stored with the rating."
+    }
+  },
+  "core_competency_grade_competency_in_plan": {
+    "description": "Rates a student on a competency from their learning plan.",
+    "input": {
+      "grade": "Position of the chosen value in the competency's scale, counting from 1.",
+      "note": "Comment stored with the rating."
+    }
+  },
+  "core_competency_list_competencies": {
+    "description": "Lists competencies that match given field values, such as those of one framework or under one parent.",
+    "input": {
+      "filters[].column": "Competency field to compare, e.g. \"competencyframeworkid\", \"parentid\" or \"idnumber\".",
+      "filters[].value": "Value the field must equal.",
+      "sort": "Competency field to sort by.",
+      "order": "ASC or DESC.",
+      "skip": "Number of results to pass over.",
+      "limit": "Most results to return; 0 for no limit."
+    }
+  },
+  "core_competency_list_competencies_in_template": {
+    "description": "Lists the competencies that a learning plan template contains.",
+    "input": {
+      "id": "Learning plan template id."
+    }
+  },
+  "core_competency_list_competency_frameworks": {
+    "description": "Lists or searches the competency frameworks kept on the site or in a course category.",
+    "input": {
+      "sort": "Framework field to sort by.",
+      "order": "ASC or DESC.",
+      "skip": "Number of results to pass over.",
+      "limit": "Most results to return; 0 for no limit.",
+      "context.contextid": "Context id; or leave out and give contextlevel and instanceid.",
+      "context.contextlevel": "Where to look, together with instanceid: \"system\" or \"coursecat\". Use instead of contextid.",
+      "context.instanceid": "Course category id when contextlevel is \"coursecat\"; 0 for \"system\".",
+      "includes": "\"self\" for this context only, \"children\" to add the contexts below it, \"parents\" to add those above.",
+      "onlyvisible": "True leaves out hidden frameworks.",
+      "query": "Text to look for; empty for all."
+    }
+  },
+  "core_competency_list_course_competencies": {
+    "description": "Lists the competencies linked to a course, with what completing the course does for each.",
+    "input": {
+      "id": "Course id."
+    }
+  },
+  "core_competency_list_course_module_competencies": {
+    "description": "Lists the competencies linked to one activity, with what completing it does for each.",
+    "input": {
+      "cmid": "Course module id of the activity."
+    }
+  },
+  "core_competency_list_plan_competencies": {
+    "description": "Lists the competencies in a learning plan with the student's rating and proficiency for each.",
+    "input": {
+      "id": "Learning plan id."
+    }
+  },
+  "core_competency_list_templates": {
+    "description": "Lists the learning plan templates kept on the site or in a course category.",
+    "input": {
+      "sort": "Template field to sort by.",
+      "order": "ASC or DESC.",
+      "skip": "Number of results to pass over.",
+      "limit": "Most results to return; 0 for no limit.",
+      "context.contextid": "Context id; or leave out and give contextlevel and instanceid.",
+      "context.contextlevel": "Where to look, together with instanceid: \"system\" or \"coursecat\". Use instead of contextid.",
+      "context.instanceid": "Course category id when contextlevel is \"coursecat\"; 0 for \"system\".",
+      "includes": "\"self\" for this context only, \"children\" to add the contexts below it, \"parents\" to add those above.",
+      "onlyvisible": "True leaves out hidden templates."
+    }
+  },
+  "core_competency_list_templates_using_competency": {
+    "description": "Lists the learning plan templates that include a competency.",
+    "input": {
+      "id": "Competency id."
+    }
+  },
+  "core_competency_list_user_plans": {
+    "description": "Lists the learning plans of a user, with status, due date and reviewer."
+  },
+  "core_competency_move_down_competency": {
+    "description": "Moves a competency one place down among those with the same parent.",
+    "input": {
+      "id": "Competency id."
+    }
+  },
+  "core_competency_move_up_competency": {
+    "description": "Moves a competency one place up among those with the same parent.",
+    "input": {
+      "id": "Competency id."
+    }
+  },
+  "core_competency_plan_cancel_review_request": {
+    "description": "Withdraws the request to have a draft learning plan reviewed.",
+    "input": {
+      "id": "Learning plan id."
+    }
+  },
+  "core_competency_plan_request_review": {
+    "description": "Asks for a draft learning plan to be reviewed.",
+    "input": {
+      "id": "Learning plan id."
+    }
+  },
+  "core_competency_plan_start_review": {
+    "description": "Starts the review of a learning plan, with the current user as reviewer.",
+    "input": {
+      "id": "Learning plan id."
+    }
+  },
+  "core_competency_plan_stop_review": {
+    "description": "Ends the review of a learning plan without approving it.",
+    "input": {
+      "id": "Learning plan id."
+    }
+  },
+  "core_competency_read_competency": {
+    "description": "Gets one competency with its description, parent, rule and scale.",
+    "input": {
+      "id": "Competency id."
+    }
+  },
+  "core_competency_read_competency_framework": {
+    "description": "Gets one competency framework with its scale, level names and number of competencies.",
+    "input": {
+      "id": "Competency framework id."
+    }
+  },
+  "core_competency_read_plan": {
+    "description": "Gets one learning plan with its status, due date, reviewer and what the current user may do with it.",
+    "input": {
+      "id": "Learning plan id."
+    }
+  },
+  "core_competency_read_template": {
+    "description": "Gets one learning plan template with its due date and numbers of plans and cohorts.",
+    "input": {
+      "id": "Learning plan template id."
+    }
+  },
+  "core_competency_read_user_evidence": {
+    "description": "Gets one piece of a user's evidence of prior learning with its files, link and competencies.",
+    "input": {
+      "id": "Id of the evidence of prior learning."
+    }
+  },
+  "core_competency_remove_competency_from_course": {
+    "description": "Unlinks a competency from a course."
+  },
+  "core_competency_remove_competency_from_plan": {
+    "description": "Takes a competency out of a student's learning plan."
+  },
+  "core_competency_remove_competency_from_template": {
+    "description": "Takes a competency out of a learning plan template, and so out of the plans based on it."
+  },
+  "core_competency_remove_related_competency": {
+    "description": "Removes the cross-reference between two related competencies."
+  },
+  "core_competency_reopen_plan": {
+    "description": "Reopens a completed learning plan, which makes it active again."
+  },
+  "core_competency_reorder_course_competency": {
+    "description": "Moves a competency to another position in the list of a course.",
+    "input": {
+      "competencyidfrom": "Competency to move.",
+      "competencyidto": "Competency whose place it takes."
+    }
+  },
+  "core_competency_reorder_plan_competency": {
+    "description": "Moves a competency to another position in a learning plan.",
+    "input": {
+      "competencyidfrom": "Competency to move.",
+      "competencyidto": "Competency whose place it takes."
+    }
+  },
+  "core_competency_reorder_template_competency": {
+    "description": "Moves a competency to another position in a learning plan template.",
+    "input": {
+      "competencyidfrom": "Competency to move.",
+      "competencyidto": "Competency whose place it takes."
+    }
+  },
+  "core_competency_request_review_of_user_evidence_linked_competencies": {
+    "description": "Asks for a review of all the competencies linked to a piece of evidence of prior learning.",
+    "input": {
+      "id": "Id of the evidence of prior learning."
+    }
+  },
+  "core_competency_search_competencies": {
+    "description": "Searches the competencies of one framework by text."
+  },
+  "core_competency_set_course_competency_ruleoutcome": {
+    "description": "Sets what happens to a linked competency when a student completes the course.",
+    "input": {
+      "coursecompetencyid": "Id of the link between course and competency, from core_competency_list_course_competencies; not the competency id.",
+      "ruleoutcome": "0 does nothing, 1 adds evidence, 2 recommends the competency for review, 3 completes it. In a competency's own rule 2 and 3 are swapped."
+    }
+  },
+  "core_competency_set_parent_competency": {
+    "description": "Moves a competency, with those below it, under another parent in the framework. The completion rules of the old and new parent are cleared.",
+    "input": {
+      "parentid": "New parent competency; 0 for the top level."
+    }
+  },
+  "core_competency_template_has_related_data": {
+    "description": "Checks whether any learning plans were made from a learning plan template; linked cohorts do not count.",
+    "input": {
+      "id": "Learning plan template id."
+    }
+  },
+  "core_competency_template_viewed": {
+    "description": "Logs that the current user opened a learning plan template.",
+    "input": {
+      "id": "Learning plan template id."
+    }
+  },
+  "core_competency_unapprove_plan": {
+    "description": "Withdraws approval of an active learning plan, which turns it back into a draft.",
+    "input": {
+      "id": "Learning plan id."
+    }
+  },
+  "core_competency_unlink_plan_from_template": {
+    "description": "Detaches a student's learning plan from its template, keeping the competencies, so it no longer follows template changes. Refused for completed plans."
+  },
+  "core_competency_update_competency": {
+    "description": "Edits a competency: its name, description, ID number, rule or scale. A new parent, position or framework is ignored; use the functions that move competencies.",
+    "input": {
+      "competency.shortname": "Name shown to users.",
+      "competency.descriptionformat": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown.",
+      "competency.ruleoutcome": "What happens when the rule is met: 0 nothing, 1 evidence is added, 2 the competency is completed, 3 it is recommended for review. For course links 2 and 3 are swapped.",
+      "competency.ruletype": "Class of the rule applied to child competencies: core_competency\\competency_rule_all or core_competency\\competency_rule_points.",
+      "competency.ruleconfig": "JSON settings of the points rule.",
+      "competency.scaleconfiguration": "JSON list saying which scale values count as proficient, e.g. [{\"scaleid\":\"2\"},{\"id\":1,\"scaledefault\":1,\"proficient\":0},{\"id\":2,\"scaledefault\":0,\"proficient\":1}]; id is the value's position in the scale."
+    }
+  },
+  "core_competency_update_competency_framework": {
+    "description": "Edits a competency framework: its name, description, visibility, scale or level names.",
+    "input": {
+      "competencyframework.shortname": "Name shown to users.",
+      "competencyframework.descriptionformat": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown.",
+      "competencyframework.scaleid": "Fixed once users have been rated in this framework; scaleconfiguration must name the same scale.",
+      "competencyframework.scaleconfiguration": "JSON list saying which scale values count as proficient, e.g. [{\"scaleid\":\"2\"},{\"id\":1,\"scaledefault\":1,\"proficient\":0},{\"id\":2,\"scaledefault\":0,\"proficient\":1}]; id is the value's position in the scale.",
+      "competencyframework.taxonomies": "Comma-separated term for each level of the tree, top first, e.g. \"domain,competency,skill\"."
+    }
+  },
+  "core_competency_update_course_competency_settings": {
+    "description": "Sets whether competency ratings given in a course also count in the learning plans of its students.",
+    "input": {
+      "settings.pushratingstouserplans": "True copies course ratings to the students' learning plans."
+    }
+  },
+  "core_competency_update_plan": {
+    "description": "Edits the name, description or due date of an individual learning plan that is not complete. Plans made from a template are refused, and the status is changed by the approve, complete and reopen functions.",
+    "input": {
+      "plan.descriptionformat": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown.",
+      "plan.duedate": "Unix time in seconds; 0 for no due date."
+    }
+  },
+  "core_competency_update_template": {
+    "description": "Edits a learning plan template: its name, description, due date or visibility.",
+    "input": {
+      "template.shortname": "Name shown to users.",
+      "template.descriptionformat": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown.",
+      "template.duedate": "Unix time in seconds; 0 for no due date."
+    }
+  },
+  "core_competency_user_competency_cancel_review_request": {
+    "description": "Withdraws the request to have a user's competency reviewed."
+  },
+  "core_competency_user_competency_plan_viewed": {
+    "description": "Logs that the current user looked at a student's final competency rating in a completed learning plan."
+  },
+  "core_competency_user_competency_request_review": {
+    "description": "Asks for a user to be reviewed and rated on a competency."
+  },
+  "core_competency_user_competency_start_review": {
+    "description": "Starts the review of a user's competency, with the current user as reviewer."
+  },
+  "core_competency_user_competency_stop_review": {
+    "description": "Ends the review of a user's competency."
+  },
+  "core_competency_user_competency_viewed": {
+    "description": "Logs that the current user looked at a user's rating on a competency.",
+    "input": {
+      "usercompetencyid": "The id of the record tying the user to the competency, not the competency id."
+    }
+  },
+  "core_competency_user_competency_viewed_in_course": {
+    "description": "Logs that the current user looked at a student's competency rating in a course."
+  },
+  "core_competency_user_competency_viewed_in_plan": {
+    "description": "Logs that the current user looked at a student's competency rating in a learning plan that is not yet complete."
+  },
+  "report_competency_data_for_report": {
+    "description": "Gets the competency report of a course for one student: every linked competency with rating and proficiency.",
+    "input": {
+      "moduleid": "Course module id, to show only the competencies of that activity; 0 for the whole course."
+    }
+  },
+  "tool_lp_data_for_competency_summary": {
+    "description": "Gets a competency with its framework and place in the tree, and on request its related competencies and courses.",
+    "input": {
+      "includerelated": "True adds the related competencies.",
+      "includecourses": "True adds the courses linked to it."
+    }
+  },
+  "tool_lp_data_for_course_competencies_page": {
+    "description": "Gets a course's competencies with their activities and settings, the current user's ratings and proficiency statistics.",
+    "input": {
+      "moduleid": "Course module id, to show only the competencies of that activity; 0 for the whole course."
+    }
+  },
+  "tool_lp_data_for_plan_page": {
+    "description": "Gets everything shown on a learning plan's page: the plan, its competencies, the student's ratings and progress."
+  },
+  "tool_lp_data_for_plans_page": {
+    "description": "Gets a user's learning plans page: all their plans and what the current user may do there."
+  },
+  "tool_lp_data_for_user_competency_summary": {
+    "description": "Gets a user's rating, review status and evidence for one competency, with details of the competency."
+  },
+  "tool_lp_data_for_user_competency_summary_in_course": {
+    "description": "Gets a student's rating and evidence for one competency in a course."
+  },
+  "tool_lp_data_for_user_competency_summary_in_plan": {
+    "description": "Gets a student's rating and evidence for one competency in a learning plan."
+  },
+  "tool_lp_data_for_user_evidence_list_page": {
+    "description": "Lists all the evidence of prior learning a user has added, with files and linked competencies."
+  },
+  "tool_lp_data_for_user_evidence_page": {
+    "description": "Gets one piece of evidence of prior learning with its files and the user's status on each linked competency.",
+    "input": {
+      "id": "Id of the evidence of prior learning."
+    }
+  },
+  "tool_lp_list_courses_using_competency": {
+    "description": "Lists the courses that a competency is linked to.",
+    "input": {
+      "id": "Competency id."
+    }
+  },
+  "tool_lp_search_cohorts": {
+    "description": "Searches cohorts by text, for example to give a learning plan template to a whole cohort.",
+    "input": {
+      "query": "Text to look for; empty for all.",
+      "context.contextid": "Context id; or leave out and give contextlevel and instanceid.",
+      "context.contextlevel": "Where to look, together with instanceid: \"system\" or \"coursecat\". Use instead of contextid.",
+      "context.instanceid": "Course category id when contextlevel is \"coursecat\"; 0 for \"system\".",
+      "includes": "\"self\" for this context only, \"parents\" to add those above it, \"all\" for every cohort on the site.",
+      "limitfrom": "Number of results to pass over.",
+      "limitnum": "Most results to return."
+    }
+  }
+}

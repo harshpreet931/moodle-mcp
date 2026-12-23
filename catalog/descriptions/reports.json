@@ -1,0 +1,166 @@
+{
+  "block_accessreview_get_module_data": {
+    "description": "Counts the accessibility problems found in each activity of a course."
+  },
+  "block_accessreview_get_section_data": {
+    "description": "Counts the accessibility problems found in each section of a course."
+  },
+  "core_reportbuilder_audiences_delete": {
+    "description": "Removes an audience from a custom report, so those people can no longer view it through that audience.",
+    "input": {
+      "instanceid": "Id of the audience within the report, not a cohort or user id."
+    }
+  },
+  "core_reportbuilder_can_view_system_report": {
+    "description": "Checks whether you may view one of Moodle's built-in system reports.",
+    "input": {
+      "source": "PHP class name of the system report.",
+      "context.contextid": "Context id; or give contextlevel and instanceid instead.",
+      "context.contextlevel": "Used with instanceid: system, user, coursecat, course, module or block.",
+      "context.instanceid": "Id of the item at that context level, e.g. a course id.",
+      "parameters[].name": "Name of a parameter this particular report expects."
+    }
+  },
+  "core_reportbuilder_columns_add": {
+    "description": "Adds a column to a custom report.",
+    "input": {
+      "uniqueidentifier": "Entity and column joined by a colon, e.g. user:fullname."
+    }
+  },
+  "core_reportbuilder_columns_delete": {
+    "description": "Removes a column from a custom report.",
+    "input": {
+      "columnid": "Id of the column within this report."
+    }
+  },
+  "core_reportbuilder_columns_reorder": {
+    "description": "Moves a column to another place in a custom report.",
+    "input": {
+      "columnid": "Id of the column within this report.",
+      "position": "New place, counting from 1."
+    }
+  },
+  "core_reportbuilder_columns_sort_get": {
+    "description": "Lists the columns a custom report can be sorted by, with their current sort order."
+  },
+  "core_reportbuilder_columns_sort_reorder": {
+    "description": "Changes which column a custom report is sorted by first, second and so on.",
+    "input": {
+      "columnid": "Id of the column within this report.",
+      "position": "New place in the sort order, counting from 1."
+    }
+  },
+  "core_reportbuilder_columns_sort_toggle": {
+    "description": "Turns sorting by a column on or off in a custom report and sets its direction.",
+    "input": {
+      "columnid": "Id of the column within this report.",
+      "direction": "4 for ascending, 3 for descending."
+    }
+  },
+  "core_reportbuilder_conditions_add": {
+    "description": "Adds a condition to a custom report, which limits its data for everyone who views it.",
+    "input": {
+      "uniqueidentifier": "Entity and field joined by a colon, e.g. user:fullname."
+    }
+  },
+  "core_reportbuilder_conditions_delete": {
+    "description": "Removes a condition from a custom report, so its data is no longer limited by it.",
+    "input": {
+      "conditionid": "Id of the condition within this report."
+    }
+  },
+  "core_reportbuilder_conditions_reorder": {
+    "description": "Changes the order in which a custom report's conditions are listed.",
+    "input": {
+      "conditionid": "Id of the condition within this report.",
+      "position": "New place, counting from 1."
+    }
+  },
+  "core_reportbuilder_conditions_reset": {
+    "description": "Clears the values set in all conditions of a custom report."
+  },
+  "core_reportbuilder_filters_add": {
+    "description": "Adds a filter to a custom report that its viewers can use to narrow the results.",
+    "input": {
+      "uniqueidentifier": "Entity and field joined by a colon, e.g. user:fullname."
+    }
+  },
+  "core_reportbuilder_filters_delete": {
+    "description": "Removes a filter from a custom report, so viewers can no longer use it.",
+    "input": {
+      "filterid": "Id of the filter within this report."
+    }
+  },
+  "core_reportbuilder_filters_reorder": {
+    "description": "Changes the order in which a custom report's filters are shown.",
+    "input": {
+      "filterid": "Id of the filter within this report.",
+      "position": "New place, counting from 1."
+    }
+  },
+  "core_reportbuilder_filters_reset": {
+    "description": "Clears the filter values you have set while viewing a report.",
+    "input": {
+      "parameters": "Parameters of a system report, as a JSON string."
+    }
+  },
+  "core_reportbuilder_list_reports": {
+    "description": "Lists the custom reports you can view, with who last changed them.",
+    "input": {
+      "page": "First page is 0."
+    }
+  },
+  "core_reportbuilder_reports_delete": {
+    "description": "Deletes a custom report with its columns, filters, audiences and schedules."
+  },
+  "core_reportbuilder_reports_get": {
+    "description": "Gets a custom report as a web page shows it, with its columns, conditions and filters for the report editor.",
+    "input": {
+      "editmode": "True returns the editing view, false the view for readers.",
+      "pagesize": "Rows per page; 0 for the report's default."
+    }
+  },
+  "core_reportbuilder_retrieve_report": {
+    "description": "Runs a custom report and returns its rows of data.",
+    "input": {
+      "page": "First page is 0."
+    }
+  },
+  "core_reportbuilder_retrieve_system_report": {
+    "description": "Runs one of Moodle's built-in system reports and returns its rows of data.",
+    "input": {
+      "source": "PHP class name of the system report.",
+      "context.contextid": "Context id; or give contextlevel and instanceid instead.",
+      "context.contextlevel": "Used with instanceid: system, user, coursecat, course, module or block.",
+      "context.instanceid": "Id of the item at that context level, e.g. a course id.",
+      "parameters[].name": "Name of a parameter this particular report expects.",
+      "page": "First page is 0."
+    }
+  },
+  "core_reportbuilder_schedules_delete": {
+    "description": "Deletes a schedule, so the custom report is no longer emailed by it."
+  },
+  "core_reportbuilder_schedules_send": {
+    "description": "Emails a scheduled custom report to its recipients now, without waiting for the planned time."
+  },
+  "core_reportbuilder_schedules_toggle": {
+    "description": "Turns the scheduled emailing of a custom report on or off."
+  },
+  "core_reportbuilder_set_filters": {
+    "description": "Sets the filter values that narrow a report when you view it, replacing all those set before.",
+    "input": {
+      "parameters": "Parameters of a system report, as a JSON string.",
+      "values": "JSON object whose keys are a filter's identifier plus a suffix, e.g. user:fullname_operator and user:fullname_value."
+    }
+  },
+  "core_reportbuilder_view_report": {
+    "description": "Records in the logs that you opened a custom report."
+  },
+  "report_insights_action_executed": {
+    "description": "Records what you did about analytics insights, such as predictions of students at risk of dropping out.",
+    "input": {
+      "actionname": "What was done, e.g. fixed, useful, notuseful, notapplicable or incorrectlyflagged.",
+      "predictionids[]": "Id of a prediction, not of a student or model."
+    }
+  }
+}

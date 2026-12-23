@@ -1,0 +1,140 @@
+{
+  "auth_email_signup_user": {
+    "description": "Signs up a new account by self-registration and emails the person a link to confirm it.",
+    "input": {
+      "country": "Two-letter country code, e.g. IN.",
+      "recaptchachallengehash": "Only needed when the site's sign-up form has a captcha.",
+      "recaptcharesponse": "The person's captcha answer, when the site uses one.",
+      "customprofilefields[].type": "Data type of the profile field, e.g. text or menu.",
+      "customprofilefields[].name": "profile_field_ followed by the field's short name.",
+      "redirect": "Address on this site to go to after confirming."
+    }
+  },
+  "core_auth_confirm_user": {
+    "description": "Confirms a self-registered account with the code from the confirmation email.",
+    "input": {
+      "secret": "Code from the link in the confirmation email, not the password."
+    }
+  },
+  "core_auth_request_password_reset": {
+    "description": "Sends a forgotten password email so that a user can reset their login password.",
+    "input": {
+      "username": "Give either the username or the email, not both.",
+      "email": "Give either the email or the username, not both."
+    }
+  },
+  "core_auth_resend_confirmation_email": {
+    "description": "Sends the account confirmation email again to someone who signed up but has not confirmed.",
+    "input": {
+      "password": "The password chosen at sign-up.",
+      "redirect": "Address on this site to go to after confirming."
+    }
+  },
+  "core_my_view_page": {
+    "description": "Records in the logs that you opened your dashboard or your My courses page.",
+    "input": {
+      "page": "dashboard, or my for the My courses page; with anything else nothing is recorded."
+    }
+  },
+  "core_user_agree_site_policy": {
+    "description": "Accepts the site policy (terms of use) for your own account."
+  },
+  "core_user_create_users": {
+    "description": "Creates user accounts for students, teachers or staff, without enrolling them in any course.",
+    "input": {
+      "users[].createpassword": "True generates a password and emails it to the user; then leave password out.",
+      "users[].username": "Login name, in lowercase.",
+      "users[].auth": "Login method, e.g. manual, email or ldap.",
+      "users[].password": "Needed for accounts whose password Moodle keeps, such as manual ones, unless createpassword is true.",
+      "users[].maildisplay": "Who sees the email address: 0 hidden, 1 everyone, 2 course participants.",
+      "users[].country": "Two-letter country code, e.g. IN.",
+      "users[].timezone": "Time zone name, e.g. Asia/Kolkata; 99 for the server's.",
+      "users[].interests": "Comma-separated list.",
+      "users[].idnumber": "Your own reference code, such as a student number, not the user id.",
+      "users[].lang": "Language code, e.g. en or de.",
+      "users[].mailformat": "0 for plain text emails, 1 for HTML.",
+      "users[].customfields[].type": "Short name of the custom profile field.",
+      "users[].preferences[].type": "Name of the preference."
+    }
+  },
+  "core_user_delete_users": {
+    "description": "Deletes user accounts from the site. To block a login but keep the account, suspend the user instead."
+  },
+  "core_user_get_course_user_profiles": {
+    "description": "Gets the profiles of course participants with their roles and groups in that course."
+  },
+  "core_user_get_user_preferences": {
+    "description": "Gets the saved personal preferences of a user, all or one by name.",
+    "input": {
+      "name": "Preference name; empty for all.",
+      "userid": "0 for yourself."
+    }
+  },
+  "core_user_get_users": {
+    "description": "Searches all users on the site by name, email, username or other details and returns their profiles.",
+    "input": {
+      "criteria[].key": "Field to match: id, firstname, lastname, idnumber, username, email or auth. Users must match every criterion, and each field can be used only once.",
+      "criteria[].value": "Value to match; % works as a wildcard in names and email."
+    }
+  },
+  "core_user_get_users_by_field": {
+    "description": "Looks up user profiles by exact id, username, email or ID number.",
+    "input": {
+      "field": "One of id, idnumber, username or email.",
+      "values[]": "Exact value of that field; no wildcards."
+    }
+  },
+  "core_user_set_user_preferences": {
+    "description": "Saves personal preferences for one or more users.",
+    "input": {
+      "preferences[].userid": "0 for yourself."
+    }
+  },
+  "core_user_update_picture": {
+    "description": "Changes or removes a user's profile picture.",
+    "input": {
+      "draftitemid": "Id of the draft file area that holds the uploaded image, not a file id.",
+      "delete": "True removes the current picture instead of setting a new one.",
+      "userid": "0 for yourself."
+    }
+  },
+  "core_user_update_user_preferences": {
+    "description": "Changes a user's personal preferences, or stops all notifications to them.",
+    "input": {
+      "userid": "0 for yourself.",
+      "emailstop": "1 stops all notifications to the user, 0 allows them.",
+      "preferences[].type": "Name of the preference.",
+      "preferences[].value": "Leave out to remove the preference."
+    }
+  },
+  "core_user_update_users": {
+    "description": "Edits user accounts, such as name, email, password or profile fields, and suspends or reactivates them.",
+    "input": {
+      "users[].auth": "Login method, e.g. manual, email or ldap.",
+      "users[].suspended": "True blocks the user from logging in, false lets them in again.",
+      "users[].maildisplay": "Who sees the email address: 0 hidden, 1 everyone, 2 course participants.",
+      "users[].country": "Two-letter country code, e.g. IN.",
+      "users[].timezone": "Time zone name, e.g. Asia/Kolkata; 99 for the server's.",
+      "users[].userpicture": "Id of the draft file area that holds the uploaded image, not a file id; 0 deletes the present picture.",
+      "users[].interests": "Comma-separated list.",
+      "users[].idnumber": "Your own reference code, such as a student number, not the user id.",
+      "users[].lang": "Language code, e.g. en or de.",
+      "users[].mailformat": "0 for plain text emails, 1 for HTML.",
+      "users[].customfields[].type": "Short name of the custom profile field.",
+      "users[].preferences[].type": "Name of the preference."
+    }
+  },
+  "core_user_view_user_list": {
+    "description": "Records in the logs that you opened the participants list of a course.",
+    "input": {
+      "courseid": "0 for the site-wide list of users."
+    }
+  },
+  "core_user_view_user_profile": {
+    "description": "Records in the logs that you opened a user's profile.",
+    "input": {
+      "userid": "0 for yourself.",
+      "courseid": "Course in which the profile was opened; 0 for the site-wide profile."
+    }
+  }
+}

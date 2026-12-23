@@ -1,0 +1,116 @@
+{
+  "core_enrol_get_course_enrolment_methods": {
+    "description": "Lists the ways to join a course, such as self enrolment, guest access or manual enrolment, and whether each is available."
+  },
+  "core_enrol_get_enrolled_users": {
+    "description": "Lists who is enrolled in a course, students and teachers, with their profile, roles and groups.",
+    "input": {
+      "options[].name": "One of: withcapability, groupid, onlyactive, onlysuspended, userfields, limitfrom, limitnumber, sortby, sortdirection.",
+      "options[].value": "1 or 0 for onlyactive and onlysuspended, which cannot both be 1; a comma separated list of field names for userfields; id, firstname, lastname or siteorder for sortby; ASC or DESC for sortdirection."
+    }
+  },
+  "core_enrol_get_enrolled_users_with_capability": {
+    "description": "Lists the participants of courses who hold given permissions, for example everyone allowed to grade.",
+    "input": {
+      "coursecapabilities[].capabilities[]": "Capability name, e.g. mod/assign:grade.",
+      "options[].name": "One of: groupid, onlyactive, userfields, limitfrom, limitnumber.",
+      "options[].value": "1 or 0 for onlyactive; a comma separated list of field names for userfields."
+    }
+  },
+  "core_enrol_get_potential_users": {
+    "description": "Searches for users who are not yet enrolled in a course and could be added to it.",
+    "input": {
+      "enrolid": "Id of the enrolment method in the course that would be used, not a user enrolment id.",
+      "searchanywhere": "true matches the text anywhere in a name, false only at the beginning.",
+      "page": "Page number, starting at 0."
+    }
+  },
+  "core_enrol_get_users_courses": {
+    "description": "Lists the courses a user is enrolled in, with progress, dates and completion.",
+    "input": {
+      "returnusercount": "false leaves out the number of participants, which is faster."
+    }
+  },
+  "core_enrol_search_users": {
+    "description": "Searches the participants of a course by name or email.",
+    "input": {
+      "searchanywhere": "true matches the text anywhere in a name, false only at the beginning.",
+      "page": "Page number, starting at 0.",
+      "contextid": "Context to search in, e.g. that of an activity in the course; leave out for the course itself."
+    }
+  },
+  "core_enrol_unenrol_user_enrolment": {
+    "description": "Removes a user from a course by deleting one particular enrolment.",
+    "input": {
+      "ueid": "User enrolment id, which is neither the user id nor the enrolment method id."
+    }
+  },
+  "core_role_assign_roles": {
+    "description": "Gives users a role, such as teacher or manager, in a course, category, activity or the whole site. It does not enrol them in a course.",
+    "input": {
+      "assignments[].contextid": "Context the role applies in; otherwise give contextlevel and instanceid.",
+      "assignments[].contextlevel": "system, user, coursecat, course, module or block; used together with instanceid.",
+      "assignments[].instanceid": "Id matching the context level, e.g. the course id for course or the course module id for module."
+    }
+  },
+  "core_role_unassign_roles": {
+    "description": "Takes a role away from users in a course, category, activity or the whole site.",
+    "input": {
+      "unassignments[].contextid": "Context the role applies in; otherwise give contextlevel and instanceid.",
+      "unassignments[].contextlevel": "system, user, coursecat, course, module or block; used together with instanceid.",
+      "unassignments[].instanceid": "Id matching the context level, e.g. the course id for course or the course module id for module."
+    }
+  },
+  "enrol_guest_get_instance_info": {
+    "description": "Shows whether guest access to a course is on and whether it needs a password.",
+    "input": {
+      "instanceid": "Id of the course's guest access method."
+    }
+  },
+  "enrol_guest_validate_password": {
+    "description": "Checks the password for entering a course as a guest.",
+    "input": {
+      "instanceid": "Id of the course's guest access method."
+    }
+  },
+  "enrol_manual_enrol_users": {
+    "description": "Enrols users in courses with a role such as student or teacher; also changes the dates or suspension of an existing manual enrolment.",
+    "input": {
+      "enrolments[].roleid": "Role the user gets in the course.",
+      "enrolments[].timestart": "Unix time at which the enrolment begins; leaving it out clears a start date set earlier.",
+      "enrolments[].timeend": "Unix time at which the enrolment ends; 0 or left out means no end, also clearing one set earlier.",
+      "enrolments[].suspend": "1 suspends the enrolment; 0 or left out makes it active, even if it was suspended."
+    }
+  },
+  "enrol_manual_unenrol_users": {
+    "description": "Removes users from courses in which they were enrolled manually."
+  },
+  "enrol_meta_add_instances": {
+    "description": "Links courses so that everyone enrolled in one is automatically enrolled in another (course meta link).",
+    "input": {
+      "instances[].metacourseid": "Course that receives the participants.",
+      "instances[].courseid": "Course whose participants are carried over: one course id sent as text, not a list.",
+      "instances[].creategroup": "Put the carried-over participants in a new group named after their course."
+    }
+  },
+  "enrol_meta_delete_instances": {
+    "description": "Removes the meta link between courses, ending the automatic enrolment from one into the other.",
+    "input": {
+      "instances[].metacourseid": "Course that receives the participants.",
+      "instances[].courseid": "Course whose participants are carried over: one course id sent as text, not a list."
+    }
+  },
+  "enrol_self_enrol_user": {
+    "description": "Enrols the current user in a course through self enrolment, with the enrolment key if one is set.",
+    "input": {
+      "password": "Enrolment key, if the course asks for one.",
+      "instanceid": "Self enrolment method to use; 0 tries those available in the course."
+    }
+  },
+  "enrol_self_get_instance_info": {
+    "description": "Shows a self enrolment method of a course: its name, whether it can be used and whether it needs an enrolment key.",
+    "input": {
+      "instanceid": "Id of the course's self enrolment method."
+    }
+  }
+}

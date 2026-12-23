@@ -1,0 +1,145 @@
+{
+  "core_cohort_add_cohort_members": {
+    "description": "Adds users to cohorts, the site-wide or category-wide groups used for bulk enrolment.",
+    "input": {
+      "members[].cohorttype.type": "How the cohort is identified: id or idnumber.",
+      "members[].cohorttype.value": "The cohort id or idnumber.",
+      "members[].usertype.type": "How the user is identified: id or username.",
+      "members[].usertype.value": "The user id or username."
+    }
+  },
+  "core_cohort_create_cohorts": {
+    "description": "Creates cohorts, groups of users for the whole site or a course category.",
+    "input": {
+      "cohorts[].categorytype.type": "How the place is identified: id or idnumber of a course category, or system for a site-wide cohort.",
+      "cohorts[].categorytype.value": "The category id or idnumber; ignored for system.",
+      "cohorts[].descriptionformat": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown."
+    }
+  },
+  "core_cohort_delete_cohort_members": {
+    "description": "Removes users from cohorts without deleting their accounts."
+  },
+  "core_cohort_delete_cohorts": {
+    "description": "Deletes whole cohorts from the site; the user accounts stay."
+  },
+  "core_cohort_get_cohort_members": {
+    "description": "Lists the ids of the users who belong to the given cohorts."
+  },
+  "core_cohort_get_cohorts": {
+    "description": "Gets the name, idnumber, description and visibility of cohorts.",
+    "input": {
+      "cohortids": "Leave empty for all cohorts."
+    }
+  },
+  "core_cohort_search_cohorts": {
+    "description": "Searches cohorts by name or idnumber that are available in a course, category or the whole site.",
+    "input": {
+      "context": "Give either contextid, or contextlevel together with instanceid.",
+      "context.contextlevel": "Such as system, coursecat or course.",
+      "context.instanceid": "Id of the course or category at that level.",
+      "includes": "Where to look: self (this context only), parents (also the levels above) or all.",
+      "limitfrom": "Number of results to skip."
+    }
+  },
+  "core_cohort_update_cohorts": {
+    "description": "Changes the name, idnumber, description, visibility or category of existing cohorts.",
+    "input": {
+      "cohorts[].categorytype.type": "How the place is identified: id or idnumber of a course category, or system for a site-wide cohort.",
+      "cohorts[].categorytype.value": "The category id or idnumber; ignored for system.",
+      "cohorts[].descriptionformat": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown."
+    }
+  },
+  "core_grades_get_groups_for_selector": {
+    "description": "Lists the course groups a teacher can choose from to filter the gradebook.",
+    "input": {
+      "cmid": "Course module id, to limit the groups to those of one activity; 0 for the whole course."
+    }
+  },
+  "core_group_add_group_members": {
+    "description": "Adds users to course groups; they need to be enrolled in the course."
+  },
+  "core_group_assign_grouping": {
+    "description": "Puts course groups into groupings, which are collections of groups."
+  },
+  "core_group_create_groupings": {
+    "description": "Creates groupings in a course, to collect several groups for use in activities.",
+    "input": {
+      "groupings[].descriptionformat": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown."
+    }
+  },
+  "core_group_create_groups": {
+    "description": "Creates groups in a course for splitting students into teams or classes.",
+    "input": {
+      "groups[].descriptionformat": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown.",
+      "groups[].enrolmentkey": "Self-enrolment key that puts whoever uses it into this group.",
+      "groups[].visibility": "Who sees the membership: 0 everyone, 1 only members, 2 members see only themselves, 3 nobody without special permission. Fixed once the group has members.",
+      "groups[].participation": "Whether the group can be chosen in activities that use groups; only for visibility 0 or 1. Fixed once the group has members."
+    }
+  },
+  "core_group_delete_group_members": {
+    "description": "Removes users from course groups; they stay enrolled in the course."
+  },
+  "core_group_delete_groupings": {
+    "description": "Deletes groupings from a course; the groups in them stay."
+  },
+  "core_group_delete_groups": {
+    "description": "Deletes groups from a course; the members stay enrolled."
+  },
+  "core_group_get_activity_allowed_groups": {
+    "description": "Lists the groups a user may work in or look at in one activity.",
+    "input": {
+      "cmid": "Course module id, not the instance id.",
+      "userid": "0 means the current user."
+    }
+  },
+  "core_group_get_activity_groupmode": {
+    "description": "Tells whether an activity uses no groups (0), separate groups (1) or visible groups (2).",
+    "input": {
+      "cmid": "Course module id, not the instance id."
+    }
+  },
+  "core_group_get_course_groupings": {
+    "description": "Lists all groupings in a course."
+  },
+  "core_group_get_course_groups": {
+    "description": "Lists all groups in a course with description, idnumber and enrolment key."
+  },
+  "core_group_get_course_user_groups": {
+    "description": "Lists the groups a user belongs to, in one course or in all their courses.",
+    "input": {
+      "courseid": "0 for all courses of the user.",
+      "userid": "0 means the current user.",
+      "groupingid": "Only groups in this grouping; 0 for no filter."
+    }
+  },
+  "core_group_get_group_members": {
+    "description": "Lists the ids of the users who are members of the given course groups."
+  },
+  "core_group_get_groupings": {
+    "description": "Gets the details of groupings by id, if wanted with the groups in them.",
+    "input": {
+      "returngroups": "True to include the groups of each grouping."
+    }
+  },
+  "core_group_get_groups": {
+    "description": "Gets the details of course groups by id, such as name, description and enrolment key."
+  },
+  "core_group_unassign_grouping": {
+    "description": "Takes groups out of groupings without deleting the groups."
+  },
+  "core_group_update_groupings": {
+    "description": "Changes the name, description or idnumber of groupings in a course.",
+    "input": {
+      "groupings[].descriptionformat": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown."
+    }
+  },
+  "core_group_update_groups": {
+    "description": "Changes the name, description, enrolment key or visibility of course groups.",
+    "input": {
+      "groups[].descriptionformat": "Text format: 0 Moodle auto-format, 1 HTML, 2 plain text, 4 Markdown.",
+      "groups[].enrolmentkey": "Self-enrolment key that puts whoever uses it into this group.",
+      "groups[].visibility": "Who sees the membership: 0 everyone, 1 only members, 2 members see only themselves, 3 nobody without special permission. Fixed once the group has members.",
+      "groups[].participation": "Whether the group can be chosen in activities that use groups; only for visibility 0 or 1. Fixed once the group has members."
+    }
+  }
+}
